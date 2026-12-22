@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qatra business model</title>
+<meta name="claude:search" content="A business model canvas for Qatra, a platform the state licenses and businesses pay to use for optional tools, to trace used motor oil from the garage to the plant that reuses it. It shows the nine canvas blocks, a circular loop diagram, what changed from the team's draft, revenue phases, costs, data access rules, comparable models and risks. Petrol blue and amber, set like a strategy one-pager or a lean canvas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1b1e);--ink:light-dark(#14272b,#e6eeee);--mute:light-dark(#51656a,#9fb3b6);
+--pet:light-dark(#0b5563,#5fb3c2);--petd:#083f4a;--amb:#f2a900;--ambt:light-dark(#8a5a00,#f2c14e);
+--line:light-dark(#c9d3d4,#2a4045);--soft:light-dark(#f3f6f6,#132629);--red:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.1;margin:0}
+h2{font-size:clamp(24px,3vw,34px);font-weight:600;margin-bottom:8px}
+h3{font-size:17px;font-weight:600}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--pet)}
+.scroll{overflow-x:auto}
+small,.note{font-size:13px;color:var(--mute)}
+small{display:block}
+
+/* header */
+header{background:var(--petd);color:#fff}
+header .top{display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+header .logo{width:44px;height:44px;flex:none}
+header .brand{font-size:22px;font-weight:700}
+header .ar{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:20px;opacity:.85}
+header .team{margin-left:auto;font-size:14px;opacity:.85}
+header .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center}
+@media(max-width:900px){header .hero{grid-template-columns:minmax(0,1fr)}}
+header h1{font-size:clamp(32px,4.6vw,50px);font-weight:700;max-width:18ch;line-height:1.05}
+header .lead{font-size:18px;max-width:58ch;margin:16px 0 0;opacity:.95}
+.loop{width:100%;max-width:520px;height:auto;justify-self:center}
+.loop path{fill:none;stroke:#f2a900;stroke-width:3;marker-end:url(#ar)}
+.loop circle.n{fill:#fff;stroke:#f2a900;stroke-width:4}
+.loop text{fill:#fff;font:600 16px "IBM Plex Sans",system-ui,sans-serif}
+.loop text.s{font-weight:400;font-size:13.5px;opacity:.85}
+.loop text.c{font-size:15px;opacity:.9}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:28px;border-top:1px solid rgba(255,255,255,.25);padding-top:20px}
+.kpis b{display:block;font-size:30px;font-weight:700;line-height:1.1}
+.kpis span{font-size:14px;opacity:.85}
+.kpis .gold b{color:var(--amb)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .row{display:flex;gap:4px;align-items:center;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);overflow-x:auto;white-space:nowrap}
+nav a{flex:none;padding:12px 10px;text-decoration:none;color:var(--ink);font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover{color:var(--pet)}
+nav label{margin-left:auto;flex:none;display:flex;gap:8px;align-items:center;font-size:14px;padding-left:16px;cursor:pointer;min-height:44px}
+nav input{width:20px;height:20px;accent-color:#0b5563}
+@media(max-width:899px){nav{position:static}}
+
+/* canvas */
+.cv{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));border:2px solid var(--ink);margin-top:20px}
+.cv section{border:1px solid var(--line);padding:16px 16px 12px;background:var(--bg)}
+.cv h3{display:flex;justify-content:space-between;gap:8px;color:var(--pet);margin-bottom:10px}
+.cv h3 i{font-style:normal;font-weight:500;font-size:13px;color:var(--mute)}
+.cv ul{margin:0;padding-left:18px}
+.cv li{margin-bottom:8px;font-size:15px;line-height:1.45}
+.cv li b{font-weight:600}
+.kp{grid-column:1/3;grid-row:1/3}.ka{grid-column:3/5;grid-row:1}.kr{grid-column:3/5;grid-row:2}
+.vp{grid-column:5/7;grid-row:1/3;background:var(--soft)!important}.cr{grid-column:7/9;grid-row:1}.ch{grid-column:7/9;grid-row:2}
+.cs{grid-column:9/11;grid-row:1/3}.co{grid-column:1/6;grid-row:3}.re{grid-column:6/11;grid-row:3}
+.vp h3,.re h3{color:var(--ambt)}
+.re{border-top:3px solid var(--amb)!important}
+@media(max-width:1000px){.cv{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cs,.vp,.re,.co{grid-column:1/-1}.cs{grid-row:1}.vp{grid-row:2}.ch{grid-column:1;grid-row:3}.cr{grid-column:2;grid-row:3}.re{grid-row:4}
+.ka{grid-column:1;grid-row:5}.kr{grid-column:2;grid-row:5}.kp{grid-column:1/-1;grid-row:6}.co{grid-row:7}}
+@media(max-width:600px){.cv{grid-template-columns:minmax(0,1fr)}.cv section{grid-column:1!important;grid-row:auto!important}
+.cs{order:1}.vp{order:2}.ch{order:3}.cr{order:4}.re{order:5}.ka{order:6}.kr{order:7}.kp{order:8}.co{order:9}}
+.tag{display:none;font-size:12px;font-weight:600;padding:1px 7px;border-radius:4px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.show .tag{display:inline-block}
+.tag.n{background:var(--amb);color:#14272b}
+.tag.c{border:1px solid var(--pet);color:var(--pet)}
+.rule{margin-top:10px;padding:10px 12px;background:var(--soft);font-size:14px;border-left:3px solid var(--amb)}
+.legend{display:none;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--mute)}
+.show .legend{display:flex}
+.legend .tag{display:inline-block}
+
+/* generic */
+.alt{background:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;margin-top:20px}
+.chg{display:grid;gap:0;margin-top:20px;border-top:1px solid var(--line)}
+.chg>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.chg s{color:var(--mute);text-decoration-color:var(--red)}
+.chg em{font-style:normal;display:block;font-size:14px;color:var(--mute);margin-top:4px}
+@media(max-width:700px){.chg>div{grid-template-columns:minmax(0,1fr);gap:6px}}
+
+.ph{display:grid;gap:16px;margin-top:20px}
+.ph .r{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:start}
+.ph .g{height:14px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px}
+.ph .g i{display:block;height:100%;background:var(--pet);min-width:6px}
+.ph .g i.a{background:var(--amb)}
+.ph b{display:block}
+.ph p{font-size:15px;margin:6px 0 0}
+.ph em{font-style:normal;color:var(--ambt);font-weight:600}
+@media(max-width:600px){.ph .r{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+.bars{display:grid;gap:10px;margin-top:14px}
+.bars .r{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr) 70px;gap:12px;align-items:center;font-size:15px}
+.bars .t{height:22px}
+.bars .t i{display:block;height:100%;background:var(--pet);border-radius:2px}
+.bars .t i.a{background:var(--amb)}
+.bars .t i.m{background:var(--mute);opacity:.6}
+.bars .v{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.bars .r{grid-template-columns:minmax(0,1fr) 70px}.bars .t{grid-column:1/-1;grid-row:2}}
+.big{font-size:clamp(34px,5vw,50px);font-weight:700;line-height:1;color:var(--pet)}
+.bigline{display:flex;gap:32px;flex-wrap:wrap;margin:16px 0}
+.bigline div span{display:block;font-size:14px;color:var(--mute);margin-top:6px;max-width:28ch}
+
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td:first-child{font-weight:600}
+.warn td:first-child{color:var(--red)}
+
+.risk{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 32px;margin-top:16px}
+.risk div{padding:12px 0;border-bottom:1px solid var(--line)}
+.risk b{display:block}
+.risk span{font-size:15px;color:var(--mute)}
+
+ol.steps{margin:16px 0 0;padding-left:22px}
+ol.steps li{margin-bottom:10px;max-width:75ch}
+.src{columns:2 320px;column-gap:32px;font-size:14px;padding-left:18px}
+.src li{margin-bottom:6px;break-inside:avoid}
+footer{background:var(--petd);color:#fff;font-size:14px}
+footer p{max-width:none;margin:0;opacity:.85}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:500}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body class="show">
+
+<header class="band">
+ <div class="in">
+  <div class="top">
+   <svg class="logo" viewBox="200 200 610 690" aria-hidden="true"><path fill="#f2a900" fill-rule="evenodd" d="M706.1,531.41c1.78-6.32,3.33-12.76,4.63-19.31,26.81-135.14-61.01-266.43-196.15-293.24s-266.43,61.010-293.24,196.15,61.01,266.43,196.15,293.24c14.17,2.81,28.29,4.35,42.26,4.71,140.47,17.88,320.4,182.09,320.4,182.09v-1.25s-100.24-223.25-74.06-362.39ZM511.03,620.15c-16.87,25.62-74.84,18.4-104.61,9.54-29.99-8.9-57.63-26.12-78.37-49.55-28.47-31.8-43-75.06-40.26-117.6,2.1-29.87,12-77.9,39.89-86.99l.11-.03c22.52-5.46,44.53,20.38,60.75,39.15,29.26,36.54,64.96,85.78,93.27,124.17,14.27,21.05,42.41,58.49,29.22,81.31ZM619.7,532.22c-29.91,51.97-71.59,1.03-96.16-29.89-16.79-21.52-33.59-44.7-50.16-66.78-20.87-28.42-38.68-50.44-53.74-77.28-5.58-10.26-10.77-21.69-11.89-32.86-3.68-43.4,64.64-39.32,95.6-33.02l.22.04c67.32,12.49,123.62,67.92,133.12,136.01,5.34,33.91-.93,75.26-16.99,103.78Z"/></svg>
+   <span class="brand">Qatra</span><span class="ar" lang="ar">قطرة</span>
+   <span class="team">Team Trifolim · SYMBIOSE 2026 · Business model canvas</span>
+  </div>
+  <div class="hero">
+   <div>
+    <h1>The state buys Qatra to follow every litre from the garage to its new life</h1>
+    <p class="lead">Qatra is the used-oil part of Algeria's national waste platform. Approved collectors and Naftal record every pickup in it, so the state sees real, measured data from the garage that drained the oil to the plant that reuses it. Two kinds of customer from day one: the state pays for the core it needs, and businesses pay for optional tools that earn them money. Garages never pay, and nobody pays to record what the law requires.</p>
+   </div>
+   <svg class="loop" viewBox="0 0 520 350" role="img" aria-label="The loop Qatra traces: garage, collector, depot, plant, back in use">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#f2a900" stroke="none"/></marker></defs>
+    <path d="M282.5,74.2 A118,118 0 0 1 363.2,132.8"/>
+    <path d="M377.1,175.6 A118,118 0 0 1 346.3,270.5"/>
+    <path d="M309.9,296.9 A118,118 0 0 1 210.1,296.9"/>
+    <path d="M173.7,270.5 A118,118 0 0 1 142.9,175.6"/>
+    <path d="M156.8,132.8 A118,118 0 0 1 237.5,74.2"/>
+    <circle class="n" cx="260" cy="72" r="10"/><circle class="n" cx="372.2" cy="153.5" r="10"/><circle class="n" cx="329.4" cy="285.5" r="10"/><circle class="n" cx="190.6" cy="285.5" r="10"/><circle class="n" cx="147.8" cy="153.5" r="10"/>
+    <text x="260" y="30" text-anchor="middle">Garage</text><text class="s" x="260" y="48" text-anchor="middle">oil drained, site known</text>
+    <text x="390" y="150">Collector</text><text class="s" x="390" y="168">litres recorded</text>
+    <text x="340" y="318">Depot</text><text class="s" x="340" y="336">batch checked</text>
+    <text x="180" y="318" text-anchor="end">Plant</text><text class="s" x="180" y="336" text-anchor="end">regenerated or used as fuel</text>
+    <text x="130" y="150" text-anchor="end">Back in use</text><text class="s" x="130" y="168" text-anchor="end">new oil, kiln fuel</text>
+    <text class="c" x="260" y="186" text-anchor="middle">one record,</text><text class="c" x="260" y="206" text-anchor="middle">every step</text>
+   </svg>
+  </div>
+  <div class="kpis">
+   <div><b>90–110 kt</b><span>used motor oil generated in Algeria each year (an estimate, El Watan 2025)</span></div>
+   <div><b>20–25%</b><span>collected through the formal chain. The rest is dumped, burned or rebottled</span></div>
+   <div><b>15 vs 30 kt</b><span>two published figures for the oil collected each year. The state needs measured data</span></div>
+   <div class="gold"><b>B2G + B2B</b><span>the state and businesses pay in parallel. Garages pay nothing</span></div>
+  </div>
+ </div>
+</header>
+
+<nav aria-label="Sections"><div class="row">
+ <a href="#canvas">Canvas</a><a href="#model">B2G + B2B</a><a href="#changes">What we changed</a><a href="#money">Phases</a><a href="#economics">Economics</a><a href="#data">Data</a><a href="#streams">Waste streams</a><a href="#evidence">Evidence</a><a href="#risks">Risks</a><a href="#jury">Jury</a><a href="#next">Next steps</a><a href="#sources">Sources</a>
+ <label for="tg"><input type="checkbox" id="tg" checked> Show changes</label>
+</div></nav>
+
+<section class="band" id="canvas">
+ <div class="in">
+  <h2>The canvas</h2>
+  <p>Every litre of used oil: produced, collected, recycled, and proven at each step. B2G and B2B in parallel: the state pays for the public core, businesses pay for optional tools, garages use Qatra free.</p>
+  <div class="legend"><span><span class="tag n">New</span> added to the team's draft</span><span><span class="tag c">Changed</span> reworded or made more accurate</span></div>
+
+  <div class="cv">
+   <section class="kp"><h3>Key partners <i>8</i></h3><ul>
+    <li><b>Ministry of Environment</b>, its wilaya directorates and the <b>national waste agency (AND)</b>, which keeps the national waste database<span class="tag c">Changed</span></li>
+    <li><b>High Commission for Digitalisation</b>: Qatra plugs into the national waste platform it is building with the ministry<span class="tag n">New</span></li>
+    <li><b>Naftal and the approved private collectors</b>: they do the collecting; the state requires them to record in Qatra<span class="tag c">Changed</span></li>
+    <li><b>The plants that close the loop</b>: Sonatrach's announced regeneration plant, GICA cement plants that burn used oil as fuel, later battery and tyre recyclers<span class="tag n">New</span></li>
+    <li><b>Lubricant producers and importers</b> (Naftal's lubricants arm, private brands): future co-funders under Law 25-02<span class="tag n">New</span></li>
+    <li><b>UNDP Algeria / GEF Small Grants Programme</b> to fund the pilot, with Youth LED Algeria as grantee<span class="tag n">New</span></li>
+    <li>Map, hosting and SMS providers, hosted in Algeria</li>
+   </ul></section>
+
+   <section class="ka"><h3>Key activities <i>7</i></h3><ul>
+    <li>Map the garages of the pilot area before launch</li>
+    <li>Forecast oil per site 1–7 days ahead and plan collection routes</li>
+    <li>Produce the legal records from each collection: hazardous-waste declaration (decree 05-315) and transport slip (decree 04-409)<span class="tag n">New</span></li>
+    <li><b>Close the loop</b>: the receiving plant confirms each batch, so every litre ends with a recorded destination<span class="tag n">New</span></li>
+    <li>Train directorate staff and collectors; maintain the platform</li>
+   </ul></section>
+
+   <section class="kr"><h3>Key resources <i>6</i></h3><ul>
+    <li><b>Chain-of-custody record</b>: every site, every litre, every batch, every plant<span class="tag n">New</span></li>
+    <li><b>Forecasting engine</b>: learns from each pickup. On simulated data, 16.6% error against 25.4% for owners' declarations<span class="tag c">Changed</span></li>
+    <li>Route optimisation (OR-Tools)</li>
+    <li>Apps: driver app, web dashboard, WhatsApp and SMS for garages, in Arabic and French, working offline</li>
+    <li>Development team</li>
+   </ul></section>
+
+   <section class="vp"><h3>Value propositions <i>2</i></h3><ul>
+    <li><b>The whole circle, traced:</b> each litre followed from the garage that produced it, through the truck and the depot, to the plant that regenerates or reuses it<span class="tag n">New</span></li>
+    <li><b>State:</b> real, measured data in place of paper declarations and estimates. Who produced, who collected, where it ended, as it happens; a map of uncovered areas; data ready for the national platform (Law 25-02)<span class="tag c">Changed</span></li>
+    <li><b>State:</b> the rules it already has, applied in practice. Declarations and transport slips are produced from the records, not filled in by hand<span class="tag n">New</span></li>
+    <li><b>Collectors:</b> fuller trucks. With Qatra Pro, routes built from forecast oil and fewer half-empty trips; paperwork done for them in every plan<span class="tag c">Changed</span></li>
+    <li><b>Lubricant producers:</b> verified tonnes and reports that prove they meet their collection duty under Law 25-02, and evidence against counterfeit rebottled oil<span class="tag n">New</span></li>
+    <li><b>Exporters and plants:</b> certified batches of known origin and quality, and a ready file for each export authorisation<span class="tag n">New</span></li>
+    <li><b>Garages:</b> compliance made easy. Their legal disposal record is created at each collection<span class="tag c">Changed</span></li>
+   </ul></section>
+
+   <section class="cr"><h3>Customer relationships <i>4</i></h3><ul>
+    <li>A pilot in one wilaya first, with results measured together with the directorate</li>
+    <li>Training and technical support for directorate staff and collectors</li>
+    <li>Every forecast and route shows its reasons; staff decide</li>
+    <li><b>Personal data protected under Law 18-07</b>: each actor sees only what it needs<span class="tag n">New</span></li>
+    <li><b>Neutral by contract</b>: the same records for everyone; no payer can change them<span class="tag n">New</span></li>
+    <li><b>Source-code escrow</b>: a copy of the code is held by a third party for the state, in case our company closes<span class="tag n">New</span></li>
+    <li>"Garage Vert" label for garages that dispose properly (after Tunisia's Eco-Zit)<span class="tag n">New</span></li>
+   </ul></section>
+
+   <section class="ch"><h3>Channels <i>3</i></h3><ul>
+    <li><b>Pilot agreement</b> with one wilaya environment directorate, co-funded by UNDP / GEF SGP<span class="tag n">New</span></li>
+    <li><b>Direct sale to the ministry</b> with the pilot's results; then a contract per wilaya or a national one through public procurement<span class="tag c">Changed</span></li>
+    <li><b>Collectors join through the authority</b>: the pilot agreement first, later a condition of their approval<span class="tag n">New</span></li>
+    <li><b>Garages join at the collector's first visit</b>: the driver registers them in 30 seconds<span class="tag n">New</span></li>
+   </ul></section>
+
+   <section class="cs"><h3>Customer segments <i>1</i></h3><ul>
+    <li><b>B2G:</b> the Ministry of Environment, starting with one wilaya environment directorate</li>
+    <li><b>B2B and users, collectors:</b> Naftal and approved private companies. Recording is free; route and forecast tools are paid<span class="tag c">Changed</span></li>
+    <li><b>Users, garages:</b> oil-change shops, mechanics, service stations, heavy-vehicle workshops, car washes</li>
+    <li><b>Users, receiving plants:</b> they confirm what they receive<span class="tag n">New</span></li>
+    <li><b>B2B, producers:</b> lubricant producers and importers, now voluntarily, later through the eco-organism that Law 25-02 allows<span class="tag n">New</span></li>
+    <li><b>B2B, buyers:</b> exporters and receiving plants that need certified batches<span class="tag n">New</span></li>
+   </ul></section>
+
+   <section class="co"><h3>Cost structure <i>9</i></h3><ul>
+    <li>Development and maintenance team</li>
+    <li>Hosting, maps and SMS</li>
+    <li>Installation, training and support staff</li>
+    <li>Law 18-07 compliance and legal advice<span class="tag n">New</span></li>
+    <li>B2B sales and field test kits for batch certificates<span class="tag n">New</span></li>
+    <li>Trucks, collection and any payment to garages stay with collectors and the state, not with us</li>
+   </ul>
+   <div class="rule">Year-3 base case: about 19.9 M DA a year in costs (see economics).</div></section>
+
+   <section class="re"><h3>Revenue streams <i>5</i></h3><ul>
+    <li><b>Pilot:</b> grant, through Youth LED Algeria<span class="tag n">New</span></li>
+    <li><b>B2G, the state:</b> licence per wilaya, paid yearly; installation and training fee; maintenance and support; new waste modules (oily water, filters, batteries, tyres, used cooking oil)</li>
+    <li><b>B2B, collectors:</b> Qatra Pro, about 9,000 DA per truck per month, for forecasts, optimised routes and fleet reports<span class="tag n">New</span></li>
+    <li><b>B2B, exporters and plants:</b> batch certificate, about 1,000 DA per tonne<span class="tag n">New</span></li>
+    <li><b>B2B, producers:</b> yearly collection reports now; a fee per verified tonne through the eco-organism once the decree exists<span class="tag n">New</span></li>
+   </ul>
+   <div class="rule">The state licenses Qatra and owns all the data; we keep the software. Recording what the law requires is always free; businesses pay only for optional tools that earn them money. We never sell raw data and never buy or sell oil.<span class="tag n">New</span></div></section>
+  </div>
+  <p class="note" style="margin-top:12px">Prices are hypotheses to test with the wilaya directorate. DA = Algerian dinar; about 150 DA to the euro.</p>
+ </div>
+</section>
+
+<section class="band alt" id="model">
+ <div class="in">
+  <h2>B2G and B2B in parallel: a free public core, paid tools on top</h2>
+  <p>The state pays for the core it needs: recording, legal records, the dashboard. Businesses pay, from day one, for optional tools that save or earn them money. The UK runs digital waste tracking the same way: a public service, with private tools built on it. Nobody pays to record what the law requires.</p>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Who</th><th>Pays for</th><th>When</th><th>Why they pay</th></tr></thead>
+   <tbody>
+    <tr><td>Ministry and wilayas (B2G)</td><td>Licence, installation, support, new waste modules</td><td>From the first contract</td><td>Real data, rules applied in practice, the used-oil module of the national platform</td></tr>
+    <tr><td>Collectors (B2B)</td><td>Qatra Pro: forecasts, optimised routes, fleet reports</td><td>From the pilot, free during it</td><td>Each half-empty trip avoided saves about 15,000 DA</td></tr>
+    <tr><td>Exporters and plants (B2B)</td><td>Batch certificates with origin, volume and test results</td><td>From the first batches</td><td>Fewer rejected loads; a ready file for each export authorisation</td></tr>
+    <tr><td>Lubricant producers (B2B)</td><td>Yearly collection reports; later a fee per verified tonne</td><td>Voluntary now, required under the Law 25-02 decree</td><td>Proof they meet their collection duty; less counterfeit oil under their brand</td></tr>
+    <tr><td>Garages; basic recording for collectors</td><td>Nothing</td><td>Always</td><td>The state asks them to record; we never charge for a duty</td></tr>
+   </tbody>
+  </table>
+  </div>
+
+  <h3 style="margin-top:32px">Why this version is the strongest</h3>
+  <div class="risk">
+   <div><b>Two engines at once</b><span>The state brings legitimacy and every collector; businesses bring revenue that does not wait for a tender or depend on a budget.</span></div>
+   <div><b>Money that grows with recycling</b><span>Batch certificates and producer fees rise with every tonne brought into the formal chain.</span></div>
+   <div><b>No forced fee</b><span>The required part is free. Businesses pay only for tools that pay them back, so nothing feels like a private tax.</span></div>
+   <div><b>The state owns the data, we own the software</b><span>A yearly licence, not a one-off sale. A code copy in escrow protects the state if our company closes.</span></div>
+   <div><b>Legal by design</b><span>Approved companies and Naftal keep collecting. Qatra never touches oil, so it needs no waste approval. Personal data follows Law 18-07 and stays in Algeria.</span></div>
+   <div><b>Neutral</b><span>The state, producers and collectors see the same records, and no payer can change them.</span></div>
+   <div><b>Plugs in, does not compete</b><span>Qatra is the used-oil module of the national waste platform, tested in the field first.</span></div>
+   <div><b>One platform, every garage waste</b><span>Oil first, then oily water, filters, batteries and tyres: the contract grows with each module.</span></div>
+  </div>
+
+  <h3 style="margin-top:32px">Is each part legal?</h3>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Part</th><th>Status</th></tr></thead>
+   <tbody>
+    <tr><td>Private companies collecting used oil</td><td>Legal with a Ministry of Environment approval (decrees 93-162, 04-88); transport needs an authorisation and a tracking slip (decree 04-409). Collecting without approval is illegal</td></tr>
+    <tr><td>Selling the platform to the state</td><td>Legal, through public procurement rules; a grant-funded pilot agreement comes first</td></tr>
+    <tr><td>Producers paying per tonne</td><td>Legal as voluntary contracts now; the eco-organism's rules apply once the decree exists</td></tr>
+    <tr><td>Using data for business customers</td><td>Only aggregated totals, as allowed by the state contract; personal data under Law 18-07 (declaration, consent, no transfer abroad without authorisation)</td></tr>
+    <tr><td>Qatra itself</td><td>Software only: no waste-collection approval needed</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p class="note" style="margin-top:12px">Our reading of the texts, to confirm with a lawyer before the pitch.</p>
+ </div>
+</section>
+
+<section class="band" id="changes">
+ <div class="in">
+  <h2>What we changed in the team's draft, and why</h2>
+  <p>The team's choice stands: the state buys the platform. These changes make that choice hold up in front of the jury.</p>
+  <div class="chg">
+   <div><div><s>Government only</s></div><div>B2G and B2B in parallel<em>The state pays for the public core; collectors, exporters, plants and producers pay for optional tools from day one. If a budget is cut or a tender is slow, revenue does not drop to zero.</em></div></div>
+   <div><div><s>The government owns the solution</s></div><div>The state licenses Qatra and owns all the data; we keep the software, with a code copy in escrow<em>A one-off sale would end the business. A licence keeps us maintaining it, and escrow removes the state's risk.</em></div></div>
+   <div><div><s>Collectors are drivers hired by the government</s></div><div>The state buys Qatra; Naftal and approved private collectors use it<em>Used oil in Algeria is collected by Naftal and ministry-approved companies. A judge who knows the sector would catch the first version, under the first criterion, relevance to Algeria.</em></div></div>
+   <div><div><s>Use is enforced by the government (DEC-01)</s></div><div>Voluntary in the pilot, then a condition of approval, then official under Law 25-02<em>No text requires a specific platform today. Early on, collectors and garages use it because it saves them paperwork; later because the law asks for it.</em></div></div>
+   <div><div><s>Garages first in the value proposition: quick pickup and a receipt</s></div><div>The traced circle first; garages last, as compliance made easy<em>The first line a judge reads should be the circular loop, not a pickup that invites the question "what stops them from going around the app?"</em></div></div>
+   <div><div><s>Channels: web dashboard, mobile apps</s></div><div>Channels are how we reach and sell: pilot agreement, ministry sale, collectors through approval, garages at first visit<em>Apps are part of the product, so they moved to key resources.</em></div></div>
+   <div><div><s>Oil only</s></div><div>One visit, several wastes, with named plants that close the loop<em>Garages also produce oily water, oil filters, batteries and tyres. One platform for all of it is a bigger contract for the state.</em></div></div>
+   <div><div><s>Collectors: fewer wasted trips</s></div><div>Fuller trucks<em>Diesel costs 31 DA a litre, about 7% of what a truck-day costs. Truck time is what collectors save.</em></div></div>
+   <div><div><s>(missing) data access and personal data</s></div><div>Real, measured data for the state; Law 18-07 protection for everyone<em>Published figures disagree (15,000 against 30,000 t collected). That gap is the reason the state needs Qatra.</em></div></div>
+   <div><div><s>Revenue: platform sale, installation, maintenance</s></div><div>Kept, plus a pilot grant, waste modules and a later per-tonne fee<em>Gives the state reasons to extend the contract, and a second source of money if budgets tighten.</em></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="money">
+ <div class="in">
+  <h2>From one wilaya to a national module in four steps</h2>
+  <p>Bars show wilayas covered, out of 58. An illustration, not a forecast.</p>
+  <div class="ph">
+   <div class="r"><div><b>Phase 0 · Pilot</b><small>0–6 months</small></div><div><div class="g"><i class="a" style="width:1.7%"></i></div><p>One wilaya, 1–2 collectors, about 150 garages. Grant through Youth LED Algeria; Qatra Pro free for pilot collectors. <em>Use: voluntary, under a pilot agreement.</em> We measure litres per truck-day and the share of oil traced to a plant.</p></div></div>
+   <div class="r"><div><b>Phase 1 · First contract</b><small>6–18 months</small></div><div><div class="g"><i style="width:6.9%"></i></div><p>The pilot wilaya buys a yearly licence; three more follow. Collectors start paying for Qatra Pro; first batch certificates sold. <em>Use: a condition of collectors' approval</em> (ministerial order, to check with a lawyer).</p></div></div>
+   <div class="r"><div><b>Phase 2 · National module</b><small>18–36 months</small></div><div><div class="g"><i style="width:25.9%"></i></div><p>Qatra becomes the used-oil module of the national waste platform. Oily water, filters, batteries and tyres modules. First producer reports. <em>Use: official under the Law 25-02 implementing decree.</em></p></div></div>
+   <div class="r"><div><b>Phase 3 · All wilayas, EPR</b><small>when the decree is issued</small></div><div><div class="g"><i style="width:100%"></i></div><p>All wilayas. The lubricant eco-organism pays per verified tonne. Used cooking oil module.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="economics">
+ <div class="in">
+  <h2>With both engines, about two wilayas cover the costs</h2>
+  <div class="two">
+   <div>
+    <h3>Year-3 base case, million DA a year</h3>
+    <div class="bars">
+     <div class="r"><span>B2G licences: 6 wilayas × 4.0</span><div class="t"><i class="a" style="width:54.8%"></i></div><span class="v">24.0</span></div>
+     <div class="r"><span>B2G installation: 3 new × 2.5</span><div class="t"><i class="a" style="width:17.1%"></i></div><span class="v">7.5</span></div>
+     <div class="r"><span>B2B batch certificates: 5,000 t</span><div class="t"><i style="width:11.4%"></i></div><span class="v">5.0</span></div>
+     <div class="r"><span>B2B Qatra Pro: 40 trucks</span><div class="t"><i style="width:9.8%"></i></div><span class="v">4.3</span></div>
+     <div class="r"><span>B2B producer reports: 3 brands</span><div class="t"><i style="width:6.8%"></i></div><span class="v">3.0</span></div>
+     <div class="r"><span><b>Revenue</b></span><div class="t"><i class="a" style="width:100%"></i></div><span class="v">43.8</span></div>
+     <div class="r"><span><b>Costs</b></span><div class="t"><i class="m" style="width:45.4%"></i></div><span class="v">19.9</span></div>
+     <div class="r"><span><b>Operating result</b></span><div class="t"><i style="width:54.6%"></i></div><span class="v">23.9</span></div>
+    </div>
+    <p class="note" style="margin-top:12px">Licence includes maintenance and support. Costs: team of 6 (9.4), 3 support and training staff (2.5), hosting, maps and SMS (2.5), installation travel (2.5), legal and Law 18-07 (1.5), B2B sales and test kits (1.5). Amber bars are B2G, blue bars B2B: about 28% of revenue.</p>
+   </div>
+   <div>
+    <h3>Why collectors use it before it is required</h3>
+    <div class="bars">
+     <div class="r"><span>Truck wear and maintenance</span><div class="t"><i style="width:40%"></i></div><span class="v">6,000</span></div>
+     <div class="r"><span>Driver and helper</span><div class="t"><i style="width:26.7%"></i></div><span class="v">4,000</span></div>
+     <div class="r"><span>Overhead</span><div class="t"><i style="width:26.7%"></i></div><span class="v">4,000</span></div>
+     <div class="r"><span>Diesel, 120 km</span><div class="t"><i class="a" style="width:7.3%"></i></div><span class="v">1,100</span></div>
+    </div>
+    <p class="note" style="margin-top:12px">What one truck-day costs a collector, in DA (assumed). Every half-empty trip Qatra avoids saves about 15,000 DA. Diesel is the smallest line, so the pitch is truck time, not fuel.</p>
+   </div>
+  </div>
+  <div class="bigline" style="margin-top:28px">
+   <div><b class="big">4.0 M DA</b><span>per wilaya per year: about €27,000, support included</span></div>
+   <div><b class="big">~2</b><span>wilayas on licence to break even with B2B revenue; about 5 without it</span></div>
+   <div><b class="big">232 M DA</b><span>a year if all 58 wilayas join, before waste modules</span></div>
+     </div>
+ </div>
+</section>
+
+<section class="band alt" id="data">
+ <div class="in">
+  <h2>The state gets real data, and personal data stays protected</h2>
+  <p>Today the state works from estimates and paper. Published figures for the oil collected each year disagree by a factor of two. With Qatra every figure comes from a recorded collection: which site, how many litres, which truck, which plant.</p>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Who</th><th>Sees</th><th>Does not see</th></tr></thead>
+   <tbody>
+    <tr><td>Ministry and national waste agency</td><td>National totals, trends, uncovered areas, the share of oil that reached a plant</td><td>Individual garages, unless an inspection is opened</td></tr>
+    <tr><td>Wilaya directorate</td><td>Every site and collection in its wilaya; records for inspections</td><td>Other wilayas' details</td></tr>
+    <tr><td>Collector</td><td>Its own routes, sites and forecasts</td><td>Other collectors' garages</td></tr>
+    <tr><td>Garage</td><td>Its own collections and disposal records</td><td>Anyone else's data</td></tr>
+    <tr><td>Eco-organism (later)</td><td>Verified totals by wilaya</td><td>Personal data</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p style="margin-top:14px"><b>Law 18-07 is our obligation, not the garages'.</b> Names, phone numbers and locations are personal data: Qatra declares its processing to the national data protection authority, keeps data only as long as the waste rules require, and hosts it in Algeria. What garages gain is compliance with the waste rules (their disposal record), and a guarantee that their data is handled lawfully. Raw data is never sold.</p>
+ </div>
+</section>
+
+<section class="band" id="streams">
+ <div class="in">
+  <h2>One visit, several wastes, each with a plant that takes it</h2>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Waste</th><th>Who takes it in Algeria</th><th>When</th></tr></thead>
+   <tbody>
+    <tr><td>Used motor oil</td><td>Sonatrach's announced regeneration plant; GICA cement plants (the Meftah plant has trialled burning used oil); export</td><td>Pilot</td></tr>
+    <tr><td>Oily water from car washes</td><td>Treatment facilities, to confirm</td><td>Pilot</td></tr>
+    <tr><td>Oil filters</td><td>Scrap metal recovery, after draining</td><td>Phase 2</td></tr>
+    <tr><td>Car batteries</td><td>Eco-Recyclage plant at Aïn Ouassara; lead ingot exports are banned, so lead stays in Algeria</td><td>Phase 2</td></tr>
+    <tr><td>Tyres</td><td>Private firms making road surfacing and aggregate; ENR's planned tyre recycling; GICA's alternative fuel study</td><td>Phase 2</td></tr>
+    <tr><td>Used cooking oil</td><td>Biodiesel makers; certified supply sells in Europe at about €1,200 a tonne</td><td>Phase 3</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p class="note" style="margin-top:12px">Roads: raw used oil does not go into roads. The residue left after re-refining is used in asphalt, at about 5% at most, so roads become an outlet once the re-refinery runs. Tyre rubber already goes into road surfaces.</p>
+ </div>
+</section>
+
+<section class="band alt" id="evidence">
+ <div class="in">
+  <h2>The model copies what worked elsewhere and avoids what failed</h2>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Model</th><th>Who pays</th><th>Result</th><th>What Qatra takes from it</th></tr></thead>
+   <tbody>
+    <tr><td>UK digital waste tracking</td><td>State-run, mandatory</td><td>Required for waste receivers from October 2026, for collectors from October 2027</td><td>States are moving to digital tracking. Algeria announced its own platform in April 2026; we build the used-oil module for it</td></tr>
+    <tr><td>CONOU, Italy</td><td>Levy on lubricants, €70 a tonne since 2021</td><td>58 private collectors; close to all collectable oil collected</td><td>The state sets the rules, private collectors operate, producers fund</td></tr>
+    <tr><td>Cyclevia, France</td><td>Eco-contributions from lubricant sellers</td><td>65.4% collected, 78% regenerated (2023)</td><td>Free for garages; the removal slip is mandatory</td></tr>
+    <tr><td>Used-oil EPR, India (2023–24)</td><td>Producers buy certificates from registered recyclers on a national portal</td><td>A verified tonne of used oil became a unit the state counts</td><td>A state portal built on verified quantities</td></tr>
+    <tr><td>ROSE Foundation, South Africa</td><td>Voluntary levy on new oil</td><td>Runs without a government levy</td><td>Producers can co-fund before a law forces them</td></tr>
+    <tr class="warn"><td>Recykal, India</td><td>Scrap trading, plus EPR services</td><td>Rs 34 crore loss in FY24; 85% of revenue from trading scrap</td><td>Warning: trading the material eats the margin. We do not touch the oil</td></tr>
+    <tr class="warn"><td>Vertex Energy, US</td><td>Refining and re-refining</td><td>Chapter 11 bankruptcy, September 2024</td><td>Warning: plants carry commodity risk. We stay software</td></tr>
+   </tbody>
+  </table>
+  </div>
+
+  <div class="two" style="margin-top:36px">
+   <div>
+    <h3>Forecast error, 5 simulated cities (WAPE, lower is better)</h3>
+    <div class="bars">
+     <div class="r"><span>Owners' declarations</span><div class="t"><i class="m" style="width:100%"></i></div><span class="v">25.4%</span></div>
+     <div class="r"><span>Last pickup interval</span><div class="t"><i class="m" style="width:79%"></i></div><span class="v">20.1%</span></div>
+     <div class="r"><span>3-pickup average</span><div class="t"><i class="m" style="width:69.3%"></i></div><span class="v">17.6%</span></div>
+     <div class="r"><span><b>Qatra model</b></span><div class="t"><i style="width:65.3%"></i></div><span class="v">16.6%</span></div>
+     <div class="r"><span>Perfect knowledge (limit)</span><div class="t"><i class="m" style="width:52.4%"></i></div><span class="v">13.3%</span></div>
+    </div>
+   </div>
+   <div>
+    <h3>What to say about it</h3>
+    <p>About a third less error than trusting what garage owners declare, with no sensors.</p>
+    <p>After a site's first pickup the model is at 18.4% error, against 25.2% for declarations and 20.1% for simple methods. That is where a new network starts.</p>
+    <p>It gives a range, not only a number, which the route planner uses to avoid overflowing drums.</p>
+    <p class="note">These results come from simulated data (forecasting/output/metrics_5_seeds.csv). They show the method works, not how accurate it will be in Algeria.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="risks">
+ <div class="in">
+  <h2>The risks a judge will raise, with our answer</h2>
+  <div class="risk">
+   <div><b>No text requires the platform yet</b><span>Voluntary in the pilot because it saves paperwork and truck time; then an approval condition; then the Law 25-02 decree.</span></div>
+   <div><b>Selling to the state is slow</b><span>Start with a pilot agreement and a grant, not a tender. Check whether labelled startups get easier access to public contracts.</span></div>
+   <div><b>One customer</b><span>Not one: collectors, exporters, plants and producers pay in parallel with the state.</span></div>
+   <div><b>A payer influences the data</b><span>Neutrality written into the state contract: one set of records, read-only for every payer.</span></div>
+   <div><b>Our company closes</b><span>Source-code escrow: the state receives the code and keeps its data.</span></div>
+   <div><b>The state builds its own platform</b><span>We plug into it as the used-oil module, already tested in the field. Approach the High Commission for Digitalisation early.</span></div>
+   <div><b>Downstream is blocked: tanks are full</b><span>Batches of known origin help each export authorisation and feed the future regeneration plant. Qatra does not fix this alone.</span></div>
+   <div><b>Informal buyers keep the oil</b><span>Offer them registration as sub-collectors working for an approved collector.</span></div>
+   <div><b>Data used against small garages</b><span>Service before sanctions; the ministry sees totals; detail only for an opened inspection.</span></div>
+   <div><b>Prices are guesses</b><span>Yes, until the wilaya directorate, two collectors and one exporter confirm them.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="jury">
+ <div class="in">
+  <h2>Where each jury criterion is answered</h2>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Criterion</th><th>Our answer</th></tr></thead>
+   <tbody>
+    <tr><td>Relevance to Algeria</td><td>National volumes, Algerian law (Law 25-02, decrees 05-315 and 04-409), real actors: Naftal, approved collectors, wilaya directorates, GICA, Sonatrach</td></tr>
+    <tr><td>Innovation or adaptation</td><td>Adapts digital waste tracking (UK, India) and EPR (Italy, France) to Algeria; B2G and B2B in parallel; forecast-based routes with no sensors</td></tr>
+    <tr><td>Working demo</td><td>Forecast, route, collection record and plant confirmation on 30–50 simulated sites</td></tr>
+    <tr><td>Scientific evidence</td><td>Backtest on 5 simulated cities with honest baselines; routing based on Aksen et al. (2012, 2014)</td></tr>
+    <tr><td>Potential and unintended consequences</td><td>The full loop traced; data rules; risks above (informal buyers, full tanks, data misuse)</td></tr>
+    <tr><td>Next steps</td><td>The five steps below, then Phase 0</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="next">
+ <div class="in">
+  <h2>Next steps: secure the pilot partner first</h2>
+  <ol class="steps">
+   <li><b>Meet the wilaya environment directorate</b>: would it sign a pilot agreement, and what records does it need from garages and collectors?</li>
+   <li><b>Ask a lawyer</b>: the procurement route, the data and escrow clauses of the state contract, how recording can become a condition of collectors' approval, and our Law 18-07 declaration.</li>
+   <li><b>Talk to 2 lubricant brands</b> about producer reports and a per-tonne fee before the decree.</li>
+   <li><b>Call 2 approved collectors</b>: trucks, how routes are planned today, what a truck-day costs, and whether 9,000 DA per truck per month for Qatra Pro is acceptable.</li>
+   <li><b>Call 1 exporter or cement plant</b>: would they pay about 1,000 DA a tonne for a batch certificate?</li>
+   <li><b>Contact GICA and Sonatrach</b> about confirming the batches they receive, which closes the loop.</li>
+   <li><b>Prepare the GEF SGP application</b> with Youth LED Algeria; apply for the startup label.</li>
+  </ol>
+ </div>
+</section>
+
+<section class="band alt" id="sources">
+ <div class="in">
+  <h2>Sources</h2>
+  <p class="note">Figures in conflict: Naftal is cited at 15,000–18,000 t a year, while a January 2025 report cites about 30,000 t for the Sonatrach group. The national waste agency reports 65,000 t of batteries a year "100% recovered", which other sources dispute. Confirm before quoting.</p>
+  <ul class="src">
+   <li><a href="https://elwatan.dz/des-tonnes-dhuiles-de-vidange-risquent-de-se-retrouver-dans-la-nature-une-veritable-menace-pour-lenvironnement/">El Watan, Sept. 2025: volumes and collection rate</a></li>
+   <li><a href="https://www.me.gov.dz/wp-content/uploads/2024/05/liste-collecteurs-2024.pdf">Ministry of Environment: approved collectors, 2024 (PDF)</a></li>
+   <li><a href="https://elwatan.dz/recuperation-et-stockage-des-huiles-usagees-les-collecteurs-interpellent-les-autorites/">El Watan, Sept. 2025: collectors' full tanks, export permits</a></li>
+   <li><a href="https://allafrica.com/stories/202501200163.html">AllAfrica, Jan. 2025: Sonatrach regeneration plant</a></li>
+   <li><a href="https://www.aps.dz/fr/algerie/sante-et-environnement/mnkk7dso-krikou-souligne-l-importance-de-la-plateforme-numerique-de-suivi-de-la-gestion-et-de-la-valorisation-des-dechets">APS: national digital waste platform</a></li>
+   <li><a href="https://leap.unep.org/en/countries/dz/national-legislation/loi-ndeg-25-02-du-21-chaabane-1446-correspondant-au-20-fevrier">UNEP LEAP: Law 25-02</a></li>
+   <li><a href="https://news.radioalgerie.dz/fr/node/77012">Radio Algérie: diesel at 31 DA a litre from Jan. 2026</a></li>
+   <li><a href="https://www.cemnet.com/News/story/164371/meftah-holds-co-processing-trials.html">CemNet: Meftah co-processing trials</a></li>
+   <li><a href="https://news.radioalgerie.dz/fr/node/79057">Radio Algérie: GICA alternative fuels</a></li>
+   <li><a href="https://fr.allafrica.com/stories/202501230502.html">AllAfrica: batteries and the national waste agency</a></li>
+   <li><a href="https://www.recyclingtoday.com/news/recyclex-auto-batteries">Recycling Today: Algerian battery recycling plant</a></li>
+   <li><a href="https://reveildalgerie.dz/FR/lalgerie-interdit-lexportation-de-lingots-de-plomb">Réveil d'Algérie: lead ingot export ban</a></li>
+   <li><a href="https://www.algerie360.com/gestion-des-dechets-industriels-vers-la-mise-en-place-de-filieres-dactivites/">Algérie360: tyre recycling firms</a></li>
+   <li><a href="https://www.algerie360.com/lentreprise-nationale-de-recuperation-projette-de-recycler-les-pneus-usages/">Algérie360: ENR tyre project</a></li>
+   <li><a href="https://www.fhwa.dot.gov/pavement/asphalt/binder/HIF_2024_1_Page_Summary_Responsible_Use_of_Re-Refined_Engine_Oil_Bottoms.pdf">FHWA: re-refined oil residue in asphalt</a></li>
+   <li><a href="https://www.gov.uk/government/publications/digital-waste-tracking-service/mandatory-digital-waste-tracking">GOV.UK: mandatory digital waste tracking</a></li>
+   <li><a href="https://www.renewablematter.eu/en/Used-Oils-CONOU-Winning-Model-EPR">Renewable Matter: CONOU</a></li>
+   <li><a href="https://filieres-rep.ademe.fr/en/filieres-REP/filiere-LUB">ADEME: French lubricant EPR scheme</a></li>
+   <li><a href="https://cpcb.nic.in/uploads/Projects/usedoil/Used_Oil_FAQ.pdf">CPCB: India used-oil EPR</a></li>
+   <li><a href="https://www.engineeringnews.co.za/article/from-generator-to-recovery-how-south-africa-manages-used-oil-2026-07-14">Engineering News: South Africa and ROSE</a></li>
+   <li><a href="https://entrackr.com/fintrackr/morgan-stanley-backed-recykals-scale-dips-in-fy24-losses-spike-31-8754793">Entrackr: Recykal FY24</a></li>
+   <li><a href="https://www.bloomberg.com/news/articles/2024-09-25/oil-refiner-vertex-energy-files-bankruptcy-explores-sale">Bloomberg: Vertex Energy bankruptcy</a></li>
+   <li><a href="https://www.fastmarkets.com/insights/european-uco-and-animal-fat-prices-jump-on-strong-demand-and-geopolitical-tensions/">Fastmarkets: used cooking oil prices</a></li>
+   <li><a href="https://www.thegef.org/topics/gefsgp">GEF: Small Grants Programme</a></li>
+   <li><a href="https://symbiose.youthled.org/en/rules">SYMBIOSE rules and jury criteria</a></li>
+  </ul>
+ </div>
+</section>
+
+<footer class="band"><div class="in"><p>Qatra · Team Trifolim · SYMBIOSE hackathon, Cherchell, December 2026. Prices and the year-3 case are assumptions; forecast results come from simulated data.</p></div></footer>
+
+<script>
+{
+ const tg=document.getElementById('tg');
+ const set=()=>document.body.classList.toggle('show',tg.checked);
+ tg.addEventListener('change',set);set();
+}
+</script>
+</body>
+</html>

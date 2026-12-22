@@ -1,0 +1,261 @@
+site_id,name,lat,lon,osm_id,site_type,capacity_l,open_friday,declared_changes_per_day,maps_listed,maps_reviews,measure_method
+0,Station-Service Naftal 1er Mai,36.7612384,3.0572963,node/287467691,station_service,600,True,4.0,True,10.0,graduated_container
+1,Naftal Mohamed V,36.7661342,3.0480838,node/318466644,station_service,600,True,6.5,True,9.0,estimate
+2,Station service Djenan Mahydine,36.756426,3.0491562,node/319843890,station_service,600,True,4.9,True,24.0,estimate
+3,Gé Soleil,36.7688804,3.0132953,node/320950289,station_service,600,True,3.0,True,16.0,estimate
+4,City Badr - Autoroute,36.7172041,3.081437,node/326375340,station_service,600,True,17.1,True,13.0,graduated_container
+5,Station service City maya,36.7304068,3.1031753,node/326715485,station_service,600,True,8.3,True,30.0,estimate
+6,Madania Auto-route,36.7357415,3.1349772,node/326859133,station_service,600,True,1.4,True,12.0,estimate
+7,Birkhadem 1,36.7201559,3.0505514,node/374522205,station_service,600,True,13.4,True,34.0,estimate
+8,Station service Kharouba,36.7448177,3.0973278,node/446470039,station_service,600,True,7.9,True,31.0,graduated_container
+9,Station service Tripoli Hossein Dey,36.7437165,3.0965607,node/446470040,station_service,600,True,2.6,True,17.0,graduated_container
+10,Station Service Hussein Dey,36.7402855,3.0956742,node/446470041,station_service,600,True,2.3,True,8.0,estimate
+11,Station service La Résidence,36.7405026,3.0897734,node/446470042,station_service,600,True,1.0,True,3.0,estimate
+12,Station service Les fusillés,36.7411936,3.0840058,node/446470047,station_service,600,True,9.4,True,18.0,estimate
+13,Station service Madania,36.7387546,3.0675475,node/446470057,station_service,600,True,4.1,True,8.0,estimate
+14,Station service Naftal Madania 2,36.7382871,3.0691914,node/446470060,station_service,600,True,8.5,True,9.0,graduated_container
+15,Belcourt بلكور,36.7478981,3.0701935,node/446470061,station_service,600,True,4.0,True,10.0,graduated_container
+16,Belcourt 2 بلكور,36.7485515,3.0694639,node/446470062,station_service,600,True,10.6,True,26.0,graduated_container
+17,Station service El Hamma محطة وقود الحامة,36.7529666,3.0688202,node/446470064,station_service,600,True,4.8,True,54.0,graduated_container
+18,Station service Aissat Idir,36.7583642,3.0621171,node/446470066,station_service,600,True,5.9,True,32.0,estimate
+19,المدنيةStation service,36.7471677,3.0643353,node/446470068,station_service,600,True,1.9,True,17.0,graduated_container
+20,Station service Makam El Chahid,36.7469452,3.0641015,node/446470069,station_service,600,True,6.1,True,26.0,estimate
+21,Chéraga-Centre,36.7690392,2.9610515,node/539650588,station_service,600,True,7.6,True,28.0,graduated_container
+22,أولاد فايت,36.732849,2.9655218,node/561129723,station_service,600,True,7.9,True,4.0,estimate
+23,Station service Paradou Hydra,36.7480236,3.0322328,node/650336912,station_service,600,True,7.7,True,41.0,graduated_container
+24,Bir Mourad Raïs,36.737646,3.0487061,node/958646000,station_service,600,True,4.8,True,9.0,estimate
+25,Kouba Centre,36.7290996,3.0891658,node/1001134586,station_service,600,True,1.8,True,17.0,estimate
+26,Kouba Stade,36.7289467,3.0895401,node/1001134587,station_service,600,True,5.4,True,7.0,estimate
+27,Omar ben hadad Koubz,36.7295948,3.0890921,node/1001134589,station_service,600,True,6.3,True,34.0,graduated_container
+28,Kouba Centre,36.7318125,3.0880565,node/1001136215,station_service,600,True,5.6,True,16.0,graduated_container
+29,محطة خدمة البحر والشمس,36.7340306,3.0999337,node/1087937818,station_service,600,False,4.4,False,,graduated_container
+30,City Badr,36.7203028,3.093041,node/1087945222,station_service,600,True,3.1,True,7.0,graduated_container
+31,Ben Aknoun,36.7553729,3.0077648,node/1088007314,station_service,600,True,11.5,True,28.0,graduated_container
+32,Birkhadem 3,36.7139466,3.0475473,node/1088995354,station_service,600,True,3.8,True,17.0,graduated_container
+33,Les Vergers,36.7268291,3.0501008,node/1088995358,station_service,600,True,7.2,True,34.0,estimate
+34,Station Service,36.7018914,3.1032986,node/1242624608,station_service,600,True,4.2,True,7.0,estimate
+35,Aérobabitat,36.7657782,3.045095,node/1312803383,station_service,600,True,8.2,True,30.0,graduated_container
+36,Cima motors,36.7567447,3.0149103,node/1315025121,concessionnaire,600,False,2.2,True,18.0,graduated_container
+37,Place Hydra,36.7479286,3.0400615,node/1337246373,station_service,600,True,1.8,True,22.0,graduated_container
+38,El Mouradia المرادية,36.7520032,3.0482769,node/1337269304,station_service,600,True,5.4,True,15.0,estimate
+39,,36.7184213,2.9937196,node/1351192392,mecanicien,200,False,1.8,True,8.0,graduated_container
+40,Station Service la caps,36.6992184,3.0160208,node/1368831453,station_service,600,True,7.5,True,59.0,estimate
+41,Station El Gantra,36.7037698,3.0335305,node/1368831454,station_service,600,True,3.5,True,20.0,graduated_container
+42,,36.7603168,2.9911038,node/1727534480,vidange,400,True,4.0,False,,estimate
+43,Mercedes-Benz,36.7443104,2.9737229,node/1727601752,concessionnaire,600,False,2.3,True,6.0,estimate
+44,Mobilis,36.7537776,2.9819092,node/1727623548,concessionnaire,600,False,8.5,True,6.0,estimate
+45,,36.7961239,3.0511737,node/1727712629,station_service,600,True,7.4,True,4.0,estimate
+46,Place Hydra,36.747,3.0405092,node/1866349400,station_service,600,True,3.5,True,6.0,graduated_container
+47,Bir Mourad Raïs 2,36.7397331,3.0515626,node/2208801190,station_service,600,True,5.0,False,,graduated_container
+48,Aïn Naâdja,36.7088491,3.0824613,node/2209210346,station_service,600,True,5.2,True,18.0,estimate
+49,Toyota,36.7509905,3.017901,node/2262233848,concessionnaire,600,False,2.8,True,14.0,estimate
+50,Opel,36.7335363,3.0621355,node/2268958045,concessionnaire,600,False,3.0,True,6.0,graduated_container
+51,Concessionnaire Renault Algérie,36.7669734,3.0406392,node/2447314341,concessionnaire,600,False,2.1,True,6.0,estimate
+52,MAN,36.6920506,3.0578944,node/2526109801,concessionnaire,600,False,6.3,True,42.0,graduated_container
+53,Motors Algérie (BMW) moto,36.7416894,3.093982,node/2660488365,concessionnaire,600,False,6.4,True,13.0,estimate
+54,Naftal 2 Château-neuf,36.7690343,3.0220747,node/2664740830,station_service,600,True,11.7,True,67.0,estimate
+55,Citroen,36.7866321,3.0484094,node/2668442144,concessionnaire,600,False,3.3,True,14.0,estimate
+56,Peugeot,36.792151,3.0532538,node/2672832604,concessionnaire,600,False,1.2,True,20.0,estimate
+57,Maruti,36.7717505,3.0172668,node/2672874473,concessionnaire,600,False,9.0,True,21.0,estimate
+58,Station service Jenint Tounis,36.7646463,3.0387252,node/2684139282,station_service,600,True,4.5,True,5.0,estimate
+59,Hôtel El Djazaïr,36.755115,3.0472255,node/2692483854,station_service,600,True,10.1,True,55.0,graduated_container
+60,,36.7882564,3.0539912,node/2720706573,vidange,400,False,6.7,True,31.0,estimate
+61,,36.7868773,3.0485892,node/2720706576,vidange,400,False,30.8,False,,graduated_container
+62,Setaifi,36.78683,3.0488869,node/2720706590,mecanicien,200,True,1.3,True,11.0,estimate
+63,,36.7860696,3.0451667,node/2720706597,mecanicien,200,False,4.3,False,,graduated_container
+64,,36.7697262,3.0273252,node/2754485127,mecanicien,200,False,9.2,True,14.0,graduated_container
+65,El Biar,36.7686464,3.031401,node/2754535581,station_service,600,True,6.4,True,37.0,graduated_container
+66,,36.7729437,3.0190011,node/2755765512,mecanicien,200,False,1.7,False,,estimate
+67,frain,36.7728373,3.0184353,node/2755765516,specialiste,200,False,0.1,True,1.0,graduated_container
+68,,36.772489,3.0238281,node/2755765522,vidange,400,True,3.5,True,85.0,graduated_container
+69,,36.7725947,3.0235563,node/2755765523,mecanicien,200,False,2.8,True,11.0,estimate
+70,,36.7729834,3.0188362,node/2755765524,mecanicien,200,False,3.4,False,,estimate
+71,,36.7789406,3.0160945,node/2755765528,vidange,400,True,4.0,False,,graduated_container
+72,,36.7724829,3.0176614,node/2755765531,mecanicien,200,False,1.7,False,,graduated_container
+73,Mécanicien station-service Châteauneuf,36.7690021,3.0219235,node/2762010754,vidange,400,False,11.3,False,,graduated_container
+74,agent agrée hyundai,36.7269745,3.0746762,node/2767339810,concessionnaire,600,False,5.2,True,39.0,estimate
+75,صفاحة و دهن سيارات,36.7879303,3.0525994,node/2767339873,tolier,200,False,0.5,False,,graduated_container
+76,"Sodi Automotiv (Fiat, Lancia, Alfa)",36.7472714,3.0857255,node/2768532936,concessionnaire,600,False,3.6,True,36.0,estimate
+77,,36.7690303,3.0244903,node/2792056327,mecanicien,200,False,1.1,False,,graduated_container
+78,Climatisation,36.7938339,3.0517632,node/2793290210,specialiste,200,False,0.2,True,5.0,graduated_container
+79,Chevrolet,36.7330718,3.0603361,node/2793796928,concessionnaire,600,False,6.4,True,159.0,estimate
+80,,36.7290898,3.0742815,node/2793796929,vidange,400,True,5.2,False,,graduated_container
+81,Motrio,36.7295721,3.0752401,node/2793796932,concessionnaire,600,False,13.3,True,22.0,graduated_container
+82,Mondial Auto,36.7366994,3.0327186,node/2793874669,concessionnaire,600,False,2.6,True,29.0,estimate
+83,,36.735581,3.0646925,node/2798858944,concessionnaire,600,False,5.3,True,19.0,estimate
+84,Ford,36.7503095,3.0393972,node/2804843828,concessionnaire,600,False,3.4,True,28.0,estimate
+85,St Raphaël,36.7692755,3.0341805,node/2826123619,station_service,600,True,11.3,False,,estimate
+86,Opel,36.7604221,2.9875844,node/2844260121,concessionnaire,600,False,3.1,True,11.0,estimate
+87,Saint-George 1 سان جورج,36.7557393,3.0470592,node/2867705359,station_service,600,True,3.3,True,17.0,estimate
+88,,36.7831468,3.0487287,node/2883194988,mecanicien,200,False,9.5,True,30.0,graduated_container
+89,Peugeot,36.7662903,3.0558496,node/2968139977,concessionnaire,600,False,8.0,True,48.0,graduated_container
+90,,36.7864859,3.044667,node/2988613877,vidange,400,False,3.1,False,,estimate
+91,Station service Kharouba 1,36.7460222,3.0966088,node/3003272523,station_service,600,True,8.1,True,18.0,graduated_container
+92,,36.7900914,3.0484935,node/3033268891,vidange,400,False,9.6,True,121.0,estimate
+93,,36.7629961,3.040089,node/3042181453,vidange,400,False,7.5,True,25.0,estimate
+94,Hyundai Telemly,36.7628127,3.0442269,node/3065000054,concessionnaire,600,False,3.5,True,10.0,graduated_container
+95,KIA Motors,36.742571,3.1108991,node/3070049286,concessionnaire,600,False,7.0,True,17.0,graduated_container
+96,,36.722061,3.1204368,node/3076748825,vidange,400,False,21.6,False,,graduated_container
+97,,36.7245329,3.0597139,node/3089099956,vidange,400,False,10.2,True,22.0,estimate
+98,,36.7549479,3.0639358,node/3092512036,mecanicien,200,False,1.7,False,,graduated_container
+99,Douib Auto Suzuki bachjrah,36.7137498,3.0955226,node/3095536557,concessionnaire,600,False,7.6,True,78.0,graduated_container
+100,,36.7136966,3.0938995,node/3095540843,mecanicien,200,True,1.5,False,,estimate
+101,FAW,36.7190983,3.0772535,node/3095540846,concessionnaire,600,False,13.4,False,,estimate
+102,JMC JAC,36.7453545,3.0960947,node/3100313420,concessionnaire,600,False,3.3,True,12.0,graduated_container
+103,Mazda Chery,36.7434218,3.0989266,node/3100313421,concessionnaire,600,False,8.4,True,24.0,estimate
+104,Vidange et Gerésage,36.7458287,3.0963669,node/3100318930,vidange,400,False,4.8,True,40.0,estimate
+105,,36.76067,3.0510535,node/3102188622,mecanicien,200,False,1.6,True,5.0,graduated_container
+106,,36.7219158,3.1462669,node/3109238097,concessionnaire,600,False,6.1,True,21.0,estimate
+107,VAG_DZ,36.6987239,3.0563303,node/3120938947,concessionnaire,600,False,6.0,True,9.0,estimate
+108,Chateauneuf,36.7690361,3.0209302,node/3133834323,station_service,600,True,3.7,True,5.0,graduated_container
+109,القلب المقدس,36.7636764,3.0474288,node/3150325830,station_service,600,True,4.6,True,5.0,estimate
+110,Station service Oued El Roman,36.7465099,2.9965867,node/3195853104,station_service,600,True,13.0,True,80.0,graduated_container
+111,Consessionnaire auto multimarque,36.7079599,2.9964331,node/3196957736,concessionnaire,600,False,2.8,True,8.0,graduated_container
+112,,36.7886999,3.0172513,node/3270385306,vidange,400,False,3.9,True,59.0,estimate
+113,Peugeot,36.7736846,3.0540533,node/3362193523,concessionnaire,600,False,10.7,True,23.0,graduated_container
+114,,36.7159499,2.9978278,node/3636880552,mecanicien,200,True,6.4,False,,graduated_container
+115,Réparation de cardans,36.7875089,3.0410949,node/3647647239,specialiste,200,False,0.2,False,,estimate
+116,Tolie général,36.7231545,3.0126161,node/3668593519,tolier,200,False,0.2,False,,estimate
+117,General Auto,36.7708339,3.0142848,node/3743651379,mecanicien,200,False,1.4,True,16.0,estimate
+118,Hyundai,36.7429824,3.0710765,node/3749271439,concessionnaire,600,False,11.4,True,75.0,estimate
+119,,36.7196476,3.0301331,node/3773238657,mecanicien,200,False,9.5,True,7.0,estimate
+120,Dacia داسيا,36.7570859,3.0631387,node/3778447820,concessionnaire,600,False,5.7,True,23.0,graduated_container
+121,El biar 3,36.7690582,3.024652,node/3787104503,station_service,600,True,8.4,True,40.0,graduated_container
+122,Kalmar vidange,36.7594774,3.0622787,node/3787104889,vidange,400,False,3.1,False,,estimate
+123,Station Service Les Vergers,36.7279182,3.0493654,node/3808794837,station_service,600,True,12.7,True,46.0,graduated_container
+124,Advance Auto Parts,36.7882227,3.053435,node/3842575806,mecanicien,200,False,3.6,False,,estimate
+125,Renault,36.7568094,3.0641336,node/3959087407,concessionnaire,600,False,2.6,True,4.0,estimate
+126,Hund,36.7291673,3.1381757,node/4069996701,concessionnaire,600,False,4.2,True,6.0,graduated_container
+127,installation d'alarme et de mini chaînes,36.7401564,2.9963929,node/4122909893,concessionnaire,600,False,6.8,True,5.0,estimate
+128,Proglass pare-brise voiture,36.7194206,3.08873,node/4158106281,specialiste,200,False,0.2,False,,graduated_container
+129,,36.7371392,3.0984526,node/4235411213,concessionnaire,600,False,10.5,False,,graduated_container
+130,رينو للورشة الإصلاح السيارات,36.7278325,2.9666976,node/4282811383,concessionnaire,600,False,1.8,True,35.0,graduated_container
+131,بيع السيارات,36.7289597,2.9674324,node/4282815490,concessionnaire,600,False,4.4,True,79.0,estimate
+132,Carrosserie auto,36.7851966,3.0266064,node/4295718399,concessionnaire,600,False,7.1,True,99.0,estimate
+133,Carrosserie automobile,36.7877212,3.038261,node/4295728659,tolier,200,False,0.2,False,,estimate
+134,carrosserie automobile,36.7847765,3.0422383,node/4295729931,tolier,200,False,0.2,False,,estimate
+135,Autos occasion,36.7320664,3.0719135,node/4312147744,concessionnaire,600,False,5.5,True,15.0,graduated_container
+136,,36.729357,3.1269633,node/4332607705,mecanicien,200,False,7.0,False,,estimate
+137,Autoforme,36.7035916,3.0163795,node/4359700995,vidange,400,False,7.7,True,21.0,estimate
+138,,36.7138455,2.9825644,node/4394574896,vidange,400,False,8.5,True,21.0,estimate
+139,Réparation tresse de volant,36.7699545,3.0349713,node/4413854090,concessionnaire,600,False,4.2,True,34.0,estimate
+140,sovac volkswagen service,36.7337688,3.1238299,node/4419078393,concessionnaire,600,False,31.0,True,93.0,graduated_container
+141,Vulcanisation et mécanique auto Athmane,36.7834655,3.0278168,node/4420998489,specialiste,200,False,0.2,True,12.0,estimate
+142,,36.7116292,3.092059,node/4489115790,concessionnaire,600,False,15.5,True,42.0,estimate
+143,,36.7119036,3.0879102,node/4511266991,mecanicien,200,False,6.1,False,,estimate
+144,Renault dely ibrahim,36.7504261,2.9862625,node/4535327490,concessionnaire,600,False,2.9,True,50.0,graduated_container
+145,Réparateur de radiateur auto/moto,36.7635613,3.0559042,node/4536221870,atelier_motos,100,False,6.1,True,16.0,estimate
+146,mécanique auto,36.7707858,3.0593322,node/4536221871,vidange,400,False,22.0,True,49.0,graduated_container
+147,Accessoires auto,36.7034324,3.0776041,node/4544633890,concessionnaire,600,False,4.4,True,66.0,estimate
+148,,36.7123774,3.0879077,node/4555504952,vidange,400,True,6.5,True,18.0,estimate
+149,Electricien Automobile,36.7122635,3.0879265,node/4555506459,specialiste,200,False,0.5,True,2.0,graduated_container
+150,,36.7123516,3.0874169,node/4555509619,vidange,400,False,1.4,False,,estimate
+151,Réparation mécanique automobile,36.712414,3.0873726,node/4555510708,mecanicien,200,False,2.1,True,9.0,graduated_container
+152,,36.7649299,3.0442267,node/4564222612,mecanicien,200,False,3.4,True,13.0,graduated_container
+153,,36.7674479,3.0483718,node/4564222613,station_service,600,True,8.3,True,33.0,estimate
+154,,36.7452815,2.950484,node/4565368542,vidange,400,True,1.9,False,,graduated_container
+155,Mécanique Express,36.7237755,3.0741644,node/4623235991,mecanicien,200,False,2.2,True,29.0,estimate
+156,Clim Auto,36.7332434,3.1045023,node/4624285699,concessionnaire,600,False,1.8,True,7.0,graduated_container
+157,Pare-choc Carénage,36.733024,3.1044973,node/4624301389,tolier,200,False,0.2,False,,estimate
+158,Scanner Auto,36.7330761,3.1043944,node/4624301489,specialiste,200,False,0.2,True,4.0,estimate
+159,زونكة,36.7110145,3.0633987,node/4635793189,specialiste,200,False,0.4,False,,estimate
+160,Hattab Naim Renault Dacia,36.7354139,2.9537628,node/4681757389,concessionnaire,600,False,5.1,True,12.0,graduated_container
+161,Parallélisme/suspension Mhamdi (jolie-vue),36.7277658,3.0747268,node/4888258621,specialiste,200,False,0.1,False,,estimate
+162,,36.772925,3.0179844,node/4927181522,concessionnaire,600,False,2.1,True,27.0,graduated_container
+163,Naftal,36.7337475,3.1001491,node/4943169221,station_service,600,True,2.2,False,,graduated_container
+164,,36.7737922,2.9728778,node/4948814539,tolier,200,False,0.2,False,,graduated_container
+165,Port D'Alger,36.773477,3.0620655,node/4974196216,station_service,600,True,8.2,True,31.0,graduated_container
+166,,36.773289,3.0428394,node/4974196217,station_service,600,True,12.6,True,25.0,estimate
+167,Dehairi,36.721319,3.1460935,node/4996282247,vidange,400,False,3.6,False,,graduated_container
+168,Fiat,36.7595749,2.9663759,node/5097617990,concessionnaire,600,False,5.2,True,11.0,estimate
+169,Motrio (cheraga),36.77447,2.9532729,node/5103376327,concessionnaire,600,False,4.4,False,,graduated_container
+170,,36.7748022,2.9531029,node/5106327821,concessionnaire,600,False,5.1,True,27.0,estimate
+171,Hyundai,36.7463691,3.0876207,node/5130679560,concessionnaire,600,False,2.5,True,23.0,graduated_container
+172,,36.713563,2.9973175,node/5141356801,mecanicien,200,False,6.5,True,27.0,estimate
+173,Pare-brise Plus,36.7585986,2.9612219,node/5405034027,specialiste,200,False,0.5,False,,graduated_container
+174,Renault,36.743853,3.0939408,node/5442551123,concessionnaire,600,False,9.1,True,68.0,estimate
+175,Renault,36.7435507,3.0942598,node/5442554024,concessionnaire,600,False,5.4,True,13.0,estimate
+176,rezki mecano,36.7512341,3.069274,node/5443263621,vidange,400,False,5.0,False,,graduated_container
+177,Vulcanisation,36.7173706,3.0812359,node/5448390149,specialiste,200,False,0.3,True,3.0,graduated_container
+178,Vulcanisation,36.729728,2.9971191,node/5448390150,specialiste,200,False,0.7,False,,estimate
+179,,36.7535842,2.9773947,node/5482876723,concessionnaire,600,False,2.6,True,28.0,estimate
+180,,36.7676794,3.0537018,node/5493365867,vidange,400,False,4.3,True,60.0,estimate
+181,Scanner auto chez mouhamed,36.718571,3.1428267,node/5531759898,specialiste,200,False,0.2,False,,graduated_container
+182,,36.7697547,2.9535528,node/5585968723,concessionnaire,600,False,2.8,True,48.0,estimate
+183,Renault رينو,36.7572694,3.0632957,node/5589462064,concessionnaire,600,False,1.3,True,6.0,estimate
+184,,36.7379624,2.9899577,node/5616974921,concessionnaire,600,False,2.0,True,21.0,graduated_container
+185,,36.697128,2.9792306,node/5640122198,mecanicien,200,False,3.7,True,2.0,graduated_container
+186,,36.7519106,3.0485336,node/5640124908,station_service,600,True,8.6,True,17.0,graduated_container
+187,Ford service,36.7261032,3.0103973,node/5640132092,concessionnaire,600,False,4.3,True,50.0,graduated_container
+188,Station service Tripoli Hossein Dey,36.7436254,3.0961376,node/5641635841,station_service,600,True,6.0,True,32.0,estimate
+189,,36.7365642,3.0979832,node/5641664621,concessionnaire,600,False,7.0,True,14.0,graduated_container
+190,,36.7405743,3.0896072,node/5641664622,concessionnaire,600,False,2.6,True,24.0,estimate
+191,Station-Service Naftal 1er Mai,36.7599054,3.0560175,node/5652229326,station_service,600,True,8.6,True,65.0,estimate
+192,عجلات السيارات,36.7248393,3.0992196,node/5779544755,specialiste,200,False,0.1,False,,graduated_container
+193,,36.7320775,3.1379639,node/5796167654,specialiste,200,False,0.3,True,14.0,estimate
+194,موتريو,36.7127773,3.0869403,node/5826992189,concessionnaire,600,False,6.9,True,3.0,estimate
+195,ميكانيكي مرسيدس مراد,36.7244285,3.0825133,node/5841486685,concessionnaire,600,False,8.6,True,18.0,graduated_container
+196,ميكانيكي مرسيدس مراد,36.7231797,3.0778561,node/5841486686,concessionnaire,600,False,11.3,True,17.0,estimate
+197,,36.7379169,2.9899677,node/5907291585,vidange,400,False,6.6,False,,graduated_container
+198,,36.740202,3.1041619,node/5961186591,station_service,600,True,17.6,True,94.0,estimate
+199,,36.696597,3.0722028,node/5998886187,mecanicien,200,False,3.9,False,,estimate
+200,NAFTAL GPL,36.7260136,3.1497602,node/6055553224,specialiste,200,False,0.3,False,,graduated_container
+201,,36.7340918,3.0393281,node/6069985846,vidange,400,False,5.0,True,30.0,estimate
+202,ITKAN SIRGHAZ,36.7873724,2.9688421,node/6256139187,specialiste,200,False,0.1,True,1.0,estimate
+203,محطة نفطال,36.7635275,3.0469791,node/6673631989,station_service,600,True,2.6,True,11.0,graduated_container
+204,GHAZEL SARL (DERBAL & ARRACHICHE),36.7454144,3.0894832,node/6759143968,specialiste,200,False,0.1,False,,estimate
+205,peinture et tôlerie sofian طلاء و صفاح صفيان,36.7576556,2.9762797,node/6938179791,tolier,200,False,0.2,False,,graduated_container
+206,Agent Renault SOCAD AUTO,36.690966,3.0807372,node/7061144786,concessionnaire,600,False,8.7,True,70.0,estimate
+207,Station-service Chéraga,36.7724452,2.9585576,node/7067426885,station_service,600,True,2.8,True,4.0,graduated_container
+208,,36.7608719,2.9708764,node/9276284481,mecanicien,200,True,2.3,True,10.0,estimate
+209,mecanicien billel مكانيك السيارات بلال,36.7609385,2.9710078,node/9276284482,mecanicien,200,False,7.3,False,,graduated_container
+210,Garage automobile sofiane,36.6928494,2.9701056,node/9809923662,vidange,400,True,4.3,True,87.0,graduated_container
+211,,36.7021877,3.0801682,node/10127888017,concessionnaire,600,False,2.3,True,15.0,graduated_container
+212,,36.7883643,3.0512617,node/10146646398,station_service,600,True,6.6,False,,estimate
+213,,36.7074308,2.9892514,node/10913850275,mecanicien,200,True,2.3,False,,graduated_container
+214,,36.754535,2.9629651,node/10921328232,atelier_motos,100,False,5.1,True,25.0,graduated_container
+215,,36.7217432,3.1120483,node/10978597221,vidange,400,False,11.0,True,27.0,estimate
+216,,36.7260195,2.9546396,node/11077639532,vidange,400,True,6.9,False,,estimate
+217,,36.7048691,2.9670579,node/11136237691,vidange,400,False,6.9,False,,estimate
+218,Scanner vidange SMJ,36.7249907,3.0861222,node/11302440068,vidange,400,True,3.1,False,,estimate
+219,Mécanicien à ciel ouvert el carré,36.719107,3.1242723,node/11381529374,vidange,400,False,20.1,False,,estimate
+220,Reparation de Véhicules,36.7204798,3.1265234,node/11660172521,mecanicien,200,False,6.2,False,,estimate
+221,Reparation de Véhicules,36.7204424,3.1261794,node/11660194613,vidange,400,False,8.9,True,29.0,graduated_container
+222,بيع وتصليحالدراجات النارية والهوائية ولوازمها,36.6924858,3.0312077,node/13075747701,atelier_motos,100,False,2.9,False,,estimate
+223,"أصلح الدرجة - réparation vélo, moto...",36.7045589,3.080323,node/13235100101,atelier_motos,100,False,3.4,False,,graduated_container
+224,,36.737036,2.9913569,node/13326051894,vidange,400,False,9.5,True,20.0,graduated_container
+225,مغرب تروك كومباني  (مان الجزائر),36.6926139,3.0576019,node/13329534501,concessionnaire,600,False,14.1,True,28.0,estimate
+226,Chevrolet,36.7357715,3.1212959,way/39610896,concessionnaire,600,False,4.1,True,15.0,estimate
+227,Renault Dacia,36.7357455,3.0648555,way/82571741,concessionnaire,600,False,9.1,True,18.0,graduated_container
+228,Sovac SAV,36.7525769,2.9515648,way/238168290,concessionnaire,600,False,1.6,True,2.0,estimate
+229,Eucalyptus,36.7220985,3.1203602,way/241176577,station_service,600,True,3.5,True,8.0,estimate
+230,Bourouba,36.7085804,3.1129916,way/241181652,station_service,600,False,3.2,True,18.0,graduated_container
+231,,36.7211674,3.1333303,way/241183051,station_service,600,True,8.9,True,22.0,graduated_container
+232,,36.7253741,3.1365372,way/241184315,station_service,600,True,7.9,True,39.0,estimate
+233,NAFTAL service station Mekhazni,36.7665819,3.0363065,way/241186462,station_service,600,True,6.0,True,28.0,estimate
+234,,36.7680138,3.0325217,way/241186463,station_service,600,True,5.4,True,5.0,estimate
+235,Station service Djenan Mabrouk,36.723274,3.1247696,way/251247179,station_service,600,False,12.3,True,9.0,estimate
+236,ستروين,36.7728879,3.0340532,way/260886583,concessionnaire,600,False,2.3,True,7.0,graduated_container
+237,Renault,36.7672619,3.0409416,way/262756569,concessionnaire,600,False,4.7,True,16.0,graduated_container
+238,نفطال شوفالي,36.7685574,3.0107587,way/263217365,station_service,600,True,3.7,True,10.0,graduated_container
+239,اينوفو رنت كار,36.7729877,3.0205278,way/264002924,concessionnaire,600,False,13.5,True,183.0,estimate
+240,فورد,36.7553559,2.9513577,way/296623554,concessionnaire,600,False,1.3,True,20.0,graduated_container
+241,Hyundai,36.7135233,3.0407514,way/298736277,concessionnaire,600,False,5.0,False,,graduated_container
+242,Peugeot,36.7142741,3.0407768,way/298736290,concessionnaire,600,False,2.6,True,8.0,estimate
+243,Station service Kharouba 2,36.7456317,3.0977717,way/304148833,station_service,600,True,11.1,True,59.0,estimate
+244,Citroën Chéraga,36.7578294,2.9638447,way/312200970,concessionnaire,600,False,2.7,True,24.0,estimate
+245,Station Essence,36.7244806,2.9898628,way/313682930,station_service,600,True,5.1,True,14.0,graduated_container
+246,Les Vergers,36.7257366,3.0454739,way/373695006,station_service,600,True,9.5,True,121.0,estimate
+247,Hyundai,36.7473891,3.08524,way/375389288,concessionnaire,600,False,10.9,True,47.0,estimate
+248,Peugeot,36.7476373,3.0588993,way/397530478,concessionnaire,600,False,5.2,True,23.0,estimate
+249,Marque Chery,36.7361886,3.1166067,way/416465254,concessionnaire,600,False,15.6,True,31.0,graduated_container
+250,,36.7402476,3.0956572,way/438662132,station_service,600,True,2.8,True,25.0,estimate
+251,RENAULT DES GRANDS VENTS,36.7454634,2.9550804,way/497020370,concessionnaire,600,False,2.1,True,27.0,estimate
+252,Renault MINUTE,36.7457101,2.9554167,way/497020371,concessionnaire,600,False,2.4,True,9.0,estimate
+253,RENAULT DES GRANDS VENTS,36.7455343,2.955183,way/497020372,concessionnaire,600,False,7.2,True,20.0,estimate
+254,محطة وقود البهجة,36.7475342,2.9519483,way/1171780344,station_service,600,True,2.8,True,14.0,estimate
+255,البشير الإبراهيمي الأبيار,36.7640528,3.0296815,way/1171827036,station_service,600,True,8.8,True,16.0,graduated_container
+256,,36.7292579,3.1375759,way/1171835922,vidange,400,True,6.2,True,17.0,estimate
+257,NAKIB GPL EURL,36.7185889,3.0487691,way/1172024107,specialiste,200,False,0.1,False,,graduated_container
+258,Jolie Vue,36.7292205,3.0797724,way/1172801193,station_service,600,True,3.4,True,23.0,graduated_container
+259,VAMAG SAV,36.7356312,3.0624456,way/1173900347,concessionnaire,600,False,4.5,False,,estimate

@@ -1,0 +1,261 @@
+site_id,osm_id,name,lat,lon,osm_tag,site_type,type_source
+0,node/287467691,Station-Service Naftal 1er Mai,36.7612384,3.0572963,fuel,station_service,tag amenity=fuel
+1,node/318466644,Naftal Mohamed V,36.7661342,3.0480838,fuel,station_service,tag amenity=fuel
+2,node/319843890,Station service Djenan Mahydine,36.756426,3.0491562,fuel,station_service,tag amenity=fuel
+3,node/320950289,Gé Soleil,36.7688804,3.0132953,fuel,station_service,tag amenity=fuel
+4,node/326375340,City Badr - Autoroute,36.7172041,3.081437,fuel,station_service,tag amenity=fuel
+5,node/326715485,Station service City maya,36.7304068,3.1031753,fuel,station_service,tag amenity=fuel
+6,node/326859133,Madania Auto-route,36.7357415,3.1349772,fuel,station_service,tag amenity=fuel
+7,node/374522205,Birkhadem 1,36.7201559,3.0505514,fuel,station_service,tag amenity=fuel
+8,node/446470039,Station service Kharouba,36.7448177,3.0973278,convenience,station_service,tag amenity=fuel
+9,node/446470040,Station service Tripoli Hossein Dey,36.7437165,3.0965607,fuel,station_service,tag amenity=fuel
+10,node/446470041,Station Service Hussein Dey,36.7402855,3.0956742,fuel,station_service,tag amenity=fuel
+11,node/446470042,Station service La Résidence,36.7405026,3.0897734,fuel,station_service,tag amenity=fuel
+12,node/446470047,Station service Les fusillés,36.7411936,3.0840058,fuel,station_service,tag amenity=fuel
+13,node/446470057,Station service Madania,36.7387546,3.0675475,fuel,station_service,tag amenity=fuel
+14,node/446470060,Station service Naftal Madania 2,36.7382871,3.0691914,fuel,station_service,tag amenity=fuel
+15,node/446470061,Belcourt بلكور,36.7478981,3.0701935,fuel,station_service,tag amenity=fuel
+16,node/446470062,Belcourt 2 بلكور,36.7485515,3.0694639,fuel,station_service,tag amenity=fuel
+17,node/446470064,Station service El Hamma محطة وقود الحامة,36.7529666,3.0688202,fuel,station_service,tag amenity=fuel
+18,node/446470066,Station service Aissat Idir,36.7583642,3.0621171,fuel,station_service,tag amenity=fuel
+19,node/446470068,المدنيةStation service,36.7471677,3.0643353,fuel,station_service,tag amenity=fuel
+20,node/446470069,Station service Makam El Chahid,36.7469452,3.0641015,fuel,station_service,tag amenity=fuel
+21,node/539650588,Chéraga-Centre,36.7690392,2.9610515,fuel,station_service,tag amenity=fuel
+22,node/561129723,أولاد فايت,36.732849,2.9655218,fuel,station_service,tag amenity=fuel
+23,node/650336912,Station service Paradou Hydra,36.7480236,3.0322328,fuel,station_service,tag amenity=fuel
+24,node/958646000,Bir Mourad Raïs,36.737646,3.0487061,fuel,station_service,tag amenity=fuel
+25,node/1001134586,Kouba Centre,36.7290996,3.0891658,fuel,station_service,tag amenity=fuel
+26,node/1001134587,Kouba Stade,36.7289467,3.0895401,fuel,station_service,tag amenity=fuel
+27,node/1001134589,Omar ben hadad Koubz,36.7295948,3.0890921,fuel,station_service,tag amenity=fuel
+28,node/1001136215,Kouba Centre,36.7318125,3.0880565,fuel,station_service,tag amenity=fuel
+29,node/1087937818,محطة خدمة البحر والشمس,36.7340306,3.0999337,fuel,station_service,tag amenity=fuel
+30,node/1087945222,City Badr,36.7203028,3.093041,fuel,station_service,tag amenity=fuel
+31,node/1088007314,Ben Aknoun,36.7553729,3.0077648,fuel,station_service,tag amenity=fuel
+32,node/1088995354,Birkhadem 3,36.7139466,3.0475473,fuel,station_service,tag amenity=fuel
+33,node/1088995358,Les Vergers,36.7268291,3.0501008,fuel,station_service,tag amenity=fuel
+34,node/1242624608,Station Service,36.7018914,3.1032986,fuel,station_service,tag amenity=fuel
+35,node/1312803383,Aérobabitat,36.7657782,3.045095,fuel,station_service,tag amenity=fuel
+36,node/1315025121,Cima motors,36.7567447,3.0149103,car,concessionnaire,tag shop=car
+37,node/1337246373,Place Hydra,36.7479286,3.0400615,fuel,station_service,tag amenity=fuel
+38,node/1337269304,El Mouradia المرادية,36.7520032,3.0482769,fuel,station_service,tag amenity=fuel
+39,node/1351192392,,36.7184213,2.9937196,car_repair,mecanicien,random (general garage)
+40,node/1368831453,Station Service la caps,36.6992184,3.0160208,fuel,station_service,tag amenity=fuel
+41,node/1368831454,Station El Gantra,36.7037698,3.0335305,fuel,station_service,tag amenity=fuel
+42,node/1727534480,,36.7603168,2.9911038,car_repair,vidange,random (general garage)
+43,node/1727601752,Mercedes-Benz,36.7443104,2.9737229,car,concessionnaire,tag shop=car
+44,node/1727623548,Mobilis,36.7537776,2.9819092,car,concessionnaire,tag shop=car
+45,node/1727712629,,36.7961239,3.0511737,fuel,station_service,tag amenity=fuel
+46,node/1866349400,Place Hydra,36.747,3.0405092,fuel,station_service,tag amenity=fuel
+47,node/2208801190,Bir Mourad Raïs 2,36.7397331,3.0515626,fuel,station_service,tag amenity=fuel
+48,node/2209210346,Aïn Naâdja,36.7088491,3.0824613,fuel,station_service,tag amenity=fuel
+49,node/2262233848,Toyota,36.7509905,3.017901,car,concessionnaire,tag shop=car
+50,node/2268958045,Opel,36.7335363,3.0621355,car,concessionnaire,tag shop=car
+51,node/2447314341,Concessionnaire Renault Algérie,36.7669734,3.0406392,car,concessionnaire,tag shop=car
+52,node/2526109801,MAN,36.6920506,3.0578944,car,concessionnaire,tag shop=car
+53,node/2660488365,Motors Algérie (BMW) moto,36.7416894,3.093982,car,concessionnaire,tag shop=car
+54,node/2664740830,Naftal 2 Château-neuf,36.7690343,3.0220747,fuel,station_service,tag amenity=fuel
+55,node/2668442144,Citroen,36.7866321,3.0484094,car_repair,concessionnaire,name keyword (concessionnaire)
+56,node/2672832604,Peugeot,36.792151,3.0532538,car,concessionnaire,tag shop=car
+57,node/2672874473,Maruti,36.7717505,3.0172668,car,concessionnaire,tag shop=car
+58,node/2684139282,Station service Jenint Tounis,36.7646463,3.0387252,fuel,station_service,tag amenity=fuel
+59,node/2692483854,Hôtel El Djazaïr,36.755115,3.0472255,fuel,station_service,tag amenity=fuel
+60,node/2720706573,,36.7882564,3.0539912,car_repair,vidange,random (general garage)
+61,node/2720706576,,36.7868773,3.0485892,car_repair,vidange,random (general garage)
+62,node/2720706590,Setaifi,36.78683,3.0488869,car_repair,mecanicien,random (general garage)
+63,node/2720706597,,36.7860696,3.0451667,car_repair,mecanicien,random (general garage)
+64,node/2754485127,,36.7697262,3.0273252,car_repair,mecanicien,random (general garage)
+65,node/2754535581,El Biar,36.7686464,3.031401,fuel,station_service,tag amenity=fuel
+66,node/2755765512,,36.7729437,3.0190011,car_repair,mecanicien,random (general garage)
+67,node/2755765516,frain,36.7728373,3.0184353,car_repair,specialiste,name keyword (specialiste)
+68,node/2755765522,,36.772489,3.0238281,car_repair,vidange,random (general garage)
+69,node/2755765523,,36.7725947,3.0235563,car_repair,mecanicien,random (general garage)
+70,node/2755765524,,36.7729834,3.0188362,car_repair,mecanicien,random (general garage)
+71,node/2755765528,,36.7789406,3.0160945,car_repair,vidange,random (general garage)
+72,node/2755765531,,36.7724829,3.0176614,car_repair,mecanicien,random (general garage)
+73,node/2762010754,Mécanicien station-service Châteauneuf,36.7690021,3.0219235,car_repair,vidange,random (general garage)
+74,node/2767339810,agent agrée hyundai,36.7269745,3.0746762,car_repair,concessionnaire,name keyword (concessionnaire)
+75,node/2767339873,صفاحة و دهن سيارات,36.7879303,3.0525994,car_repair,tolier,name keyword (tolier)
+76,node/2768532936,"Sodi Automotiv (Fiat, Lancia, Alfa)",36.7472714,3.0857255,car,concessionnaire,tag shop=car
+77,node/2792056327,,36.7690303,3.0244903,car_repair,mecanicien,random (general garage)
+78,node/2793290210,Climatisation,36.7938339,3.0517632,car_repair,specialiste,name keyword (specialiste)
+79,node/2793796928,Chevrolet,36.7330718,3.0603361,car,concessionnaire,tag shop=car
+80,node/2793796929,,36.7290898,3.0742815,car_repair,vidange,random (general garage)
+81,node/2793796932,Motrio,36.7295721,3.0752401,car_repair,concessionnaire,name keyword (concessionnaire)
+82,node/2793874669,Mondial Auto,36.7366994,3.0327186,car,concessionnaire,tag shop=car
+83,node/2798858944,,36.735581,3.0646925,car,concessionnaire,tag shop=car
+84,node/2804843828,Ford,36.7503095,3.0393972,car,concessionnaire,tag shop=car
+85,node/2826123619,St Raphaël,36.7692755,3.0341805,fuel,station_service,tag amenity=fuel
+86,node/2844260121,Opel,36.7604221,2.9875844,car,concessionnaire,tag shop=car
+87,node/2867705359,Saint-George 1 سان جورج,36.7557393,3.0470592,fuel,station_service,tag amenity=fuel
+88,node/2883194988,,36.7831468,3.0487287,car_repair,mecanicien,random (general garage)
+89,node/2968139977,Peugeot,36.7662903,3.0558496,car,concessionnaire,tag shop=car
+90,node/2988613877,,36.7864859,3.044667,car_repair,vidange,random (general garage)
+91,node/3003272523,Station service Kharouba 1,36.7460222,3.0966088,kiosk,station_service,tag amenity=fuel
+92,node/3033268891,,36.7900914,3.0484935,car_repair,vidange,random (general garage)
+93,node/3042181453,,36.7629961,3.040089,car_repair,vidange,random (general garage)
+94,node/3065000054,Hyundai Telemly,36.7628127,3.0442269,car,concessionnaire,tag shop=car
+95,node/3070049286,KIA Motors,36.742571,3.1108991,car,concessionnaire,tag shop=car
+96,node/3076748825,,36.722061,3.1204368,car_repair,vidange,random (general garage)
+97,node/3089099956,,36.7245329,3.0597139,car_repair,vidange,random (general garage)
+98,node/3092512036,,36.7549479,3.0639358,car_repair,mecanicien,random (general garage)
+99,node/3095536557,Douib Auto Suzuki bachjrah,36.7137498,3.0955226,car,concessionnaire,tag shop=car
+100,node/3095540843,,36.7136966,3.0938995,car_repair,mecanicien,random (general garage)
+101,node/3095540846,FAW,36.7190983,3.0772535,car,concessionnaire,tag shop=car
+102,node/3100313420,JMC JAC,36.7453545,3.0960947,car,concessionnaire,tag shop=car
+103,node/3100313421,Mazda Chery,36.7434218,3.0989266,car,concessionnaire,tag shop=car
+104,node/3100318930,Vidange et Gerésage,36.7458287,3.0963669,car_repair,vidange,name keyword (vidange)
+105,node/3102188622,,36.76067,3.0510535,car_repair,mecanicien,random (general garage)
+106,node/3109238097,,36.7219158,3.1462669,car,concessionnaire,tag shop=car
+107,node/3120938947,VAG_DZ,36.6987239,3.0563303,car,concessionnaire,tag shop=car
+108,node/3133834323,Chateauneuf,36.7690361,3.0209302,fuel,station_service,tag amenity=fuel
+109,node/3150325830,القلب المقدس,36.7636764,3.0474288,fuel,station_service,tag amenity=fuel
+110,node/3195853104,Station service Oued El Roman,36.7465099,2.9965867,fuel,station_service,tag amenity=fuel
+111,node/3196957736,Consessionnaire auto multimarque,36.7079599,2.9964331,car,concessionnaire,tag shop=car
+112,node/3270385306,,36.7886999,3.0172513,car_repair,vidange,random (general garage)
+113,node/3362193523,Peugeot,36.7736846,3.0540533,car,concessionnaire,tag shop=car
+114,node/3636880552,,36.7159499,2.9978278,car_repair,mecanicien,random (general garage)
+115,node/3647647239,Réparation de cardans,36.7875089,3.0410949,car_repair,specialiste,name keyword (specialiste)
+116,node/3668593519,Tolie général,36.7231545,3.0126161,car_repair,tolier,name keyword (tolier)
+117,node/3743651379,General Auto,36.7708339,3.0142848,car_repair,mecanicien,random (general garage)
+118,node/3749271439,Hyundai,36.7429824,3.0710765,car,concessionnaire,tag shop=car
+119,node/3773238657,,36.7196476,3.0301331,car_repair,mecanicien,random (general garage)
+120,node/3778447820,Dacia داسيا,36.7570859,3.0631387,car,concessionnaire,tag shop=car
+121,node/3787104503,El biar 3,36.7690582,3.024652,fuel,station_service,tag amenity=fuel
+122,node/3787104889,Kalmar vidange,36.7594774,3.0622787,car_repair,vidange,name keyword (vidange)
+123,node/3808794837,Station Service Les Vergers,36.7279182,3.0493654,fuel,station_service,tag amenity=fuel
+124,node/3842575806,Advance Auto Parts,36.7882227,3.053435,car_repair,mecanicien,random (general garage)
+125,node/3959087407,Renault,36.7568094,3.0641336,car_repair,concessionnaire,name keyword (concessionnaire)
+126,node/4069996701,Hund,36.7291673,3.1381757,car,concessionnaire,tag shop=car
+127,node/4122909893,installation d'alarme et de mini chaînes,36.7401564,2.9963929,car,concessionnaire,tag shop=car
+128,node/4158106281,Proglass pare-brise voiture,36.7194206,3.08873,car_repair,specialiste,name keyword (specialiste)
+129,node/4235411213,,36.7371392,3.0984526,car,concessionnaire,tag shop=car
+130,node/4282811383,رينو للورشة الإصلاح السيارات,36.7278325,2.9666976,car_repair,concessionnaire,name keyword (concessionnaire)
+131,node/4282815490,بيع السيارات,36.7289597,2.9674324,car,concessionnaire,tag shop=car
+132,node/4295718399,Carrosserie auto,36.7851966,3.0266064,car,concessionnaire,tag shop=car
+133,node/4295728659,Carrosserie automobile,36.7877212,3.038261,car_repair,tolier,name keyword (tolier)
+134,node/4295729931,carrosserie automobile,36.7847765,3.0422383,car_repair,tolier,name keyword (tolier)
+135,node/4312147744,Autos occasion,36.7320664,3.0719135,car,concessionnaire,tag shop=car
+136,node/4332607705,,36.729357,3.1269633,car_repair,mecanicien,random (general garage)
+137,node/4359700995,Autoforme,36.7035916,3.0163795,car_repair,vidange,random (general garage)
+138,node/4394574896,,36.7138455,2.9825644,car_repair,vidange,random (general garage)
+139,node/4413854090,Réparation tresse de volant,36.7699545,3.0349713,car,concessionnaire,tag shop=car
+140,node/4419078393,sovac volkswagen service,36.7337688,3.1238299,car_repair,concessionnaire,name keyword (concessionnaire)
+141,node/4420998489,Vulcanisation et mécanique auto Athmane,36.7834655,3.0278168,car_repair,specialiste,name keyword (specialiste)
+142,node/4489115790,,36.7116292,3.092059,car,concessionnaire,tag shop=car
+143,node/4511266991,,36.7119036,3.0879102,car_repair,mecanicien,random (general garage)
+144,node/4535327490,Renault dely ibrahim,36.7504261,2.9862625,car,concessionnaire,tag shop=car
+145,node/4536221870,Réparateur de radiateur auto/moto,36.7635613,3.0559042,car_repair,atelier_motos,name keyword (atelier_motos)
+146,node/4536221871,mécanique auto,36.7707858,3.0593322,car_repair,vidange,random (general garage)
+147,node/4544633890,Accessoires auto,36.7034324,3.0776041,car,concessionnaire,tag shop=car
+148,node/4555504952,,36.7123774,3.0879077,car_repair,vidange,random (general garage)
+149,node/4555506459,Electricien Automobile,36.7122635,3.0879265,car_repair,specialiste,name keyword (specialiste)
+150,node/4555509619,,36.7123516,3.0874169,car_repair,vidange,random (general garage)
+151,node/4555510708,Réparation mécanique automobile,36.712414,3.0873726,car_repair,mecanicien,random (general garage)
+152,node/4564222612,,36.7649299,3.0442267,car_repair,mecanicien,random (general garage)
+153,node/4564222613,,36.7674479,3.0483718,fuel,station_service,tag amenity=fuel
+154,node/4565368542,,36.7452815,2.950484,car_repair,vidange,random (general garage)
+155,node/4623235991,Mécanique Express,36.7237755,3.0741644,car_repair,mecanicien,random (general garage)
+156,node/4624285699,Clim Auto,36.7332434,3.1045023,car,concessionnaire,tag shop=car
+157,node/4624301389,Pare-choc Carénage,36.733024,3.1044973,car_repair,tolier,name keyword (tolier)
+158,node/4624301489,Scanner Auto,36.7330761,3.1043944,car_repair,specialiste,name keyword (specialiste)
+159,node/4635793189,زونكة,36.7110145,3.0633987,car_repair,specialiste,name keyword (specialiste)
+160,node/4681757389,Hattab Naim Renault Dacia,36.7354139,2.9537628,car,concessionnaire,tag shop=car
+161,node/4888258621,Parallélisme/suspension Mhamdi (jolie-vue),36.7277658,3.0747268,car_repair,specialiste,name keyword (specialiste)
+162,node/4927181522,,36.772925,3.0179844,car,concessionnaire,tag shop=car
+163,node/4943169221,Naftal,36.7337475,3.1001491,fuel,station_service,tag amenity=fuel
+164,node/4948814539,,36.7737922,2.9728778,car_repair,tolier,name keyword (tolier)
+165,node/4974196216,Port D'Alger,36.773477,3.0620655,fuel,station_service,tag amenity=fuel
+166,node/4974196217,,36.773289,3.0428394,fuel,station_service,tag amenity=fuel
+167,node/4996282247,Dehairi,36.721319,3.1460935,car_repair,vidange,random (general garage)
+168,node/5097617990,Fiat,36.7595749,2.9663759,car_repair,concessionnaire,name keyword (concessionnaire)
+169,node/5103376327,Motrio (cheraga),36.77447,2.9532729,car_repair,concessionnaire,name keyword (concessionnaire)
+170,node/5106327821,,36.7748022,2.9531029,car_repair,concessionnaire,name keyword (concessionnaire)
+171,node/5130679560,Hyundai,36.7463691,3.0876207,car_repair,concessionnaire,name keyword (concessionnaire)
+172,node/5141356801,,36.713563,2.9973175,car_repair,mecanicien,random (general garage)
+173,node/5405034027,Pare-brise Plus,36.7585986,2.9612219,car_repair,specialiste,name keyword (specialiste)
+174,node/5442551123,Renault,36.743853,3.0939408,car,concessionnaire,tag shop=car
+175,node/5442554024,Renault,36.7435507,3.0942598,car_repair,concessionnaire,name keyword (concessionnaire)
+176,node/5443263621,rezki mecano,36.7512341,3.069274,car_repair,vidange,random (general garage)
+177,node/5448390149,Vulcanisation,36.7173706,3.0812359,car_repair,specialiste,name keyword (specialiste)
+178,node/5448390150,Vulcanisation,36.729728,2.9971191,car_repair,specialiste,name keyword (specialiste)
+179,node/5482876723,,36.7535842,2.9773947,car,concessionnaire,tag shop=car
+180,node/5493365867,,36.7676794,3.0537018,car_repair,vidange,random (general garage)
+181,node/5531759898,Scanner auto chez mouhamed,36.718571,3.1428267,car_repair,specialiste,name keyword (specialiste)
+182,node/5585968723,,36.7697547,2.9535528,car,concessionnaire,tag shop=car
+183,node/5589462064,Renault رينو,36.7572694,3.0632957,car,concessionnaire,tag shop=car
+184,node/5616974921,,36.7379624,2.9899577,car,concessionnaire,tag shop=car
+185,node/5640122198,,36.697128,2.9792306,car_repair,mecanicien,random (general garage)
+186,node/5640124908,,36.7519106,3.0485336,fuel,station_service,tag amenity=fuel
+187,node/5640132092,Ford service,36.7261032,3.0103973,car_repair,concessionnaire,name keyword (concessionnaire)
+188,node/5641635841,Station service Tripoli Hossein Dey,36.7436254,3.0961376,fuel,station_service,tag amenity=fuel
+189,node/5641664621,,36.7365642,3.0979832,car,concessionnaire,tag shop=car
+190,node/5641664622,,36.7405743,3.0896072,car,concessionnaire,tag shop=car
+191,node/5652229326,Station-Service Naftal 1er Mai,36.7599054,3.0560175,fuel,station_service,tag amenity=fuel
+192,node/5779544755,عجلات السيارات,36.7248393,3.0992196,car_repair,specialiste,name keyword (specialiste)
+193,node/5796167654,,36.7320775,3.1379639,car_repair,specialiste,name keyword (specialiste)
+194,node/5826992189,موتريو,36.7127773,3.0869403,car_repair,concessionnaire,name keyword (concessionnaire)
+195,node/5841486685,ميكانيكي مرسيدس مراد,36.7244285,3.0825133,car,concessionnaire,tag shop=car
+196,node/5841486686,ميكانيكي مرسيدس مراد,36.7231797,3.0778561,car,concessionnaire,tag shop=car
+197,node/5907291585,,36.7379169,2.9899677,car_repair,vidange,random (general garage)
+198,node/5961186591,,36.740202,3.1041619,fuel,station_service,tag amenity=fuel
+199,node/5998886187,,36.696597,3.0722028,car_repair,mecanicien,random (general garage)
+200,node/6055553224,NAFTAL GPL,36.7260136,3.1497602,car_repair,specialiste,name keyword (specialiste)
+201,node/6069985846,,36.7340918,3.0393281,car_repair,vidange,random (general garage)
+202,node/6256139187,ITKAN SIRGHAZ,36.7873724,2.9688421,car_repair,specialiste,name keyword (specialiste)
+203,node/6673631989,محطة نفطال,36.7635275,3.0469791,fuel,station_service,tag amenity=fuel
+204,node/6759143968,GHAZEL SARL (DERBAL & ARRACHICHE),36.7454144,3.0894832,car_repair,specialiste,name keyword (specialiste)
+205,node/6938179791,peinture et tôlerie sofian طلاء و صفاح صفيان,36.7576556,2.9762797,car_repair,tolier,name keyword (tolier)
+206,node/7061144786,Agent Renault SOCAD AUTO,36.690966,3.0807372,car_repair,concessionnaire,name keyword (concessionnaire)
+207,node/7067426885,Station-service Chéraga,36.7724452,2.9585576,fuel,station_service,tag amenity=fuel
+208,node/9276284481,,36.7608719,2.9708764,car_repair,mecanicien,random (general garage)
+209,node/9276284482,mecanicien billel مكانيك السيارات بلال,36.7609385,2.9710078,car_repair,mecanicien,random (general garage)
+210,node/9809923662,Garage automobile sofiane,36.6928494,2.9701056,car_repair,vidange,random (general garage)
+211,node/10127888017,,36.7021877,3.0801682,car,concessionnaire,tag shop=car
+212,node/10146646398,,36.7883643,3.0512617,fuel,station_service,tag amenity=fuel
+213,node/10913850275,,36.7074308,2.9892514,car_repair,mecanicien,random (general garage)
+214,node/10921328232,,36.754535,2.9629651,motorcycle_repair,atelier_motos,tag
+215,node/10978597221,,36.7217432,3.1120483,car_repair,vidange,random (general garage)
+216,node/11077639532,,36.7260195,2.9546396,car_repair,vidange,random (general garage)
+217,node/11136237691,,36.7048691,2.9670579,car_repair,vidange,random (general garage)
+218,node/11302440068,Scanner vidange SMJ,36.7249907,3.0861222,car_repair,vidange,name keyword (vidange)
+219,node/11381529374,Mécanicien à ciel ouvert el carré,36.719107,3.1242723,car_repair,vidange,random (general garage)
+220,node/11660172521,Reparation de Véhicules,36.7204798,3.1265234,car_repair,mecanicien,random (general garage)
+221,node/11660194613,Reparation de Véhicules,36.7204424,3.1261794,car_repair,vidange,random (general garage)
+222,node/13075747701,بيع وتصليحالدراجات النارية والهوائية ولوازمها,36.6924858,3.0312077,motorcycle_repair,atelier_motos,tag
+223,node/13235100101,"أصلح الدرجة - réparation vélo, moto...",36.7045589,3.080323,motorcycle_repair,atelier_motos,tag
+224,node/13326051894,,36.737036,2.9913569,car_repair,vidange,random (general garage)
+225,node/13329534501,مغرب تروك كومباني  (مان الجزائر),36.6926139,3.0576019,car,concessionnaire,tag shop=car
+226,way/39610896,Chevrolet,36.7357715,3.1212959,car,concessionnaire,tag shop=car
+227,way/82571741,Renault Dacia,36.7357455,3.0648555,car,concessionnaire,tag shop=car
+228,way/238168290,Sovac SAV,36.7525769,2.9515648,car,concessionnaire,tag shop=car
+229,way/241176577,Eucalyptus,36.7220985,3.1203602,fuel,station_service,tag amenity=fuel
+230,way/241181652,Bourouba,36.7085804,3.1129916,fuel,station_service,tag amenity=fuel
+231,way/241183051,,36.7211674,3.1333303,fuel,station_service,tag amenity=fuel
+232,way/241184315,,36.7253741,3.1365372,fuel,station_service,tag amenity=fuel
+233,way/241186462,NAFTAL service station Mekhazni,36.7665819,3.0363065,fuel,station_service,tag amenity=fuel
+234,way/241186463,,36.7680138,3.0325217,fuel,station_service,tag amenity=fuel
+235,way/251247179,Station service Djenan Mabrouk,36.723274,3.1247696,fuel,station_service,tag amenity=fuel
+236,way/260886583,ستروين,36.7728879,3.0340532,car,concessionnaire,tag shop=car
+237,way/262756569,Renault,36.7672619,3.0409416,car,concessionnaire,tag shop=car
+238,way/263217365,نفطال شوفالي,36.7685574,3.0107587,fuel,station_service,tag amenity=fuel
+239,way/264002924,اينوفو رنت كار,36.7729877,3.0205278,car,concessionnaire,tag shop=car
+240,way/296623554,فورد,36.7553559,2.9513577,car,concessionnaire,tag shop=car
+241,way/298736277,Hyundai,36.7135233,3.0407514,car,concessionnaire,tag shop=car
+242,way/298736290,Peugeot,36.7142741,3.0407768,car,concessionnaire,tag shop=car
+243,way/304148833,Station service Kharouba 2,36.7456317,3.0977717,kiosk,station_service,tag amenity=fuel
+244,way/312200970,Citroën Chéraga,36.7578294,2.9638447,car,concessionnaire,tag shop=car
+245,way/313682930,Station Essence,36.7244806,2.9898628,fuel,station_service,tag amenity=fuel
+246,way/373695006,Les Vergers,36.7257366,3.0454739,fuel,station_service,tag amenity=fuel
+247,way/375389288,Hyundai,36.7473891,3.08524,car,concessionnaire,tag shop=car
+248,way/397530478,Peugeot,36.7476373,3.0588993,car,concessionnaire,tag shop=car
+249,way/416465254,Marque Chery,36.7361886,3.1166067,car,concessionnaire,tag shop=car
+250,way/438662132,,36.7402476,3.0956572,fuel,station_service,tag amenity=fuel
+251,way/497020370,RENAULT DES GRANDS VENTS,36.7454634,2.9550804,car,concessionnaire,tag shop=car
+252,way/497020371,Renault MINUTE,36.7457101,2.9554167,car_repair,concessionnaire,name keyword (concessionnaire)
+253,way/497020372,RENAULT DES GRANDS VENTS,36.7455343,2.955183,car,concessionnaire,tag shop=car
+254,way/1171780344,محطة وقود البهجة,36.7475342,2.9519483,fuel,station_service,tag amenity=fuel
+255,way/1171827036,البشير الإبراهيمي الأبيار,36.7640528,3.0296815,fuel,station_service,tag amenity=fuel
+256,way/1171835922,,36.7292579,3.1375759,car_repair,vidange,random (general garage)
+257,way/1172024107,NAKIB GPL EURL,36.7185889,3.0487691,car_repair,specialiste,name keyword (specialiste)
+258,way/1172801193,Jolie Vue,36.7292205,3.0797724,fuel,station_service,tag amenity=fuel
+259,way/1173900347,VAMAG SAV,36.7356312,3.0624456,car,concessionnaire,tag shop=car
