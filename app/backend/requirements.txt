@@ -7,3 +7,6 @@ pydantic-settings==2.13.0
 celery==5.6.0
 kombu==5.6.1
 flower==2.0.1
+pyjwt==2.12.1
+httpx==0.28.1
+geoalchemy2==0.18.0

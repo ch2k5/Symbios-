@@ -1,123 +1,131 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { api, type Item, type TaskStatus } from './api'
+import { useState } from 'react'
+import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
+
+import { ApiError, api } from './api'
+import { QatraLogo } from './components/QatraLogo'
+import { OverviewPage } from './pages/OverviewPage'
+import { RequestDetailPage } from './pages/RequestDetailPage'
+import { RequestsPage } from './pages/RequestsPage'
+import { useSession } from './session'
 import './App.css'
 
+const TABS = [
+  { to: '/overview', label: 'Overview' },
+  { to: '/requests', label: 'Account requests' },
+]
+
 export default function App() {
-  const [items, setItems] = useState<Item[]>([])
-  const [name, setName] = useState('')
-  const [description, setDescription] = useState('')
+  const { token } = useSession()
+  if (!token) return <TokenGate />
+
+  return (
+    <div className="shell">
+      <header className="topbar">
+        <div className="brand">
+          <QatraLogo size={28} />
+          <span className="brand-name">Qatra</span>
+          <span className="brand-sub">Console</span>
+        </div>
+        <nav className="tabs" aria-label="Sections">
+          {TABS.map((tab) => (
+            <NavLink
+              key={tab.to}
+              to={tab.to}
+              className={({ isActive }) => `tab${isActive ? ' active' : ''}`}
+            >
+              {tab.label}
+            </NavLink>
+          ))}
+        </nav>
+        <SignOut />
+      </header>
+
+      <main className="main">
+        <Routes>
+          <Route path="/" element={<Navigate to="/overview" replace />} />
+          <Route path="/overview" element={<OverviewPage />} />
+          <Route path="/requests" element={<RequestsPage />} />
+          <Route path="/requests/:userId" element={<RequestDetailPage />} />
+          <Route path="*" element={<Navigate to="/overview" replace />} />
+        </Routes>
+      </main>
+    </div>
+  )
+}
+
+function SignOut() {
+  const { signOut } = useSession()
+  return (
+    <button className="btn ghost small" onClick={signOut}>
+      Sign out
+    </button>
+  )
+}
+
+/**
+ * Not a login screen — it asks for the shared admin token, and says so.
+ * Replace with real government sign-in (A-10) when that exists.
+ */
+function TokenGate() {
+  const { signIn } = useSession()
+  const [value, setValue] = useState('')
   const [error, setError] = useState<string | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [task, setTask] = useState<TaskStatus | null>(null)
-  const pollRef = useRef<number | null>(null)
+  const [busy, setBusy] = useState(false)
 
-  const refresh = useCallback(async () => {
-    try {
-      setItems(await api.listItems())
-      setError(null)
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e))
-    } finally {
-      setLoading(false)
-    }
-  }, [])
-
-  useEffect(() => {
-    void refresh()
-  }, [refresh])
-
-  useEffect(() => () => {
-    if (pollRef.current) window.clearInterval(pollRef.current)
-  }, [])
-
-  async function onCreate(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault()
-    if (!name.trim()) return
-    try {
-      await api.createItem({ name: name.trim(), description: description.trim() || undefined })
-      setName('')
-      setDescription('')
-      await refresh()
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e))
+    const candidate = value.trim()
+    if (!candidate) {
+      setError('Enter the admin token.')
+      return
     }
-  }
-
-  async function onReport(itemId: number) {
+    setBusy(true)
+    setError(null)
     try {
-      const { task_id } = await api.enqueueReport(itemId)
-      setTask({ task_id, state: 'PENDING', result: null })
-      if (pollRef.current) window.clearInterval(pollRef.current)
-      pollRef.current = window.setInterval(async () => {
-        const status = await api.taskStatus(task_id)
-        setTask(status)
-        if (status.state === 'SUCCESS' || status.state === 'FAILURE') {
-          if (pollRef.current) window.clearInterval(pollRef.current)
-          pollRef.current = null
-        }
-      }, 1000)
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e))
+      // Verify before storing, so a wrong token fails here and not on every page.
+      await api.counts(candidate)
+      signIn(candidate)
+    } catch (err) {
+      setError(
+        err instanceof ApiError && err.status === 403
+          ? 'That token was refused.'
+          : err instanceof Error
+            ? err.message
+            : 'Could not check the token.',
+      )
+    } finally {
+      setBusy(false)
     }
   }
 
   return (
-    <main className="app">
-      <header>
-        <h1>Symbios</h1>
-        <p className="subtitle">React + nginx &rarr; FastAPI &rarr; Celery / RabbitMQ / Postgres</p>
-      </header>
-
-      {error && <div className="error">API error: {error}</div>}
-
-      <section className="card">
-        <h2>New item</h2>
-        <form onSubmit={onCreate}>
+    <div className="gate">
+      <form className="gate-card" onSubmit={submit}>
+        <QatraLogo size={56} />
+        <h1>Qatra Console</h1>
+        <p className="muted">
+          Government sign-in is not built yet. Enter the shared admin token —
+          it is <code>ADMIN_TOKEN</code> in the backend environment.
+        </p>
+        <label className="field">
+          <span>Admin token</span>
           <input
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Name"
-            required
+            className="input"
+            type="password"
+            autoFocus
+            value={value}
+            onChange={(e) => {
+              setValue(e.target.value)
+              setError(null)
+            }}
+            placeholder="dev-admin-token"
           />
-          <input
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder="Description (optional)"
-          />
-          <button type="submit">Create</button>
-        </form>
-      </section>
-
-      <section className="card">
-        <h2>Items</h2>
-        {loading ? (
-          <p>Loading&hellip;</p>
-        ) : items.length === 0 ? (
-          <p>No items yet.</p>
-        ) : (
-          <ul className="items">
-            {items.map((item) => (
-              <li key={item.id}>
-                <div>
-                  <strong>{item.name}</strong>
-                  {item.description && <span className="desc"> — {item.description}</span>}
-                </div>
-                <button onClick={() => onReport(item.id)}>Queue report</button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      {task && (
-        <section className="card">
-          <h2>Background task</h2>
-          <p>
-            <code>{task.task_id}</code> — <strong>{task.state}</strong>
-          </p>
-          {task.result != null && <pre>{JSON.stringify(task.result, null, 2)}</pre>}
-        </section>
-      )}
-    </main>
+          {error && <span className="field-error">{error}</span>}
+        </label>
+        <button className="btn primary" type="submit" disabled={busy}>
+          {busy ? 'Checking…' : 'Continue'}
+        </button>
+      </form>
+    </div>
   )
 }
