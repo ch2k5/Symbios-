@@ -86,7 +86,7 @@ def stop_data(s, contact: bool = True) -> dict:
     data = {
         "id": s.id, "order": s.order, "site": {**site_brief(s.site), "hours": s.site.hours},
         "planned_litres": s.planned_litres, "forecast_litres": s.forecast_litres, "reasons": s.reasons,
-        "warnings": s.warnings, "confirmed": s.request_id is not None, "eta_s": s.eta_s, "status": s.status,
+        "warnings": s.warnings, "confirmed": s.request_id is not None, "locked": s.locked, "eta_s": s.eta_s, "status": s.status,
         "missed_reason": s.missed_reason, "comment": s.comment, "done_at": s.done_at,
         "mixing": s.request.mixing if s.request else [], "note": s.request.note if s.request else "",
         "quality": quality.latest(c) if c else quality.latest(s.request) if s.request else None,
@@ -100,7 +100,7 @@ def stop_data(s, contact: bool = True) -> dict:
 def route_brief(r) -> dict:
     stops = list(r.stops.all())
     return {
-        "id": r.id, "day": r.day, "waste_type": r.waste_type, "status": r.status, "manual": r.manual,
+        "id": r.id, "day": r.day, "waste_type": r.waste_type, "status": r.status, "manual": r.manual, "self_made": r.self_made,
         "collector": {"id": r.collector_id, "name": r.collector.name},
         "vehicle": {"id": r.vehicle_id, "registration": r.vehicle.registration, "capacity": r.vehicle.capacity,
                     "fuel_per_100km": r.vehicle.fuel_per_100km},
@@ -108,7 +108,7 @@ def route_brief(r) -> dict:
         "distance_source": r.distance_source, "stops_total": len(stops),
         "stops_collected": sum(s.status == "collected" for s in stops),
         "stops_missed": sum(s.status == "missed" for s in stops),
-        "confirmed_litres": sum(s.planned_litres for s in stops if s.request_id),
+        "collected_litres": sum(s.collection.litres for s in stops if s.status == "collected"),
         "version": r.version,
     }
 

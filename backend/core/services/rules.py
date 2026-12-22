@@ -1,5 +1,7 @@
 """Operating values from 02, section 5. Proposed defaults, not industry standards (A-07)."""
 
+import math
+
 REQUEST_TARGET_DAYS = 7  # BR-04
 URGENT_SHARE = 0.9  # BR-07
 READY_SHARE = 0.6
@@ -20,6 +22,9 @@ TYPICAL_LITRES = {
     "scrapyard": 6, "body_shop": 2, "car_wash": 3, "other": 5,
 }
 
+# The workshop is not asked for its capacity: one standard container is assumed, more if it holds more.
+CONTAINER_LITRES = {"oil": 200, "oily_water": 1000}
+
 DEPARTURE_S = 8 * 3600
 DAY_END_S = 17 * 3600
 SERVICE_S = 10 * 60
@@ -28,6 +33,11 @@ FALLBACK_SPEED_MS = 30 / 3.6
 # Balance between litres and distance is open (OQ-08): one litre is worth this detour.
 METRES_PER_LITRE = 100
 URGENT_FACTOR = 5
+
+
+def containers(litres: float, waste_type: str) -> float:
+    one = CONTAINER_LITRES[waste_type]
+    return one * max(1, math.ceil(litres / one))
 
 
 def tolerance(litres: float) -> float:

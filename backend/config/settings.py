@@ -1,10 +1,12 @@
 import os
+import sys
 from pathlib import Path
 
 import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+sys.path.append(str(BASE_DIR.parent))  # for the ai folder, next to backend
 
 
 def flag(name: str, default: str) -> bool:

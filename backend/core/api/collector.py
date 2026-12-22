@@ -78,8 +78,11 @@ def state(request) -> Response:
     )
     upcoming = mine.filter(status="published", day__gt=today).order_by("day").first()
     board = on_board(request.user)
+    full = route_full(route) if route else None
+    for s in full["stops"] if full else []:
+        s["forecast_litres"] = None  # forecasts are for the dashboard, not for collectors
     return Response({
-        "route": route_full(route) if route else None,
+        "route": full,
         "next": route_brief(upcoming) if upcoming else None,
         "load": [
             {"id": c.id, "reference": c.reference, "site": c.site.name, "litres": left, "recorded": c.litres,
@@ -118,15 +121,23 @@ def start(request, pk):
 
 @endpoint(["collector"], "POST")
 def heading(request, pk):
+    from .pickup import draw, refresh
+
+    moved = None
     with transaction.atomic():
         stop = active_stop(request, pk)
         if stop.status == "pending":
             check_running(stop)
-            stop.status = "on_the_way"
-            stop.save(update_fields=["status"])
+            stop.status, stop.locked = "on_the_way", True
+            stop.save(update_fields=["status", "locked"])
             if stop.request and stop.request.status == "planned":
                 stop.request.move("on_the_way", at=event_time(request.data))
             notify(stop.site.owner, "on_the_way", f"/m/request/{stop.request_id}" if stop.request_id else "/m")
+            if stop.route.self_made:  # the rest of the plan now starts from this stop
+                refresh(Route.objects.select_related("depot", "delivery").get(pk=stop.route_id))
+                moved = stop.route_id
+    if moved:
+        draw(moved)
     return state(request)
 
 

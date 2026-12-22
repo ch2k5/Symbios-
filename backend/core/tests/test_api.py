@@ -19,12 +19,15 @@ class SignIn(Base):
         self.assertEqual(r.data["phone"], "0555123456")
         wrong = "000000" if r.data["demo_code"] != "000000" else "111111"
         self.assertEqual(c.post("/api/auth/verify", {"phone": "0555123456", "code": wrong}, format="json").data["code"], "code_wrong")
-        ok = c.post("/api/auth/verify", {"phone": "0555123456", "code": r.data["demo_code"]}, format="json")
+        sent = {"phone": "0555123456", "code": r.data["demo_code"]}
+        self.assertEqual(c.post("/api/auth/verify", sent, format="json").data["code"], "no_account")
+        self.assertFalse(User.objects.filter(phone="0555123456").exists())  # nothing is created by mistake
+        ok = c.post("/api/auth/verify", {**sent, "create": True}, format="json")
         self.assertIsNone(ok.data["user"]["site_id"])
         c.credentials(HTTP_AUTHORIZATION=f"Token {ok.data['token']}")
         self.assertEqual(c.get("/api/owner/home").data["code"], "no_site")
         body = {"name": "ورشة", "type": "mechanic", "lat": 36.72, "lng": 3.08, "commune": "Kouba", "hours": ALL_WEEK,
-                "wastes": [{"waste_type": "oil", "capacity": 200, "level": 90}]}
+                "wastes": [{"waste_type": "oil", "level": 90}]}
         self.assertEqual(c.post("/api/owner/site", {**body, "lat": 10}, format="json").data["code"], "outside_area")
         self.assertEqual(c.post("/api/owner/site", body, format="json").data["status"], "awaiting")
         self.assertEqual(c.post("/api/owner/requests", {"waste_type": "oil", "litres": 90}, format="json").status_code, 201)
@@ -49,7 +52,7 @@ class SignIn(Base):
         self.assertTrue(type(self.supervisor).objects.filter(pk=self.supervisor.pk).exists())
 
     @override_settings(DEMO_MODE=True)
-    def test_demo_reset_gives_the_collector_a_fresh_route(self):
+    def test_demo_reset_gives_a_fresh_shared_list(self):
         old = self.supervisor.pk
         self.assertEqual(APIClient().post("/api/auth/demo-reset").status_code, 204)
         self.assertFalse(type(self.supervisor).objects.filter(pk=old).exists())
@@ -57,8 +60,10 @@ class SignIn(Base):
         c = APIClient()
         c.credentials(HTTP_AUTHORIZATION=f"Token {token}")
         route = c.get("/api/collector/today").data["route"]
-        self.assertEqual(route["status"], "published")
-        self.assertTrue(all(s["status"] == "pending" for s in route["stops"]))
+        self.assertIsNone(route)
+        rows = c.get("/api/collector/requests").data["requests"]
+        self.assertEqual(sum(r["held"] for r in rows), 1)  # the other collector's next stop
+        self.assertGreater(sum(not r["in_plan"] for r in rows), 5)
 
     def test_suspended_user_is_refused(self):
         self.supervisor.set_password("a-long-test-pass")
@@ -171,15 +176,6 @@ class Publishing(Base):
         self.assertEqual(api.delete(f"/api/gov/routes/{route.id}", {"version": 2}, format="json").status_code, 204)
         r.refresh_from_db()
         self.assertEqual(r.status, "submitted")
-
-    def test_request_joins_a_visit_already_published(self):
-        s = self.site(150)
-        route = self.generate()[0]
-        self.api(self.supervisor).post(f"/api/gov/routes/{route.id}/publish", {"version": 1}, format="json")
-        r = self.api(s.owner).post("/api/owner/requests", {"waste_type": "oil", "litres": 180}, format="json")
-        self.assertEqual((r.data["status"], str(r.data["planned_day"])), ("planned", str(self.today)))
-        self.assertTrue(self.api(self.driver).get("/api/collector/today").data["route"]["stops"][0]["confirmed"])
-        self.assertTrue(Alert.objects.filter(type="request_changed").exists())
 
     def test_site_planned_tomorrow_is_not_offered_today(self):
         s = self.site(150)
@@ -342,9 +338,42 @@ class SiteChecks(Base):
         r = api.post("/api/owner/stock", {"waste_type": "oil", "kind": "activity", "services": 5}, format="json")
         self.assertEqual(r.data["stocks"][0]["litres"], 170)
         r = api.post("/api/owner/stock", {"waste_type": "oil", "kind": "level", "litres": 201}, format="json")
-        self.assertEqual(r.data["code"], "above_capacity")
+        self.assertEqual(r.data["stocks"][0]["capacity"], 400)  # a second container, never an error
+        api.delete("/api/owner/stock")
         self.assertEqual(api.delete("/api/owner/stock").data["stocks"][0]["litres"], 150)
+
+    def test_owner_sees_only_what_was_entered(self):
+        s = self.site(100, rate=10, days_ago=3)
+        self.assertEqual(self.api(s.owner).get("/api/owner/home").data["stocks"][0]["litres"], 100)
+        self.assertEqual(outlook(s, "oil").stock, 120)  # the dashboard still estimates
 
     def test_administrator_exists_in_roles(self):
         admin = User.objects.create(username="a@x.example", role=Role.ADMIN)
         self.assertEqual(self.api(admin).get("/api/gov/overview").status_code, 200)
+
+
+class DeclaredQuality(Base):
+    def test_the_workshop_chooses_the_category(self):
+        for choice, level in (("not_mixed", "likely_good"), ("water", "likely_mixed"), ("other", "likely_mixed"), ("unknown", "not_enough")):
+            site = self.site(100)
+            sent = self.api(site.owner).post("/api/owner/requests", {"waste_type": "oil", "litres": 80, "mixing": [choice]}, format="json")
+            self.assertEqual((sent.data["mixing"], sent.data["quality"]["level"]), ([choice], level))
+            self.assertEqual(sent.data["quality"]["reasons"], [f"declared_{choice}"])
+
+
+class DemoEntry(Base):
+    def enter(self, role):
+        return APIClient().post("/api/auth/demo", {"role": role}, format="json")
+
+    @override_settings(DEMO_MODE=True)
+    def test_new_or_random_workshop(self):
+        site = self.site(50)
+        self.assertEqual(self.enter("owner_random").data["user"]["site_id"], site.id)
+        new = self.enter("owner_new").data["user"]
+        self.assertEqual((new["role"], new["site_id"]), ("owner", None))
+        self.assertNotEqual(new["id"], self.enter("owner_new").data["user"]["id"])
+
+    @override_settings(DEMO_MODE=False)
+    def test_closed_outside_demo_mode(self):
+        for role in ("owner_random", "owner_new", "collector", "supervisor"):
+            self.assertEqual(self.enter(role).status_code, 404)

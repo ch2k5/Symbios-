@@ -2,6 +2,7 @@
 
 import random
 import uuid
+from itertools import permutations
 from datetime import datetime, time, timedelta
 
 from django.conf import settings
@@ -16,7 +17,7 @@ from core.models import (
     Alert, Collection, DropOff, DropOffLine, Facility, Notification, QualityEstimate, Request, Role,
     Route, Site, SiteWaste, StockEntry, Stop, User, Vehicle,
 )
-from core.services import forecast, quality, routing, rules
+from core.services import distance, forecast, quality, routing, rules
 from core.services.stock import at_time
 
 # Local demo accounts only. Never used when DEMO_MODE is off.
@@ -57,7 +58,7 @@ class Command(BaseCommand):
             f"average {run.error_average:.2f} L, regression {run.error_regression or 0:.2f} L -> {run.chosen}"
         )
         try:
-            call_command("demo_today", stdout=self.stdout)  # so the collector has work at once
+            call_command("demo_today", stdout=self.stdout)  # so there is another collector to meet
         except CommandError as error:  # the rest of the demo is still usable
             self.stdout.write(str(error))
 
@@ -126,6 +127,9 @@ class Command(BaseCommand):
                 # Recent days are quieter so that oil is waiting when the demo starts.
                 if offset > HISTORY_DAYS - 6:
                     due = [r for r in due if self.rnd.random() < 0.35]
+                # A truck leaves for a real trip, or when a drum is nearly full.
+                if len(due) < 4 and not any(r["level"] >= 0.92 * r["capacity"] for r in due):
+                    continue
                 crews = list(zip(self.collectors, self.vehicles))
                 crews = crews[:2] if waste == "oil" else crews[2:]
                 for k, (person, vehicle) in enumerate(crews):
@@ -145,10 +149,19 @@ class Command(BaseCommand):
                                               litres=litres, services=services, at=at_time(day, time(18))))
         StockEntry.objects.bulk_create(entries)
 
+    def shortest(self, stops):
+        """The best order, by trying them all: at most 6 stops."""
+        ends = [(self.depot.lat, self.depot.lng), (self.delivery.lat, self.delivery.lng)]
+        metres, _, _ = distance.matrix([*ends, *((r["site"].lat, r["site"].lng) for r, _ in stops)])
+        def length(order):
+            path = [0, *(i + 2 for i in order), 1]
+            return sum(metres[a][b] for a, b in zip(path, path[1:]))
+        return [stops[i] for i in min(permutations(range(len(stops))), key=length)]
+
     def past_route(self, day, waste, due, person, vehicle, entries):
         stops, load = [], 0
         due = sorted(due, key=lambda r: (r["site"].lng, r["site"].lat))
-        for r in due[:9]:
+        for r in due[:6]:
             if load + r["level"] > vehicle.capacity:
                 continue
             load += r["level"]
@@ -159,6 +172,7 @@ class Command(BaseCommand):
             return
         route = Route(day=day, waste_type=waste, collector=person, vehicle=vehicle, depot=self.depot,
                       delivery=self.delivery, status="completed")
+        stops = self.shortest(stops)
         routing.measure(route, [s for _, s in stops])
         routing.set_baseline(route, [s for _, s in stops])
         route.created_at = route.published_at = at_time(day - timedelta(days=1), time(15))
@@ -226,11 +240,19 @@ class Command(BaseCommand):
             quality.for_request(q)
 
         level(0, 0.86)  # demo workshop: nearly full, no request yet
-        ask(3, 25, 2, ["unknown"])  # small request
-        ask(5, 90, 9)  # overdue
-        ask(12, 110, 3, ["water", "coolant"])
-        ask(16, 150, 1, ["not_mixed"])
+        # Every case for the ranked list: nearly empty to several drums, sent today to 15 days ago.
+        # Workshops choose one of the four quality categories.
+        said = ["not_mixed", "unknown", "not_mixed", "water", "not_mixed", "other"]
+        for i, litres, days in (
+            (1, 190, 0), (2, 200, 1), (3, 25, 2), (4, 380, 0), (5, 90, 9), (6, 320, 3), (7, 40, 12), (8, 195, 1), (9, 175, 5),
+            (11, 260, 0), (12, 110, 3), (13, 185, 7), (14, 60, 0), (15, 200, 6), (16, 150, 1), (17, 30, 15), (18, 165, 4),
+            (19, 120, 0), (21, 200, 2), (22, 45, 6), (24, 180, 0), (26, 100, 8), (28, 20, 1), (30, 200, 0),
+        ):
+            ask(i, litres, days, [said[i % 6]])
         ask(39, 380, 2)  # oily water
+        ask(40, 290, 1)
+        ask(38, 410, 0)
+        ask(41, 180, 3)
         fresh = User.objects.create(username="0559000001", phone="0559000001", name="Nouveau responsable (démo)",
                                     password=make_password(None))
         site = Site.objects.create(

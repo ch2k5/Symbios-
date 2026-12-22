@@ -1,17 +1,19 @@
 from datetime import timedelta
 
 from django.db import IntegrityError, transaction
+from django.db.models import Max
 from django.utils import timezone
 from rest_framework.response import Response
 
-from core.access import audit, endpoint, number, one_of, phone_number, text
+from core.access import audit, endpoint, notify, number, one_of, phone_number, text
 from core.errors import Problem
-from core.models import Alert, Collection, Request, Route, Site, SiteWaste, StockEntry, Stop, Waste
+from core.models import Alert, Collection, Request, Route, Site, SiteWaste, StockEntry, Stop, Vehicle, Waste
 from core.places import COMMUNES, in_area
 from core.services import quality, rules
 from core.services.routing import seconds
 from core.services.stock import outlook, outlooks, starting_rates
 
+from . import pickup
 from .data import (COLLECTION_LINKS, REQUEST_LINKS, answer_state, collection_row, corrections, request_data, site_data)
 
 MIXING = {"water", "coolant", "fuel", "solvent", "other", "unknown", "not_mixed"}
@@ -61,8 +63,11 @@ def save_site(request, site: Site | None) -> Site:
     rows = {}
     for w in wastes:
         waste = one_of(w, "waste_type", Waste.values)
-        capacity = number(w, "capacity", above=0, high=100000)
-        level = number(w, "level", low=0, required=site is None)
+        capacity = number(w, "capacity", above=0, high=100000, required=False)
+        level = number(w, "level", low=0, high=100000, required=site is None)
+        if capacity is None:
+            known = site.wastes.filter(waste_type=waste).first() if site else None
+            capacity = max(known.capacity if known else 0, rules.containers(level or 0, waste))
         if level is not None and level > capacity:
             raise Problem("above_capacity", field="level", value=capacity)
         rows[waste] = (capacity, level)
@@ -126,7 +131,7 @@ def home(request):
     return Response({
         "site": site_data(s),
         "stocks": [
-            {**o.summary(), "request": open_requests.get(o.waste.waste_type), "visit_day": visits.get(o.waste.waste_type)}
+            {**o.summary(entered=True), "request": open_requests.get(o.waste.waste_type), "visit_day": visits.get(o.waste.waste_type)}
             for o in outlooks([s.id])
         ],
         "to_answer": to_answer,
@@ -138,6 +143,9 @@ def clean_request(data, site, waste) -> dict:
     if row is None:
         raise Problem("choose_one", field="waste_type")
     litres = number(data, "litres", above=0, high=100000)
+    largest = Vehicle.objects.filter(active=True).aggregate(Max("capacity"))["capacity__max"]
+    if largest and litres > largest:  # no truck could ever take it
+        raise Problem("above_largest_truck", field="litres", value=largest)
     if litres > row.capacity and not data.get("confirmed"):
         raise Problem("confirm_above_capacity", field="litres", value=row.capacity)
     mixing = data.get("mixing") or []
@@ -146,20 +154,6 @@ def clean_request(data, site, waste) -> dict:
     if len(mixing) > 1 and {"unknown", "not_mixed"} & set(mixing):
         raise Problem("mixing_conflict", field="mixing")
     return {"litres": litres, "mixing": sorted(set(mixing)), "note": text(data, "note")}
-
-
-def join_planned_visit(r: Request):
-    """A visit already published from the forecast becomes a confirmed one."""
-    stop = Stop.objects.filter(site=r.site, request=None, status="pending", route__waste_type=r.waste_type,
-                               route__status__in=Route.ACTIVE, route__day__gte=timezone.localdate()
-                               ).select_related("route").order_by("route__day").first()
-    if stop is None:
-        return
-    stop.request = r
-    stop.save(update_fields=["request"])
-    r.move("planned")
-    if r.litres > stop.planned_litres:  # may not fit in the truck
-        Alert.objects.create(type="request_changed", site=r.site, route=stop.route, params={"litres": r.litres})
 
 
 @endpoint(["owner"], "GET", "POST")
@@ -181,7 +175,6 @@ def requests(request):
             r = Request.objects.create(
                 site=s, waste_type=waste, created_at=now, changed_at=now,
                 history=[{"status": "submitted", "at": now.isoformat(), "reason": ""}], **fields)
-            join_planned_visit(r)
     except IntegrityError:  # two taps at the same moment
         return Response(request_data(s.requests.get(waste_type=waste, status__in=Request.OPEN)))
     quality.for_request(r)
@@ -197,19 +190,34 @@ def request_detail(request, pk):
         return Response(request_data(r))
     if r.status not in ("submitted", "planned"):
         raise Problem("request_locked", 409)
-    active = Stop.objects.filter(request=r, route__status__in=Route.ACTIVE, status="pending").select_related("route").first()
+    active = Stop.objects.filter(request=r, route__status__in=Route.ACTIVE, status="pending").select_related(
+        "route__depot", "route__delivery", "route__collector", "route__vehicle", "request__site__owner").first()
     with transaction.atomic():
         if request.method == "DELETE":
             r.move("cancelled")
-            if active:
+            if active and active.route.self_made:  # the collector does not travel for nothing
+                route = active.route
+                active.delete()
+                notify(route.collector, "request_withdrawn", "/m/route", site=r.site.name)
+                pickup.tidy(route)
+            elif active:
                 Alert.objects.create(type="request_cancelled", site=r.site, route=active.route)
         else:
             for k, v in clean_request(request.data, r.site, r.waste_type).items():
                 setattr(r, k, v)
             r.save()
             quality.for_request(r)
-            if active:
+            if active and active.route.self_made:
+                route = active.route
+                Stop.objects.filter(pk=active.pk).update(planned_litres=r.litres)
+                if not pickup.fits(route):  # now more than the truck can hold: back to the list
+                    pickup.give_back(active)
+                    notify(route.collector, "request_too_big", "/m/route", site=r.site.name)
+                pickup.tidy(route)
+            elif active:
                 Alert.objects.create(type="request_changed", site=r.site, route=active.route, params={"litres": r.litres})
+    if active and active.route.self_made:
+        pickup.draw(active.route_id)
     return Response(request_data(Request.objects.get(pk=r.pk)))
 
 
@@ -235,15 +243,16 @@ def stock(request):
             if services != int(services):
                 raise Problem("whole_number", field="services")
             litres = services * s.litres_per_service
-            after = current.stock + litres
+            after = current.known + litres
         else:
             litres = number(request.data, "litres", above=0)
-            after = current.stock + litres
+            after = current.known + litres
         if after > current.waste.capacity:
-            raise Problem("above_capacity", field="litres", value=current.waste.capacity)
+            current.waste.capacity = rules.containers(after, waste)  # the workshop has another container
+            current.waste.save(update_fields=["capacity"])
         StockEntry.objects.create(site=s, waste_type=waste, kind=kind, litres=litres, services=services)
     return Response({
-        "stocks": [o.summary() for o in outlooks([s.id])],
+        "stocks": [o.summary(entered=True) for o in outlooks([s.id])],
         "entries": list(entries.values("id", "waste_type", "kind", "litres", "services", "at")[:8]),
     })
 

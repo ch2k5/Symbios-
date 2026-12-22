@@ -115,6 +115,10 @@ class RoutingRules(Base):
         self.assertEqual(chosen, [])
         self.assertEqual(left[0]["reason"], "already_planned")
 
+    def test_nothing_is_planned_from_a_forecast_alone(self):
+        self.site(190)
+        self.assertEqual(routing.select(self.today, "oil"), ([], []))
+
     def test_nothing_ready(self):
         self.site(5)
         self.assertEqual(self.generate(), [])

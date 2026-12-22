@@ -1,6 +1,8 @@
 """Rule-based quality estimate (BR-20, 09 section 6). Not AI, and not a laboratory result."""
 
-from core.models import Collection, QualityEstimate, Request
+from django.utils import timezone
+
+from core.models import Collection, QualityEstimate, Request, Site
 
 ORDER = ["likely_mixed", "to_check", "not_enough", "likely_good"]  # lowest first
 CHECKS = ("water_layer", "milky", "sediment")
@@ -41,6 +43,10 @@ def for_request(request: Request) -> QualityEstimate | None:
     if request.waste_type != "oil":
         return None
     level, reasons = estimate(request.mixing, {}, False, _earlier_mixed(request.site_id, request.created_at))
+    if level == "not_enough" and "not_mixed" in request.mixing:
+        level, reasons = "likely_good", ["declared_not_mixed"]  # the workshop's word, until the collector checks
+    elif level == "not_enough" and "unknown" in request.mixing:
+        reasons = ["declared_unknown"]
     return QualityEstimate.objects.create(request=request, level=level, reasons=reasons)
 
 

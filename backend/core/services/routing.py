@@ -74,7 +74,7 @@ def select(day: date, waste_type: str) -> tuple[list[Candidate], list[dict]]:
     for o in outlooks(waste_type=waste_type):
         if o.site.status in ("rejected", "closed"):
             continue
-        if o.readiness(day) not in ("ready", "urgent"):
+        if o.request is None:  # collectors only visit workshops that asked; forecasts stay on the dashboard
             continue
         c = candidate(o, day)
         if c.litres <= 0:

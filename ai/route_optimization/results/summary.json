@@ -1,0 +1,851 @@
+{
+ "regions": 12,
+ "days": 24,
+ "loads": {
+  "calm": 250,
+  "busy": 400,
+  "overloaded": 600
+ },
+ "diesel_da": 31,
+ "co2_per_litre": 2.68,
+ "means": {
+  "calm": {
+   "random": {
+    "litres_day": 4659.27,
+    "useful_day": 4184.55,
+    "clean_day": 3477.39,
+    "km_day": 379.63,
+    "driving_h_day": 8.41,
+    "stops_day": 30.96,
+    "fuel_day": 68.33,
+    "litres_per_km": 12.29,
+    "litres_per_stop": 150.5,
+    "km_per_1000L": 81.51,
+    "fuel_per_1000L": 14.67,
+    "no_room_day": 248.19,
+    "wait_mean": 2.01,
+    "wait_95": 4.68,
+    "wait_max": 14.0,
+    "late_open": 0.75,
+    "late_share": 1.29
+   },
+   "nearest": {
+    "litres_day": 4831.84,
+    "useful_day": 4349.17,
+    "clean_day": 3622.53,
+    "km_day": 211.21,
+    "driving_h_day": 5.11,
+    "stops_day": 33.72,
+    "fuel_day": 38.02,
+    "litres_per_km": 22.93,
+    "litres_per_stop": 143.32,
+    "km_per_1000L": 43.76,
+    "fuel_per_1000L": 7.88,
+    "no_room_day": 109.3,
+    "wait_mean": 1.43,
+    "wait_95": 3.32,
+    "wait_max": 13.14,
+    "late_open": 0.75,
+    "late_share": 0.5
+   },
+   "largest": {
+    "litres_day": 4766.4,
+    "useful_day": 4289.85,
+    "clean_day": 3572.8,
+    "km_day": 384.68,
+    "driving_h_day": 8.51,
+    "stops_day": 31.12,
+    "fuel_day": 69.24,
+    "litres_per_km": 12.4,
+    "litres_per_stop": 153.22,
+    "km_per_1000L": 80.71,
+    "fuel_per_1000L": 14.53,
+    "no_room_day": 146.9,
+    "wait_mean": 1.82,
+    "wait_95": 4.8,
+    "wait_max": 17.28,
+    "late_open": 4.92,
+    "late_share": 2.11
+   },
+   "oldest": {
+    "litres_day": 4781.16,
+    "useful_day": 4298.46,
+    "clean_day": 3576.01,
+    "km_day": 374.21,
+    "driving_h_day": 8.31,
+    "stops_day": 30.82,
+    "fuel_day": 67.36,
+    "litres_per_km": 12.78,
+    "litres_per_stop": 155.16,
+    "km_per_1000L": 78.28,
+    "fuel_per_1000L": 14.09,
+    "no_room_day": 149.37,
+    "wait_mean": 2.05,
+    "wait_95": 2.95,
+    "wait_max": 3.54,
+    "late_open": 0.0,
+    "late_share": 0.0
+   },
+   "our_list": {
+    "litres_day": 4889.52,
+    "useful_day": 4371.88,
+    "clean_day": 3606.86,
+    "km_day": 251.19,
+    "driving_h_day": 6.06,
+    "stops_day": 33.68,
+    "fuel_day": 45.21,
+    "litres_per_km": 19.48,
+    "litres_per_stop": 145.2,
+    "km_per_1000L": 51.42,
+    "fuel_per_1000L": 9.26,
+    "no_room_day": 60.42,
+    "wait_mean": 1.45,
+    "wait_95": 3.38,
+    "wait_max": 7.28,
+    "late_open": 0.0,
+    "late_share": 0.18
+   },
+   "our_plan": {
+    "litres_day": 4862.19,
+    "useful_day": 4353.18,
+    "clean_day": 3599.72,
+    "km_day": 270.22,
+    "driving_h_day": 6.44,
+    "stops_day": 34.35,
+    "fuel_day": 48.64,
+    "litres_per_km": 17.99,
+    "litres_per_stop": 141.58,
+    "km_per_1000L": 55.63,
+    "fuel_per_1000L": 10.01,
+    "no_room_day": 42.38,
+    "wait_mean": 1.23,
+    "wait_95": 2.53,
+    "wait_max": 4.99,
+    "late_open": 0.0,
+    "late_share": 0.0
+   },
+   "our_plan_alone": {
+    "litres_day": 4857.81,
+    "useful_day": 4347.02,
+    "clean_day": 3590.19,
+    "km_day": 269.76,
+    "driving_h_day": 6.42,
+    "stops_day": 34.3,
+    "fuel_day": 48.56,
+    "litres_per_km": 18.01,
+    "litres_per_stop": 141.66,
+    "km_per_1000L": 55.57,
+    "fuel_per_1000L": 10.0,
+    "no_room_day": 42.13,
+    "wait_mean": 1.23,
+    "wait_95": 2.51,
+    "wait_max": 4.91,
+    "late_open": 0.0,
+    "late_share": 0.01
+   },
+   "our_agent": {
+    "litres_day": 4859.07,
+    "useful_day": 4348.9,
+    "clean_day": 3592.55,
+    "km_day": 265.0,
+    "driving_h_day": 6.32,
+    "stops_day": 34.34,
+    "fuel_day": 47.7,
+    "litres_per_km": 18.33,
+    "litres_per_stop": 141.56,
+    "km_per_1000L": 54.59,
+    "fuel_per_1000L": 9.83,
+    "no_room_day": 40.44,
+    "wait_mean": 1.21,
+    "wait_95": 2.4,
+    "wait_max": 3.81,
+    "late_open": 0,
+    "late_share": 0.0
+   }
+  },
+  "busy": {
+   "random": {
+    "litres_day": 5228.39,
+    "useful_day": 4667.04,
+    "clean_day": 3842.45,
+    "km_day": 379.01,
+    "driving_h_day": 8.39,
+    "stops_day": 30.67,
+    "fuel_day": 68.22,
+    "litres_per_km": 13.81,
+    "litres_per_stop": 170.54,
+    "km_per_1000L": 72.49,
+    "fuel_per_1000L": 13.05,
+    "no_room_day": 2112.89,
+    "wait_mean": 5.54,
+    "wait_95": 14.87,
+    "wait_max": 26.19,
+    "late_open": 61.75,
+    "late_share": 28.12
+   },
+   "nearest": {
+    "litres_day": 6253.62,
+    "useful_day": 5597.05,
+    "clean_day": 4622.36,
+    "km_day": 180.03,
+    "driving_h_day": 4.63,
+    "stops_day": 42.14,
+    "fuel_day": 32.41,
+    "litres_per_km": 35.0,
+    "litres_per_stop": 148.45,
+    "km_per_1000L": 28.71,
+    "fuel_per_1000L": 5.17,
+    "no_room_day": 1296.64,
+    "wait_mean": 2.13,
+    "wait_95": 6.04,
+    "wait_max": 22.53,
+    "late_open": 60.08,
+    "late_share": 4.0
+   },
+   "largest": {
+    "litres_day": 5374.43,
+    "useful_day": 4816.93,
+    "clean_day": 3981.16,
+    "km_day": 390.93,
+    "driving_h_day": 8.63,
+    "stops_day": 30.99,
+    "fuel_day": 70.37,
+    "litres_per_km": 13.77,
+    "litres_per_stop": 173.54,
+    "km_per_1000L": 72.71,
+    "fuel_per_1000L": 13.09,
+    "no_room_day": 1834.49,
+    "wait_mean": 2.43,
+    "wait_95": 9.17,
+    "wait_max": 26.1,
+    "late_open": 118.25,
+    "late_share": 6.79
+   },
+   "oldest": {
+    "litres_day": 5647.64,
+    "useful_day": 5049.67,
+    "clean_day": 4149.76,
+    "km_day": 382.39,
+    "driving_h_day": 8.46,
+    "stops_day": 30.3,
+    "fuel_day": 68.83,
+    "litres_per_km": 14.78,
+    "litres_per_stop": 186.4,
+    "km_per_1000L": 67.7,
+    "fuel_per_1000L": 12.19,
+    "no_room_day": 1759.27,
+    "wait_mean": 6.44,
+    "wait_95": 8.04,
+    "wait_max": 8.89,
+    "late_open": 6.33,
+    "late_share": 41.53
+   },
+   "our_list": {
+    "litres_day": 6781.72,
+    "useful_day": 6039.66,
+    "clean_day": 4929.3,
+    "km_day": 251.34,
+    "driving_h_day": 6.15,
+    "stops_day": 38.61,
+    "fuel_day": 45.24,
+    "litres_per_km": 27.01,
+    "litres_per_stop": 175.85,
+    "km_per_1000L": 37.05,
+    "fuel_per_1000L": 6.67,
+    "no_room_day": 856.49,
+    "wait_mean": 3.92,
+    "wait_95": 8.77,
+    "wait_max": 10.98,
+    "late_open": 7.33,
+    "late_share": 20.78
+   },
+   "our_plan": {
+    "litres_day": 7552.64,
+    "useful_day": 6711.5,
+    "clean_day": 5457.76,
+    "km_day": 297.73,
+    "driving_h_day": 7.33,
+    "stops_day": 48.06,
+    "fuel_day": 53.59,
+    "litres_per_km": 25.38,
+    "litres_per_stop": 157.17,
+    "km_per_1000L": 39.44,
+    "fuel_per_1000L": 7.1,
+    "no_room_day": 307.89,
+    "wait_mean": 2.22,
+    "wait_95": 6.16,
+    "wait_max": 8.68,
+    "late_open": 0.33,
+    "late_share": 2.35
+   },
+   "our_plan_alone": {
+    "litres_day": 7540.26,
+    "useful_day": 6696.75,
+    "clean_day": 5441.71,
+    "km_day": 299.36,
+    "driving_h_day": 7.36,
+    "stops_day": 47.83,
+    "fuel_day": 53.88,
+    "litres_per_km": 25.2,
+    "litres_per_stop": 157.66,
+    "km_per_1000L": 39.72,
+    "fuel_per_1000L": 7.15,
+    "no_room_day": 314.64,
+    "wait_mean": 2.25,
+    "wait_95": 6.22,
+    "wait_max": 8.81,
+    "late_open": 0.25,
+    "late_share": 2.51
+   },
+   "our_agent": {
+    "litres_day": 7709.61,
+    "useful_day": 6854.19,
+    "clean_day": 5582.09,
+    "km_day": 291.47,
+    "driving_h_day": 7.2,
+    "stops_day": 48.96,
+    "fuel_day": 52.46,
+    "litres_per_km": 26.46,
+    "litres_per_stop": 157.49,
+    "km_per_1000L": 37.83,
+    "fuel_per_1000L": 6.81,
+    "no_room_day": 184.55,
+    "wait_mean": 2.07,
+    "wait_95": 4.34,
+    "wait_max": 6.08,
+    "late_open": 0,
+    "late_share": 0.0
+   }
+  },
+  "overloaded": {
+   "random": {
+    "litres_day": 5497.8,
+    "useful_day": 4923.92,
+    "clean_day": 4081.22,
+    "km_day": 386.19,
+    "driving_h_day": 8.55,
+    "stops_day": 31.0,
+    "fuel_day": 69.51,
+    "litres_per_km": 14.24,
+    "litres_per_stop": 177.35,
+    "km_per_1000L": 70.23,
+    "fuel_per_1000L": 12.64,
+    "no_room_day": 4918.91,
+    "wait_mean": 7.89,
+    "wait_95": 19.72,
+    "wait_max": 28.29,
+    "late_open": 208.83,
+    "late_share": 46.52
+   },
+   "nearest": {
+    "litres_day": 6678.01,
+    "useful_day": 5993.38,
+    "clean_day": 4971.34,
+    "km_day": 153.28,
+    "driving_h_day": 4.03,
+    "stops_day": 44.1,
+    "fuel_day": 27.59,
+    "litres_per_km": 43.75,
+    "litres_per_stop": 151.56,
+    "km_per_1000L": 22.89,
+    "fuel_per_1000L": 4.12,
+    "no_room_day": 3976.75,
+    "wait_mean": 2.84,
+    "wait_95": 9.95,
+    "wait_max": 26.16,
+    "late_open": 217.75,
+    "late_share": 8.79
+   },
+   "largest": {
+    "litres_day": 5614.82,
+    "useful_day": 5040.99,
+    "clean_day": 4184.27,
+    "km_day": 386.57,
+    "driving_h_day": 8.53,
+    "stops_day": 30.52,
+    "fuel_day": 69.58,
+    "litres_per_km": 14.54,
+    "litres_per_stop": 184.03,
+    "km_per_1000L": 68.84,
+    "fuel_per_1000L": 12.39,
+    "no_room_day": 4581.02,
+    "wait_mean": 2.6,
+    "wait_95": 10.94,
+    "wait_max": 27.29,
+    "late_open": 292.25,
+    "late_share": 7.78
+   },
+   "oldest": {
+    "litres_day": 5842.54,
+    "useful_day": 5225.06,
+    "clean_day": 4320.07,
+    "km_day": 383.89,
+    "driving_h_day": 8.47,
+    "stops_day": 30.18,
+    "fuel_day": 69.1,
+    "litres_per_km": 15.23,
+    "litres_per_stop": 193.64,
+    "km_per_1000L": 65.67,
+    "fuel_per_1000L": 11.82,
+    "no_room_day": 4628.42,
+    "wait_mean": 10.68,
+    "wait_95": 14.66,
+    "wait_max": 15.34,
+    "late_open": 184.25,
+    "late_share": 79.47
+   },
+   "our_list": {
+    "litres_day": 7252.42,
+    "useful_day": 6446.33,
+    "clean_day": 5271.93,
+    "km_day": 233.31,
+    "driving_h_day": 5.71,
+    "stops_day": 37.7,
+    "fuel_day": 42.0,
+    "litres_per_km": 31.1,
+    "litres_per_stop": 192.41,
+    "km_per_1000L": 32.17,
+    "fuel_per_1000L": 5.79,
+    "no_room_day": 3556.98,
+    "wait_mean": 8.32,
+    "wait_95": 12.7,
+    "wait_max": 14.56,
+    "late_open": 100.17,
+    "late_share": 71.43
+   },
+   "our_plan": {
+    "litres_day": 8874.62,
+    "useful_day": 7904.18,
+    "clean_day": 6501.23,
+    "km_day": 283.27,
+    "driving_h_day": 6.96,
+    "stops_day": 47.59,
+    "fuel_day": 50.99,
+    "litres_per_km": 31.33,
+    "litres_per_stop": 186.47,
+    "km_per_1000L": 31.92,
+    "fuel_per_1000L": 5.75,
+    "no_room_day": 2319.64,
+    "wait_mean": 5.79,
+    "wait_95": 10.1,
+    "wait_max": 12.22,
+    "late_open": 33.42,
+    "late_share": 44.67
+   },
+   "our_plan_alone": {
+    "litres_day": 8843.26,
+    "useful_day": 7876.92,
+    "clean_day": 6469.35,
+    "km_day": 286.2,
+    "driving_h_day": 7.03,
+    "stops_day": 47.27,
+    "fuel_day": 51.52,
+    "litres_per_km": 30.9,
+    "litres_per_stop": 187.07,
+    "km_per_1000L": 32.37,
+    "fuel_per_1000L": 5.83,
+    "no_room_day": 2355.91,
+    "wait_mean": 5.88,
+    "wait_95": 10.21,
+    "wait_max": 12.42,
+    "late_open": 35.0,
+    "late_share": 46.64
+   },
+   "our_agent": {
+    "litres_day": 9040.23,
+    "useful_day": 8050.18,
+    "clean_day": 6620.0,
+    "km_day": 275.38,
+    "driving_h_day": 6.81,
+    "stops_day": 48.72,
+    "fuel_day": 49.57,
+    "litres_per_km": 32.83,
+    "litres_per_stop": 185.54,
+    "km_per_1000L": 30.46,
+    "fuel_per_1000L": 5.48,
+    "no_room_day": 2173.2,
+    "wait_mean": 5.63,
+    "wait_95": 8.45,
+    "wait_max": 10.73,
+    "late_open": 8.75,
+    "late_share": 29.08
+   }
+  }
+ },
+ "gain_percent_vs": {
+  "calm|random|litres_day": [
+   4.3,
+   1.3
+  ],
+  "calm|random|clean_day": [
+   3.5,
+   1.4
+  ],
+  "calm|random|km_day": [
+   -28.7,
+   1.9
+  ],
+  "calm|random|km_per_1000L": [
+   -31.7,
+   1.8
+  ],
+  "calm|random|no_room_day": [
+   -81.8,
+   3.5
+  ],
+  "calm|random|wait_mean": [
+   -38.0,
+   4.1
+  ],
+  "calm|nearest|litres_day": [
+   0.6,
+   0.9
+  ],
+  "calm|nearest|clean_day": [
+   -0.6,
+   0.9
+  ],
+  "calm|nearest|km_day": [
+   28.3,
+   4.7
+  ],
+  "calm|nearest|km_per_1000L": [
+   27.5,
+   4.1
+  ],
+  "calm|nearest|no_room_day": [
+   -57.8,
+   8.5
+  ],
+  "calm|nearest|wait_mean": [
+   -13.9,
+   3.4
+  ],
+  "calm|largest|litres_day": [
+   2.0,
+   0.9
+  ],
+  "calm|largest|clean_day": [
+   0.7,
+   1.0
+  ],
+  "calm|largest|km_day": [
+   -29.7,
+   1.5
+  ],
+  "calm|largest|km_per_1000L": [
+   -31.0,
+   1.3
+  ],
+  "calm|largest|no_room_day": [
+   -70.0,
+   4.6
+  ],
+  "calm|largest|wait_mean": [
+   -32.1,
+   3.6
+  ],
+  "calm|oldest|litres_day": [
+   1.7,
+   1.5
+  ],
+  "calm|oldest|clean_day": [
+   0.6,
+   1.4
+  ],
+  "calm|oldest|km_day": [
+   -27.8,
+   1.3
+  ],
+  "calm|oldest|km_per_1000L": [
+   -28.9,
+   1.3
+  ],
+  "calm|oldest|no_room_day": [
+   -67.6,
+   7.4
+  ],
+  "calm|oldest|wait_mean": [
+   -38.5,
+   5.8
+  ],
+  "busy|random|litres_day": [
+   44.6,
+   3.2
+  ],
+  "busy|random|clean_day": [
+   42.2,
+   3.1
+  ],
+  "busy|random|km_day": [
+   -21.3,
+   2.1
+  ],
+  "busy|random|km_per_1000L": [
+   -45.5,
+   1.2
+  ],
+  "busy|random|no_room_day": [
+   -85.5,
+   1.7
+  ],
+  "busy|random|wait_mean": [
+   -59.9,
+   2.3
+  ],
+  "busy|nearest|litres_day": [
+   21.1,
+   4.2
+  ],
+  "busy|nearest|clean_day": [
+   18.5,
+   4.2
+  ],
+  "busy|nearest|km_day": [
+   67.4,
+   11.1
+  ],
+  "busy|nearest|km_per_1000L": [
+   37.9,
+   5.2
+  ],
+  "busy|nearest|no_room_day": [
+   -75.7,
+   3.2
+  ],
+  "busy|nearest|wait_mean": [
+   5.1,
+   8.0
+  ],
+  "busy|largest|litres_day": [
+   40.8,
+   3.9
+  ],
+  "busy|largest|clean_day": [
+   37.3,
+   3.5
+  ],
+  "busy|largest|km_day": [
+   -23.5,
+   3.2
+  ],
+  "busy|largest|km_per_1000L": [
+   -45.7,
+   1.4
+  ],
+  "busy|largest|no_room_day": [
+   -83.3,
+   2.1
+  ],
+  "busy|largest|wait_mean": [
+   -8.3,
+   7.7
+  ],
+  "busy|oldest|litres_day": [
+   33.9,
+   2.6
+  ],
+  "busy|oldest|clean_day": [
+   31.7,
+   3.0
+  ],
+  "busy|oldest|km_day": [
+   -22.0,
+   2.4
+  ],
+  "busy|oldest|km_per_1000L": [
+   -41.7,
+   1.4
+  ],
+  "busy|oldest|no_room_day": [
+   -82.6,
+   1.8
+  ],
+  "busy|oldest|wait_mean": [
+   -65.6,
+   1.6
+  ],
+  "overloaded|random|litres_day": [
+   61.5,
+   2.9
+  ],
+  "overloaded|random|clean_day": [
+   59.5,
+   3.1
+  ],
+  "overloaded|random|km_day": [
+   -26.6,
+   1.4
+  ],
+  "overloaded|random|km_per_1000L": [
+   -54.5,
+   0.5
+  ],
+  "overloaded|random|no_room_day": [
+   -52.9,
+   1.6
+  ],
+  "overloaded|random|wait_mean": [
+   -26.5,
+   1.6
+  ],
+  "overloaded|nearest|litres_day": [
+   33.6,
+   5.8
+  ],
+  "overloaded|nearest|clean_day": [
+   31.5,
+   5.7
+  ],
+  "overloaded|nearest|km_day": [
+   86.9,
+   11.8
+  ],
+  "overloaded|nearest|km_per_1000L": [
+   39.6,
+   3.2
+  ],
+  "overloaded|nearest|no_room_day": [
+   -41.3,
+   3.1
+  ],
+  "overloaded|nearest|wait_mean": [
+   105.7,
+   11.1
+  ],
+  "overloaded|largest|litres_day": [
+   58.2,
+   3.1
+  ],
+  "overloaded|largest|clean_day": [
+   55.8,
+   5.0
+  ],
+  "overloaded|largest|km_day": [
+   -26.6,
+   1.9
+  ],
+  "overloaded|largest|km_per_1000L": [
+   -53.6,
+   0.8
+  ],
+  "overloaded|largest|no_room_day": [
+   -49.4,
+   1.8
+  ],
+  "overloaded|largest|wait_mean": [
+   124.0,
+   10.1
+  ],
+  "overloaded|oldest|litres_day": [
+   52.2,
+   4.1
+  ],
+  "overloaded|oldest|clean_day": [
+   50.8,
+   4.5
+  ],
+  "overloaded|oldest|km_day": [
+   -26.0,
+   2.4
+  ],
+  "overloaded|oldest|km_per_1000L": [
+   -51.4,
+   0.6
+  ],
+  "overloaded|oldest|no_room_day": [
+   -49.9,
+   1.8
+  ],
+  "overloaded|oldest|wait_mean": [
+   -45.7,
+   1.5
+  ]
+ },
+ "agent_vs_plan_percent": {
+  "calm|litres_day": [
+   -0.1,
+   0.2
+  ],
+  "calm|useful_day": [
+   -0.1,
+   0.2
+  ],
+  "calm|clean_day": [
+   -0.2,
+   0.3
+  ],
+  "calm|km_day": [
+   -1.9,
+   1.5
+  ],
+  "calm|no_room_day": [
+   -4.5,
+   2.0
+  ],
+  "calm|wait_max": [
+   -21.3,
+   8.2
+  ],
+  "calm|goal": [
+   0.2,
+   0.3
+  ],
+  "busy|litres_day": [
+   2.1,
+   0.3
+  ],
+  "busy|useful_day": [
+   2.1,
+   0.3
+  ],
+  "busy|clean_day": [
+   2.3,
+   0.5
+  ],
+  "busy|km_day": [
+   -2.1,
+   0.7
+  ],
+  "busy|no_room_day": [
+   -40.0,
+   3.9
+  ],
+  "busy|wait_max": [
+   -29.8,
+   3.1
+  ],
+  "busy|goal": [
+   5.2,
+   0.8
+  ],
+  "overloaded|litres_day": [
+   1.9,
+   0.4
+  ],
+  "overloaded|useful_day": [
+   1.8,
+   0.3
+  ],
+  "overloaded|clean_day": [
+   1.8,
+   0.7
+  ],
+  "overloaded|km_day": [
+   -2.8,
+   0.7
+  ],
+  "overloaded|no_room_day": [
+   -6.4,
+   1.5
+  ],
+  "overloaded|wait_max": [
+   -12.2,
+   3.5
+  ],
+  "overloaded|goal": [
+   7.2,
+   1.4
+  ]
+ }
+}

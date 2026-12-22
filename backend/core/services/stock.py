@@ -8,7 +8,7 @@ from django.utils import timezone
 
 from core.models import Request, SiteWaste, StockEntry
 
-from . import rules
+from . import future, rules
 
 
 def local_day(at: datetime) -> date:
@@ -39,6 +39,7 @@ class Outlook:
     request: Request | None
     collections: int
     today: date = field(default_factory=timezone.localdate)
+    ahead: future.Ahead | None = None  # the trained forecast, when it is in service
 
     def __post_init__(self):
         self.site = self.waste.site
@@ -72,9 +73,18 @@ class Outlook:
             return self.litres_on(self.today)
         return self.litres_on(self.today - timedelta(days=1)) + self.declared.get(self.today, 0)
 
+    @property
+    def known(self) -> float:
+        """Only what the workshop entered, without expected production."""
+        return max(0.0, (self.anchor.litres if self.anchor else 0) + sum(self.declared.values()))
+
     def available(self, day: date) -> float:
         """Litres a collector can expect during `day`: production before that day."""
-        return self.stock if day <= self.today else self.litres_on(day - timedelta(days=1))
+        if day <= self.today:
+            return self.stock
+        if self.ahead and self.ahead.knows(day):
+            return self.ahead.level(day)
+        return self.litres_on(day - timedelta(days=1))
 
     def overdue(self, day: date) -> bool:
         return bool(self.request) and (day - local_day(self.request.created_at)).days > rules.REQUEST_TARGET_DAYS
@@ -109,9 +119,9 @@ class Outlook:
             return "medium"
         return "low"
 
-    def summary(self, day: date | None = None) -> dict:
+    def summary(self, day: date | None = None, entered: bool = False) -> dict:
         day = day or self.today
-        litres = self.available(day)
+        litres = self.known if entered else self.available(day)
         return {
             "waste_type": self.waste.waste_type,
             "capacity": self.waste.capacity,
@@ -142,8 +152,9 @@ def outlooks(sites=None, waste_type: str | None = None) -> list[Outlook]:
             counts[e.site_id, e.waste_type] += 1
     for r in Request.objects.filter(site__in=ids, status__in=Request.OPEN):
         requests[r.site_id, r.waste_type] = r
+    coming = future.ahead()
     return [
-        Outlook(w, entries[k], requests.get(k), counts[k])
+        Outlook(w, entries[k], requests.get(k), counts[k], ahead=coming.get(w.id))
         for w in wastes
         for k in [(w.site_id, w.waste_type)]
     ]

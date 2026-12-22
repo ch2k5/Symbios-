@@ -331,7 +331,6 @@ def planning(request):
         "depots": [facility(f) for f in Facility.objects.filter(active=True, is_depot=True)],
         "ready": {
             "sites": len(chosen), "litres": sum(c.litres for c in chosen),
-            "confirmed_litres": sum(c.litres for c in chosen if c.outlook.request),
             "not_visitable": len(left),
         },
     })
@@ -466,7 +465,7 @@ def cancel(user, r: Route):
         notify(s.site.owner, "visit_cancelled", f"/m/request/{s.request_id}" if s.request_id else "/m", day=str(r.day))
     r.status, r.version = "cancelled", r.version + 1
     r.save(update_fields=["status", "version"])
-    notify(r.collector, "route_cancelled", "/m", day=str(r.day))
+    notify(r.collector, "route_cancelled", "/m/route", day=str(r.day))
     audit(user, "route_cancelled", str(r.id))
 
 
@@ -496,7 +495,7 @@ def publish_route(user, r: Route):
         notify(s.site.owner, "planned", f"/m/request/{s.request_id}" if s.request_id else "/m", day=str(r.day))
     r.status, r.published_at, r.version = "published", now, r.version + 1
     r.save(update_fields=["status", "published_at", "version"])
-    notify(r.collector, "route_published", "/m", day=str(r.day), stops=len(stops))
+    notify(r.collector, "route_published", "/m/route", day=str(r.day), stops=len(stops))
     audit(user, "route_published", str(r.id), new={"day": str(r.day), "stops": len(stops)})
 
 

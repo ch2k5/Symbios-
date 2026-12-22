@@ -1,6 +1,6 @@
 from django.urls import path
 
-from .api import account, collector, government, owner
+from .api import account, collector, government, live, owner, pickup
 
 urlpatterns = [
     path("config", account.config),
@@ -20,6 +20,12 @@ urlpatterns = [
     path("owner/receipts", owner.receipts),
     path("owner/receipts/<int:pk>", owner.receipt),
     path("collector/today", collector.today),
+    path("collector/requests", pickup.requests),
+    path("collector/requests/<int:pk>/take", pickup.take),
+    path("collector/stops/<int:pk>/release", pickup.release),
+    path("collector/plan", pickup.preview),
+    path("collector/plan/accept", pickup.accept),
+    path("collector/plan/cancel", pickup.cancel),
     path("collector/routes/<int:pk>/start", collector.start),
     path("collector/stops/<int:pk>/heading", collector.heading),
     path("collector/stops/<int:pk>/collect", collector.collect),
@@ -27,6 +33,8 @@ urlpatterns = [
     path("collector/drop-off", collector.drop_off),
     path("collector/collections/<int:pk>/correct", collector.correct),
     path("gov/overview", government.overview),
+    path("gov/live", live.live),
+    path("gov/assign", live.assign),
     path("gov/map", government.map_data),
     path("gov/forecast", government.forecast),
     path("gov/requests", government.requests),

@@ -144,6 +144,7 @@ class Route(models.Model):
     delivery = models.ForeignKey(Facility, on_delete=models.PROTECT, related_name="+")
     status = models.CharField(max_length=12, default="draft")
     manual = models.BooleanField(default=False)
+    self_made = models.BooleanField(default=False)  # built by the collector from the shared list
     planned_litres = models.FloatField(default=0)
     distance_m = models.FloatField(default=0)
     duration_s = models.FloatField(default=0)
@@ -168,6 +169,7 @@ class Stop(models.Model):
     reasons = models.JSONField(default=list)
     warnings = models.JSONField(default=list)
     eta_s = models.FloatField(default=0)  # seconds after midnight
+    locked = models.BooleanField(default=True)  # False: in a plan, other collectors may still take it
     status = models.CharField(max_length=14, default="pending")
     missed_reason = models.CharField(max_length=20, blank=True)
     comment = models.CharField(max_length=300, blank=True)

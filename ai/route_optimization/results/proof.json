@@ -1,0 +1,8 @@
+{
+ "cases": 400,
+ "requests_each": 11,
+ "proven_best_found_percent": 99.5,
+ "mean_gap_percent": 0.03,
+ "worst_gap_percent": 10.5,
+ "seconds_for_40_requests": 0.05
+}

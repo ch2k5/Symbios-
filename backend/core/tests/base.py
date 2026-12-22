@@ -8,7 +8,7 @@ from rest_framework.test import APIClient
 
 from core.models import Facility, Request, Role, Site, SiteWaste, StockEntry, User, Vehicle
 from core.services import routing
-from core.services.stock import at_time
+from core.services.stock import at_time, outlooks
 
 ALL_WEEK = {str(d): ["08:00", "17:00"] for d in range(7)}
 
@@ -60,7 +60,14 @@ class Base(TestCase):
         return Request.objects.create(site=site, waste_type=waste, litres=litres, mixing=list(mixing),
                                       created_at=at, changed_at=at)
 
+    def ask_all(self, waste="oil"):
+        """Only requested sites are planned, so every site with some liquid asks for a visit."""
+        for o in outlooks(waste_type=waste):
+            if o.request is None and o.site.status == "verified" and o.stock >= 50:
+                self.ask(o.site, o.stock, waste=waste)
+
     def generate(self, crews=None, day=None, waste="oil"):
+        self.ask_all(waste)
         return routing.generate(day or self.today, waste, self.depot, self.plant,
                                 crews or [(self.driver, self.truck)], limit_s=0.2)
 

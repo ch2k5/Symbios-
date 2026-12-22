@@ -81,8 +81,10 @@ def verify_code(request):
     LoginCode.objects.filter(pk=row.pk).update(attempts=F("attempts") + 1)
     if not check_password(str(request.data.get("code", "")), row.code_hash):
         raise Problem("code_wrong", field="code", left=MAX_ATTEMPTS - row.attempts - 1)
-    row.delete()
     user = User.objects.filter(phone=phone).first()
+    if user is None and request.data.get("create") is not True:
+        raise Problem("no_account", 404)  # a typing mistake must not open a new account
+    row.delete()
     if user is None:
         user = User(username=phone, phone=phone, role=Role.OWNER)
         user.set_unusable_password()
@@ -114,6 +116,17 @@ def demo_sign_in(request):
     role = request.data.get("role")
     if role == "owner":
         user = User.objects.filter(role="owner", site__isnull=False, phone="0550000000").first()
+    elif role == "owner_random":
+        user = User.objects.filter(role="owner", site__status="verified", site__wastes__waste_type="oil").order_by("?").first()
+    elif role == "owner_new":  # registers a workshop, without the phone step
+        phone = f"0558{secrets.randbelow(10**6):06d}"
+        while User.objects.filter(phone=phone).exists():
+            phone = f"0558{secrets.randbelow(10**6):06d}"
+        user = User(username=phone, phone=phone, role=Role.OWNER)
+        user.set_unusable_password()
+        user.save()
+    elif role == "collector2":  # to try two collectors on the same list
+        user = User.objects.filter(role=Role.COLLECTOR, phone="0660000002").first()
     elif role in Role.values:
         user = User.objects.filter(role=role, username__contains="demo" if role in GOVERNMENT else "0660").order_by("id").first()
     else:

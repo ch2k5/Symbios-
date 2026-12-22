@@ -1,22 +1,22 @@
-"""Learns litres produced per weekday for each site.
+"""Litres produced per weekday for each site, and the choice between two forecasts.
 
-Stage 2 is an average between emptyings, shaped by weekday. Stage 3 is a regression, used
-only if it beats stage 2 on the last 14 days, which are kept out of training (09, section 12).
+The simple one is an average between emptyings, shaped by weekday. The other is the model trained in ai/forecasting.
+Both are tried on the last 14 days of real entries, and the better one is used (09, section 12).
 """
 
 from collections import defaultdict
-from datetime import timedelta
+from datetime import time, timedelta
 
 import numpy as np
 from django.utils import timezone
 
-from core.models import ForecastRun, Site, SiteWaste, StockEntry
+from ai.forecasting import load
+from core.models import Collection, ForecastRun, SiteWaste, StockEntry
 
-from .stock import local_day, starting_rates
+from . import future
+from .stock import at_time, local_day, starting_rates
 
-TEST_DAYS = 14
-MIN_ROWS = 300
-MIN_GAIN = 0.02  # a smaller improvement is noise, so the simpler method stays
+MIN_ROWS = 100
 
 
 def _load(since):
@@ -67,67 +67,47 @@ def average_rates(waste: SiteWaste, entries, collected: dict) -> list[float] | N
     return [float(base * shape[wd]) if wd in opened else 0.0 for wd in range(7)]
 
 
-def _features(site, average: list[float], weekday: int) -> list[float]:
-    kinds = [float(site.type == t) for t in Site.TYPES]
-    days = [float(weekday == d) for d in range(7)]
-    level = float(np.mean([r for r in average if r] or [0]))
-    return [average[weekday], level, *days, *kinds]
+def backtest(wastes, all_entries, collected) -> tuple[int, float | None, float | None]:
+    """Goes back 14 and 7 days, forecasts the week after with both methods, and compares with what was written down."""
+    model, today = load(), timezone.localdate()
+    average, learned, n = 0.0, 0.0, 0
+    for back in (14, 7):
+        cut = today - timedelta(days=back)
+        start = at_time(cut, time(0))
+        rows = [(w, h, average_rates(w, [e for e in all_entries[w.site_id, w.waste_type] if e.at < start], collected))
+                for w, h, _ in future.histories(wastes, cut - timedelta(days=1))]
+        rows = [r for r in rows if r[2]]
+        found = model.predict([h for _, h, _ in rows]) if model else []
+        for i, (w, _, rates) in enumerate(rows):
+            made = _daily(all_entries[w.site_id, w.waste_type])
+            for k in range(7):
+                day = cut + timedelta(days=k)
+                if day not in made:
+                    continue
+                n += 1
+                average += abs(rates[day.weekday()] - made[day])
+                if model:
+                    f = found[i].made
+                    learned += abs(f[k] - (f[k - 1] if k else 0) - made[day])
+    return n, average / n if n else None, learned / n if n and model else None
 
 
 def recalculate() -> ForecastRun:
-    from sklearn.linear_model import Ridge
-
-    from core.models import Collection
-
     now = timezone.now()
-    cutoff = now - timedelta(days=TEST_DAYS)
     all_entries = _load(now - timedelta(days=120))
     collected = {
         (c.site_id, c.waste_type, c.event_at): c.litres
         for c in Collection.objects.filter(event_at__gte=now - timedelta(days=120))
     }
     wastes = list(SiteWaste.objects.select_related("site"))
-    train_x, train_y, test = [], [], []
-    for w in wastes:
-        if w.waste_type != "oil":
-            continue
-        entries = all_entries[w.site_id, "oil"]
-        before = [e for e in entries if e.at < cutoff]
-        rates = average_rates(w, before, collected)
-        if rates is None:
-            continue
-        for day, litres in _daily(entries).items():
-            row = _features(w.site, rates, day.weekday())
-            if day < local_day(cutoff):
-                train_x.append(row)
-                train_y.append(litres)
-            else:
-                test.append((row, rates[day.weekday()], litres))
-
-    model, error_avg, error_reg = None, None, None
-    if test:
-        error_avg = float(np.mean([abs(avg - y) for _, avg, y in test]))
-    if len(train_x) >= MIN_ROWS and len(test) >= 50:
-        candidate = Ridge(alpha=1.0).fit(train_x, train_y)
-        guess = np.clip(candidate.predict([row for row, _, _ in test]), 0, None)
-        error_reg = float(np.mean(np.abs(guess - np.array([y for _, _, y in test]))))
-        if error_reg < error_avg * (1 - MIN_GAIN):
-            model = candidate
-
+    tested, error_average, error_model = backtest(wastes, all_entries, collected)
+    # The trained model is used unless the workshops' own records say that it does worse.
+    chosen = future.MODEL if error_model is not None and tested >= MIN_ROWS and error_model <= error_average else "average"
     for w in wastes:
         rates = average_rates(w, all_entries[w.site_id, w.waste_type], collected)
-        w.method = "average"
+        w.method = chosen
         if rates is None:
             rates, w.method = starting_rates(w.site, w.waste_type), "declared"
-        elif model is not None and w.waste_type == "oil":
-            guess = np.clip(model.predict([_features(w.site, rates, d) for d in range(7)]), 0, None)
-            rates = [float(guess[d]) if str(d) in w.site.hours else 0.0 for d in range(7)]
-            w.method = "regression"
         w.rates, w.rates_at = [round(r, 2) for r in rates], now
         w.save(update_fields=["rates", "method", "rates_at"])
-    return ForecastRun.objects.create(
-        days_tested=len(test),
-        error_average=error_avg,
-        error_regression=error_reg,
-        chosen="regression" if model is not None else "average",
-    )
+    return ForecastRun.objects.create(days_tested=tested, error_average=error_average, error_regression=error_model, chosen=chosen)
