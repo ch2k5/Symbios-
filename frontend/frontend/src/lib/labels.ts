@@ -49,6 +49,12 @@ export const METHOD: Words = {
   declared: 'Valeur typique ou déclarée',
   average: 'Moyenne des collectes passées',
   regression: 'Régression sur l’historique',
+  boosting: 'Boosting sur l’activité quotidienne',
+  bayes: 'Modèle bayésien appris des collectes',
+}
+export const BASIS: Words = {
+  history: 'Appris de {n} collectes, environ {r} par jour',
+  starting_estimate: 'Valeur de départ pour ce type d’atelier, environ {r} par jour',
 }
 export const ANSWER: Words = {
   awaiting: 'En attente de réponse',

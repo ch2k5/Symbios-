@@ -137,13 +137,14 @@ export function DayBars({
   current,
 }: {
   title: string
-  days: { day: string; litres: number }[]
+  days: { day: string; litres: number; low?: number | null; high?: number | null }[]
   waste: Waste
   expected?: boolean
   current?: string
 }) {
   const { t, day, litres, num } = useI18n()
-  const top = niceTop(Math.max(...days.map((d) => d.litres)))
+  const top = niceTop(Math.max(...days.map((d) => Math.max(d.litres, d.high ?? 0))))
+  const ranged = days.some((d) => d.low != null && d.high != null)
   const few = days.length <= 8
   return (
     <figure>
@@ -160,6 +161,7 @@ export function DayBars({
           <div key={d.day} className="col">
             <span className="tip num">
               {day(d.day)} : {litres(d.litres)}
+              {d.low != null && d.high != null && <> ({t('entre {a} et {b}', { a: num(d.low), b: litres(d.high) })})</>}
             </span>
             {d.litres > 0 && (
               <div
@@ -167,9 +169,13 @@ export function DayBars({
                 style={{ height: `${(d.litres / top) * 100}%` }}
               />
             )}
+            {d.low != null && d.high != null && d.high > d.low && (
+              <span className="range" aria-hidden style={{ bottom: `${(d.low / top) * 100}%`, height: `${((d.high - d.low) / top) * 100}%` }} />
+            )}
           </div>
         ))}
       </div>
+      {ranged && <p className="small muted">{t('Le trait vertical montre la fourchette probable (8 chances sur 10).')}</p>}
       <div className={`ticks ${few ? 'even' : ''}`} aria-hidden>
         {(few ? days : [days[0], days[Math.floor(days.length / 2)], days[days.length - 1]]).map((d) => (
           <span key={d.day}>{day(d.day, few ? 'weekday' : 'short')}</span>
@@ -185,6 +191,9 @@ export function DayBars({
           columns={[
             { key: 'd', name: t('Jour'), cell: (d) => day(d.day) },
             { key: 'l', name: t('Litres'), number: true, cell: (d) => num(d.litres) },
+            ...(ranged
+              ? [{ key: 'r', name: t('Fourchette'), number: true, cell: (d: (typeof days)[number]) => (d.low != null && d.high != null ? `${num(d.low)} – ${num(d.high)}` : '—') }]
+              : []),
           ]}
         />
       </details>

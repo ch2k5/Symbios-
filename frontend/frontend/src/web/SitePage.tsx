@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api } from '../lib/api'
 import { useI18n } from '../lib/i18n'
-import { ANSWER, CONFIDENCE, DAYS, METHOD, QUALITY, READINESS, REQUEST_STATUS, SITE_STATUS, SITE_TYPE, WASTE, WEEK } from '../lib/labels'
+import { ANSWER, BASIS, CONFIDENCE, DAYS, METHOD, QUALITY, READINESS, REQUEST_STATUS, SITE_STATUS, SITE_TYPE, WASTE, WEEK } from '../lib/labels'
 import type { CollectionRow, Readiness, Req, Site, Stock } from '../lib/types'
 import { Button, Dialog, Drum, Empty, Field, FormError, Loaded, Notice, Status, useToast } from '../ui/kit'
 import { MapView, type Pin } from '../ui/Map'
@@ -12,7 +12,7 @@ import { MARK } from './MapPage'
 import { DayBars, Facts, Head, Table, useCanPlan } from './parts'
 
 type Detail = Site & {
-  stocks: (Stock & { days: { day: string; litres: number; readiness: Readiness }[] })[]
+  stocks: (Stock & { days: { day: string; litres: number; readiness: Readiness; low: number | null; high: number | null }[] })[]
   requests: Req[]
   collections: CollectionRow[]
 }
@@ -79,11 +79,14 @@ export function SitePage() {
                         {t('Environ {n}', { n: litres(k.litres) })}
                       </p>
                       <p>{t('{p} % de {c} de capacité', { p: num(Math.min(100, k.share * 100)), c: litres(k.capacity) })}</p>
+                      {k.low != null && k.high != null && <p className="small">{t('Fourchette probable : entre {a} et {b}', { a: num(k.low), b: litres(k.high) })}</p>}
+                      {k.overflow_risk && <p className="small">{t('Risque de débordement')}</p>}
                       <Status code={k.readiness} words={READINESS} />
                     </div>
                   </div>
                   <p className="small">
-                    {t(CONFIDENCE[k.confidence])}. {t(METHOD[k.method] ?? k.method)}, {t('{n} collectes passées', { n: k.collections })}.{' '}
+                    {t(CONFIDENCE[k.confidence])}. {t(METHOD[k.method] ?? k.method)}.{' '}
+                    {k.basis && BASIS[k.basis.from] ? t(BASIS[k.basis.from], { n: k.basis.pickups_used, r: litres(k.basis.rate) }) : t('{n} collectes passées', { n: k.collections })}.{' '}
                     {k.last_data && t('Dernière information : {d}', { d: dateTime(k.last_data) })}
                   </p>
                   <DayBars title={t('Stock estimé par jour, en litres')} days={k.days} waste={k.waste_type} expected />

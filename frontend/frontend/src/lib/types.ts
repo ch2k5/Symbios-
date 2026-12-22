@@ -40,6 +40,13 @@ export type Stock = {
   method: string
   collections: number
   last_data: string | null
+  /** 80 % range of the expected litres (10th to 90th percentile); null when no model gives one */
+  low: number | null
+  high: number | null
+  /** the high end of the range reaches the capacity */
+  overflow_risk: boolean
+  /** what the estimate rests on: pickup history, or the typical value for the kind of workshop */
+  basis: { from: 'history' | 'starting_estimate' | string; pickups_used: number; rate: number } | null
 }
 export type RequestStatus = 'submitted' | 'planned' | 'on_the_way' | 'collected' | 'not_collected' | 'cancelled'
 export type Req = {
