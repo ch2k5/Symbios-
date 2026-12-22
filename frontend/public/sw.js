@@ -1,6 +1,6 @@
 // Keeps the application itself available without a connection (FR-TSK-07).
 // Data is not stored here: see src/mobile/outbox.ts.
-const CACHE = 'shell-1'
+const CACHE = 'shell-2'
 
 // The page and the files it names, so one visit is enough to work offline.
 async function storeShell() {
@@ -15,7 +15,14 @@ self.addEventListener('install', (event) => {
   self.skipWaiting()
   event.waitUntil(storeShell())
 })
-self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()))
+self.addEventListener('activate', (event) =>
+  event.waitUntil(
+    caches
+      .keys()
+      .then((names) => Promise.all(names.filter((n) => n !== CACHE).map((n) => caches.delete(n))))
+      .then(() => self.clients.claim()),
+  ),
+)
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url)
   if (event.request.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api')) return
@@ -24,7 +31,8 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.open(CACHE).then(async (cache) => {
       // Built files have a unique name, so a stored copy is always right.
-      const stored = await cache.match(key)
+      // A file is the same whoever asks, even if the server says `Vary: Origin`.
+      const stored = await cache.match(key, { ignoreVary: true })
       if (stored && !page) return stored
       try {
         const fresh = await fetch(event.request)

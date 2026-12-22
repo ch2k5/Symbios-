@@ -71,6 +71,8 @@ export const QUALITY_REASON: Words = {
   earlier_mixed: 'Collecte précédente probablement mélangée',
   checks_clear: 'Contrôles visuels sans anomalie',
   no_checks: 'Aucun contrôle sur place',
+  declared_not_mixed: 'Selon l’atelier : huile seule',
+  declared_unknown: 'L’atelier ne sait pas',
   declared_water: 'Mélange déclaré : eau',
   declared_coolant: 'Mélange déclaré : liquide de refroidissement',
   declared_fuel: 'Mélange déclaré : carburant',
@@ -83,14 +85,16 @@ export const CHECKS: Words = {
   sediment: 'Dépôt visible ?',
 }
 export const MIXING: Words = {
-  not_mixed: 'Pas de mélange',
+  not_mixed: 'Huile seule, sans mélange',
   unknown: 'Je ne sais pas',
-  water: 'Eau',
+  water: 'Mélangée avec de l’eau',
   coolant: 'Liquide de refroidissement',
   fuel: 'Carburant',
   solvent: 'Solvant',
-  other: 'Autre',
+  other: 'Mélangée avec un autre liquide',
 }
+/** The categories a workshop chooses from. */
+export const CATEGORIES = ['not_mixed', 'water', 'other', 'unknown'] as const
 export const MISSED: Words = {
   closed: 'Fermé',
   absent: 'Responsable absent',
@@ -102,6 +106,40 @@ export const MISSED: Words = {
   other: 'Autre',
 }
 export const REQUEST_REASON: Words = { ...MISSED, route_cancelled: 'Tournée annulée' }
+export const TRUCK_STATE: Words = {
+  waiting: 'Pas encore parti',
+  ready: 'Prêt à partir',
+  on_the_way: 'En route',
+  at_stop: 'Entre deux arrêts',
+  late: 'En retard',
+  completed: 'Terminé',
+}
+/** Why a request is high in a collector's list. */
+export const WHY: Words = {
+  waiting: 'Attend depuis longtemps',
+  nearly_full: 'Cuve presque pleine',
+  close: 'Tout près de vous',
+  neighbours: 'D’autres demandes à côté',
+  clean: 'Huile déclarée sans mélange',
+  mixed: 'Huile probablement mélangée',
+  colleague: 'Un collègue est mieux placé',
+}
+/** What the learned agent favours at the moment. */
+export const FOCUS: Words = {
+  full: 'les cuves presque pleines',
+  wait: 'les demandes qui attendent',
+  minute: 'les trajets courts',
+  around: 'les demandes groupées',
+  team: 'le partage entre collecteurs',
+}
+/** Why a request high in the list is not in the plan. */
+export const SKIPPED: Words = {
+  room: 'Plus de place dans le camion',
+  detour: 'Le détour coûte plus que l’huile recueillie',
+  closed: 'Fermé à l’heure d’arrivée',
+  count: 'Au-delà du nombre de demandes choisi',
+  limits: 'Pas assez de carburant ou de temps',
+}
 export const LEFT_OUT: Words = {
   capacity: 'Plus de place dans les camions',
   far_or_late: 'Détour trop long ou horaires trop courts',
@@ -165,6 +203,15 @@ export const PROBLEM: Words = {
   request_locked: 'Le collecteur est déjà en route : la demande ne peut plus être modifiée.',
   nothing_to_undo: 'Il n’y a pas de saisie récente à annuler.',
   answer_closed: 'Le délai de réponse est terminé.',
+  already_taken: 'Un autre collecteur vient de prendre cette demande. Choisissez-en une autre.',
+  kept_for_plan: 'Cette demande est la prochaine d’un autre collecteur. Attendez qu’il la prenne ou l’annule.',
+  no_room: 'Il reste {value} L de place dans votre camion. Livrez d’abord ou choisissez une demande plus petite.',
+  other_liquid: 'Votre camion transporte un autre liquide. Terminez et livrez d’abord.',
+  no_free_vehicle: 'Tous les camions sont utilisés pour le moment.',
+  plan_gone: 'Toutes les demandes de ce plan viennent d’être prises. Calculez un nouveau plan.',
+  part_of_plan: 'Un plan se fait en entier. Annulez tout le plan pour rendre ses demandes.',
+  above_largest_truck: 'Un camion transporte au maximum {value} L. Demandez moins, puis faites une autre demande après la collecte.',
+  already_leaving: 'Vous êtes déjà en route vers cet atelier. Notez la collecte ou « Collecte impossible ».',
   route_not_started: 'Démarrez la tournée d’abord.',
   route_other_day: 'Cette tournée est prévue un autre jour.',
   route_running: 'Une autre tournée est déjà en cours.',
@@ -172,7 +219,7 @@ export const PROBLEM: Words = {
   empty_truck_first: 'Le camion contient encore du liquide. Enregistrez la livraison d’abord.',
   wrong_waste: 'Ce liquide n’est pas celui de la tournée. Ne le chargez pas.',
   over_capacity: 'C’est plus que les {value} L restants dans le camion. Corrigez le volume ou livrez d’abord.',
-  confirm_unusual: 'Le volume est très différent des {value} L prévus.',
+  confirm_unusual: 'Le volume est très différent des {value} L demandés.',
   truck_empty: 'Le camion est vide.',
   facility_refuses: 'Ce centre n’accepte pas ce liquide.',
   partial_too_much: 'Une livraison partielle doit être inférieure aux {value} L à bord.',

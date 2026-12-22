@@ -11,8 +11,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource/ibm-plex-sans": "^5.3.1",
-    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@fontsource-variable/readex-pro": "^5.3.1",
     "@tanstack/react-query": "^5.108.9",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.95.0",

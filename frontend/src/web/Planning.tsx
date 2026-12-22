@@ -16,7 +16,7 @@ type Data = {
   collectors: { id: number; name: string; busy: boolean }[]
   vehicles: { id: number; registration: string; capacity: number; busy: boolean }[]
   depots: Facility[]
-  ready: { sites: number; litres: number; confirmed_litres: number; not_visitable: number }
+  ready: { sites: number; litres: number; not_visitable: number }
 }
 type Crew = { collector: string; vehicle: string }
 
@@ -39,17 +39,13 @@ export function Planning() {
           <>
             <section className="lead">
               <div className="main">
-                <p>{t('À collecter {d}', { d: showDay(day, 'long') })}</p>
-                <p className="fig">{t('Environ {n}', { n: litres(d.ready.litres) })}</p>
-                <p className="muted">{t('dans {n} ateliers prêts et ouverts', { n: d.ready.sites })}</p>
-              </div>
-              <div>
-                <p className="fig">{litres(d.ready.confirmed_litres)}</p>
-                <p>{t('confirmés par une demande')}</p>
+                <p>{t('Demandé par les ateliers, {d}', { d: showDay(day, 'long') })}</p>
+                <p className="fig">{litres(d.ready.litres)}</p>
+                <p className="muted">{t('{n} demandes que personne n’a encore prises', { n: d.ready.sites })}</p>
               </div>
               <div>
                 <p className="fig">{num(d.ready.not_visitable)}</p>
-                <p>{t('ateliers prêts mais fermés ou déjà planifiés')}</p>
+                <p>{t('demandes déjà prises, ou atelier fermé ce jour-là')}</p>
               </div>
             </section>
             {day > isoDay(1) && <Notice>{t('Aperçu : plus le jour est loin, plus les volumes peuvent changer. Générez de nouveau la veille.')}</Notice>}

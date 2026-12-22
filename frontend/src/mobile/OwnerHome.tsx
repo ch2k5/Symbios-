@@ -65,16 +65,16 @@ function StockBlock({ stock: s, named }: { stock: OwnerStock; named: boolean }) 
   const { t, num, day, dateTime, lang } = useI18n()
   const Go = lang === 'ar' ? ChevronLeft : ChevronRight
   return (
-    <section className="stack" aria-label={t(WASTE[s.waste_type])}>
+    <section className="stack plate" aria-label={t(WASTE[s.waste_type])}>
       {named && <h2>{t(WASTE[s.waste_type])}</h2>}
       <div className="stock">
-        <Drum share={s.share} waste={s.waste_type} />
+        <Drum entered share={s.share} waste={s.waste_type} />
         <div className="stack-tight">
           <p className="hero-figure">
             {num(s.litres)} <small>{t('L')}</small>
           </p>
           <p>
-            {t('Estimation, {p} % de votre capacité', { p: num(Math.min(100, s.share * 100)) })}
+            {t('D’après vos saisies')}
           </p>
           {s.last_data && <p className="small muted">{t('Dernière information : {d}', { d: dateTime(s.last_data) })}</p>}
         </div>
@@ -102,7 +102,6 @@ function StockBlock({ stock: s, named }: { stock: OwnerStock; named: boolean }) 
           <li className="list-link">
             <span className="grow">
               <strong>{s.visit_day ? t('Collecte prévue {d}', { d: day(s.visit_day, 'long') }) : t('Aucune collecte prévue')}</strong>
-              {s.visit_day && <span className="muted">{t('Proposée d’après l’estimation de votre stock.')}</span>}
             </span>
           </li>
         )}

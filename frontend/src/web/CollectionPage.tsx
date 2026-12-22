@@ -43,7 +43,6 @@ export function CollectionPage() {
       toast(t('Volume corrigé'))
     },
   })
-  const none = t('Inconnu')
   return (
     <Loaded query={data}>
       {(c) => {
@@ -84,7 +83,7 @@ export function CollectionPage() {
                     <li key={name}>
                       <span>{name}</span>
                       <div className="track" aria-hidden>
-                        {n !== null && <div style={{ width: `${(n / top) * 100}%`, ...(soft ? { background: 'var(--petrol-wash)', border: '2px dashed var(--petrol)' } : {}) }} />}
+                        {n !== null && <div className={soft ? 'soft' : ''} style={{ width: `${(n / top) * 100}%` }} />}
                       </div>
                       <span className="n">{n === null ? t('Aucun') : litres(n)}</span>
                     </li>
@@ -139,7 +138,7 @@ export function CollectionPage() {
                     [t('Position notée'), c.lat === null ? t('Non disponible') : <span className="ltr">{c.lat.toFixed(5)}, {c.lng?.toFixed(5)}</span>],
                     [t('Cuve vidée'), c.emptied ? t('Oui') : c.litres_left === null ? t('Non') : t('Non, reste {n}', { n: litres(c.litres_left) })],
                     ...Object.entries(CHECKS).map(([k, v]): [string, string] | false => c.waste_type === 'oil' && [t(v), c.checks[k] === 'yes' ? t('Oui') : c.checks[k] === 'no' ? t('Non') : t('Pas contrôlé')]),
-                    [t('Mélange déclaré'), c.mixing.length ? c.mixing.map((m) => t(MIXING[m])).join(', ') : none],
+                    c.mixing.length > 0 && [t('Mélange déclaré'), c.mixing.map((m) => t(MIXING[m])).join(', ')],
                     [t('Observation'), c.observation || t('Aucune')],
                     [t('Réponse de l’atelier'), <Status code={c.answer} words={ANSWER} />],
                     [

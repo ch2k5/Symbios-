@@ -6,7 +6,7 @@ import { useI18n } from './lib/i18n'
 import { Button, Dialog, FormError } from './ui/kit'
 
 /** Demo mode only: puts the simulated data back to its first state. */
-export function ResetDemo({ inBar = false }: { inBar?: boolean }) {
+export function ResetDemo() {
   const { t } = useI18n()
   const [asking, setAsking] = useState(false)
   const reset = useMutation({
@@ -22,17 +22,11 @@ export function ResetDemo({ inBar = false }: { inBar?: boolean }) {
   const label = t('Réinitialiser la démo')
   return (
     <>
-      {inBar ? (
-        <button type="button" aria-label={label} onClick={() => setAsking(true)}>
-          {t('Réinitialiser')}
-        </button>
-      ) : (
-        <div>
-          <Button onClick={() => setAsking(true)}>
-            <RotateCcw size={18} aria-hidden /> {label}
-          </Button>
-        </div>
-      )}
+      <div>
+        <Button onClick={() => setAsking(true)}>
+          <RotateCcw size={18} aria-hidden /> {label}
+        </Button>
+      </div>
       <Dialog open={asking} title={t('Réinitialiser la démo ?')} onClose={() => setAsking(false)}>
         <p>{t('Tout ce qui a été saisi est supprimé, y compris les ateliers ajoutés. Une nouvelle tournée est prête pour aujourd’hui.')}</p>
         <FormError error={reset.error} />

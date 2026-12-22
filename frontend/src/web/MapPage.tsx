@@ -126,7 +126,7 @@ function Body({ d, layers, waste, commune, title }: { d: Data; layers: Layer[]; 
           )}
         </ul>
       </div>
-      <div className="scroll stack" tabIndex={0} role="region" aria-label={t('Liste')}>
+      <div className="scroll stack plate" tabIndex={0} role="region" aria-label={t('Liste')}>
         {layers.includes('routes') && (
           <section>
             <h2>{t('Tournées publiées')}</h2>

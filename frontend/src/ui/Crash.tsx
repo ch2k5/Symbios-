@@ -10,16 +10,21 @@ export class Crash extends Component<{ children: ReactNode }, { failed: boolean 
     if (!this.state.failed) return this.props.children
     // Both languages: the fault may be in the translation layer itself.
     return (
-      <main className="start">
-        <h1>La page n’a pas pu s’afficher</h1>
-        <p>Vos saisies sont conservées sur cet appareil. Rechargez la page.</p>
-        <p lang="ar" dir="rtl">
-          تعذّر عرض الصفحة. إدخالاتك محفوظة في هذا الجهاز. أعد تحميل الصفحة.
-        </p>
-        <div>
-          <button type="button" className="btn primary" onClick={() => location.assign('/')}>
-            Recharger / إعادة التحميل
-          </button>
+      <main className="start gate">
+        <div className="start-top" />
+        <div className="start-body">
+          <div className="stack plate">
+            <h1>La page n’a pas pu s’afficher</h1>
+            <p>Vos saisies sont conservées sur cet appareil. Rechargez la page.</p>
+            <p lang="ar" dir="rtl">
+              تعذّر عرض الصفحة. إدخالاتك محفوظة في هذا الجهاز. أعد تحميل الصفحة.
+            </p>
+            <div>
+              <button type="button" className="btn primary" onClick={() => location.assign('/')}>
+                Recharger / إعادة التحميل
+              </button>
+            </div>
+          </div>
         </div>
       </main>
     )

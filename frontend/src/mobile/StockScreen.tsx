@@ -69,13 +69,13 @@ export function StockScreen() {
                   }}
                 />
               )}
-              <div className="stock">
-                <Drum share={s.share} waste={s.waste_type} width={64} height={84} />
+              <div className="stock plate">
+                <Drum entered share={s.share} waste={s.waste_type} width={64} height={84} />
                 <div>
                   <p className="hero-figure" style={{ fontSize: 'var(--t-figure)' }}>
                     {litres(s.litres)}
                   </p>
-                  <p>{t('Estimation sur {c} de capacité', { c: litres(s.capacity) })}</p>
+                  <p>{t('D’après vos saisies')}</p>
                 </div>
               </div>
               {s.share >= 0.6 && home.data && !open && (

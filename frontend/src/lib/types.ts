@@ -96,6 +96,8 @@ export type Stop = {
   reasons: Reason[]
   warnings: string[]
   confirmed: boolean
+  /** False: in a plan, other collectors may still take it. */
+  locked: boolean
   eta_s: number
   status: StopStatus
   missed_reason: string
@@ -122,6 +124,7 @@ export type RouteBrief = {
   waste_type: Waste
   status: RouteStatus
   manual: boolean
+  self_made: boolean
   collector: { id: number; name: string }
   vehicle: { id: number; registration: string; capacity: number; fuel_per_100km: number }
   planned_litres: number
@@ -131,7 +134,7 @@ export type RouteBrief = {
   stops_total: number
   stops_collected: number
   stops_missed: number
-  confirmed_litres: number
+  collected_litres: number
   version: number
 }
 export type LeftOut = SiteBriefLite & { litres: number; reason: string }

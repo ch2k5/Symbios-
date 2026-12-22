@@ -56,7 +56,11 @@ export function LoadScreen() {
   return (
     <Screen title={t('Mon chargement')}>
       <OfflineNote />
-      {day.route && <Tank litres={total} capacity={day.route.vehicle.capacity} waste={waste} label={total ? t(WASTE[waste]) : t('Camion vide')} />}
+      {day.route && (
+        <div className="plate">
+          <Tank litres={total} capacity={day.route.vehicle.capacity} waste={waste} label={total ? t(WASTE[waste]) : t('Camion vide')} />
+        </div>
+      )}
       {!day.load.length ? (
         <Empty title={t('Rien à bord pour le moment.')} />
       ) : (

@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTitle } from '../lib/title'
-import { ArrowLeft, ArrowRight, Bell, CloudOff, History, House, MapPinned, Settings, Truck, Wrench } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Bell, ClipboardList, CloudOff, History, House, MapPinned, Settings, Truck, Wrench } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import { LanguageSwitch } from '../Start'
@@ -19,12 +19,14 @@ import { RequestForm, RequestScreen } from './OwnerRequest'
 import { SiteForm } from './SiteForm'
 import { CorrectScreen, MissScreen, RecordScreen, StopScreen } from './StopScreens'
 import { StockScreen } from './StockScreen'
+import { PlanScreen } from './Plan'
+import { OpenRequestsScreen } from './Requests'
 import { Today } from './Today'
 import { Unsent } from './Unsent'
 
 type Note = { id: number; type: string; params: Record<string, string>; link: string; read: boolean; at: string }
 
-function useNotes() {
+export function useNotes() {
   return useQuery({ queryKey: ['notes'], queryFn: () => api<{ unread: number; items: Note[] }>('notifications') })
 }
 
@@ -44,9 +46,7 @@ export function Screen({ title, back, action, children }: { title: string; back?
             <Back size={22} aria-hidden />
           </button>
         )}
-        <h1 className="title" style={{ fontSize: 'var(--t-section)' }}>
-          {title}
-        </h1>
+        <h1 className="title">{title}</h1>
         {user?.role === 'collector' && <UnsentLink />}
         <Link className="btn" to="/m/notifications" aria-label={unread ? t('Notifications, {n} non lues', { n: unread }) : t('Notifications')}>
           <Bell size={22} aria-hidden />
@@ -83,7 +83,9 @@ export function MobileApp({ user }: { user: User }) {
       <DayProvider user={user}>
         <div className="m">
           <Routes>
-            <Route index element={<Today />} />
+            <Route index element={<OpenRequestsScreen />} />
+            <Route path="plan" element={<PlanScreen />} />
+            <Route path="route" element={<Today />} />
             <Route path="stop/:id" element={<StopScreen />} />
             <Route path="stop/:id/record" element={<RecordScreen />} />
             <Route path="stop/:id/miss" element={<MissScreen />} />
@@ -95,7 +97,8 @@ export function MobileApp({ user }: { user: User }) {
             <Route path="*" element={<Navigate to="/m" replace />} />
           </Routes>
           <nav className="m-tabs" aria-label={t('Navigation principale')}>
-            <Tab to="/m" icon={MapPinned} text={t('Aujourd’hui')} />
+            <Tab to="/m" icon={ClipboardList} text={t('Demandes')} />
+            <Tab to="/m/route" icon={MapPinned} text={t('Ma tournée')} />
             <Tab to="/m/load" icon={Truck} text={t('Mon chargement')} />
           </nav>
         </div>
@@ -143,7 +146,11 @@ function Tab({ to, icon: Icon, text }: { to: string; icon: typeof House; text: s
   )
 }
 
-const NOTE: Record<string, string> = {
+export const NOTE: Record<string, string> = {
+  assigned: 'Le superviseur vous confie la demande de {site}.',
+  request_too_big: '{site} demande maintenant plus que la place dans votre camion. Sa demande retourne dans la liste.',
+  plan_changed: '{site} a été prise par un autre collecteur. Votre plan est recalculé.',
+  request_withdrawn: '{site} a annulé sa demande. Votre plan est recalculé.',
   planned: 'Collecte prévue le {day}.',
   on_the_way: 'Le collecteur est en route.',
   collected: '{litres} L collectés. Votre reçu est prêt.',
@@ -215,7 +222,7 @@ function SettingsScreen() {
   const waiting = Number(localStorage.getItem(`oilflow.count.${user?.id}`) ?? 0)
   return (
     <Screen title={t('Réglages')} back>
-      <dl className="facts">
+      <dl className="facts plate">
         <div>
           <dt>{t('Nom')}</dt>
           <dd>{user?.name || t('Non renseigné')}</dd>
@@ -229,7 +236,7 @@ function SettingsScreen() {
           <dd>{t(ROLE[user?.role ?? 'owner'])}</dd>
         </div>
       </dl>
-      <section className="section m-settings">
+      <section className="section">
         <h2>{t('Langue')}</h2>
         <LanguageSwitch />
       </section>

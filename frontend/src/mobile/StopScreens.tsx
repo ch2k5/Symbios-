@@ -3,12 +3,12 @@ import { useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { ApiError } from '../lib/api'
 import { useI18n } from '../lib/i18n'
-import { CHECKS, MISSED, MIXING, SITE_TYPE, STOP_STATUS, WASTE } from '../lib/labels'
+import { CHECKS, MISSED, SITE_TYPE, STOP_STATUS, WASTE } from '../lib/labels'
 import type { Route, Stop } from '../lib/types'
 import { Button, Choices, Dialog, Field, FormError, Loading, Notice, QualityNote, Status, errorField, useToast } from '../ui/kit'
 import { useDay } from './day'
 import { Screen } from './MobileApp'
-import { OfflineNote, Unconfirmed } from './Today'
+import { OfflineNote } from './Today'
 
 function useStop(): { stop?: Stop; route?: Route | null; ready: boolean } {
   const { id } = useParams()
@@ -24,7 +24,7 @@ function useRecord() {
   const navigate = useNavigate()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<unknown>(null)
-  const save = async (args: Parameters<typeof record>, message: string, to: string | null = '/m') => {
+  const save = async (args: Parameters<typeof record>, message: string, to: string | null = '/m/route') => {
     setBusy(true)
     setError(null)
     try {
@@ -45,9 +45,13 @@ function useRecord() {
 export function StopScreen() {
   const { t, litres, clock } = useI18n()
   const { stop, route, ready } = useStop()
-  const { save, busy, error } = useRecord()
+  const { save, busy, error, setError } = useRecord()
+  const { direct } = useDay()
+  const toast = useToast()
+  const navigate = useNavigate()
+  const [leaving, setLeaving] = useState(false)
   if (!ready) return <Screen title={t('Arrêt')} back><Loading /></Screen>
-  if (!stop || !route) return <Navigate to="/m" replace />
+  if (!stop || !route) return <Navigate to="/m/route" replace />
   const hours = stop.site.hours[String((new Date(`${route.day}T12:00:00`).getDay() + 6) % 7)]
   const active = route.status === 'in_progress'
   const open = stop.status === 'pending' || stop.status === 'on_the_way'
@@ -75,7 +79,7 @@ export function StopScreen() {
       }
     >
       <OfflineNote />
-      <div className="stack-tight">
+      <div className="stack-tight plate">
         <h2 style={{ fontSize: 'var(--t-title)' }}>{stop.site.name}</h2>
         <p>
           {t(SITE_TYPE[stop.site.type])}, {stop.site.commune}
@@ -93,18 +97,16 @@ export function StopScreen() {
           {t('Appeler')}
         </a>
       </div>
-      {!stop.confirmed && open && <Unconfirmed />}
       {!active && open && <Notice>{t('Démarrez la tournée d’abord.')}</Notice>}
       <FormError error={error} />
-      <dl className="facts">
+      <dl className="facts plate">
         {(
           [
             [t('Liquide'), t(WASTE[route.waste_type])],
-            [t('Litres prévus'), litres(stop.planned_litres)],
+            [t('Litres demandés'), litres(stop.planned_litres)],
             [t('Arrivée prévue'), clock(stop.eta_s)],
             [t('Ouvert'), hours ? <span className="ltr">{hours.join(' – ')}</span> : t('Fermé ce jour-là')],
             [t('Position'), <span className="ltr small">{stop.site.lat}, {stop.site.lng}</span>],
-            ...(stop.mixing.length ? [[t('Mélange déclaré'), stop.mixing.map((m) => t(MIXING[m])).join(', ')] as const] : []),
             ...(stop.note ? [[t('Note'), stop.note] as const] : []),
           ] as const
         ).map(([k, v]) => (
@@ -115,7 +117,7 @@ export function StopScreen() {
         ))}
       </dl>
       {route.waste_type === 'oil' && stop.quality && (
-        <section className="section">
+        <section className="stack plate">
           <h2>{t('Qualité estimée')}</h2>
           <QualityNote quality={stop.quality} waste="oil" />
         </section>
@@ -124,6 +126,25 @@ export function StopScreen() {
         <Link className="btn secondary" to={`/m/stop/${stop.id}/miss`}>
           {t('Collecte impossible')}
         </Link>
+      )}
+      {route.self_made && stop.locked && stop.status === 'pending' && (
+        <Button
+          variant="danger"
+          disabled={leaving}
+          onClick={async () => {
+            setLeaving(true)
+            try {
+              await direct(`collector/stops/${stop.id}/release`, {})
+              toast(t('Demande annulée. Elle est de nouveau dans la liste.'))
+              navigate('/m/route', { replace: true })
+            } catch (e) {
+              setError(e)
+              setLeaving(false)
+            }
+          }}
+        >
+          {t('Annuler cette demande')}
+        </Button>
       )}
       {stop.collection && (
         <p>
@@ -149,7 +170,7 @@ export function RecordScreen() {
   const [checks, setChecks] = useState<Record<string, (typeof answers)[number]>>({})
   const [note, setNote] = useState('')
   const [asking, setAsking] = useState(false)
-  if (!stop || !route || !day || route.status !== 'in_progress' || !['pending', 'on_the_way'].includes(stop.status)) return <Navigate to="/m" replace />
+  if (!stop || !route || !day || route.status !== 'in_progress' || !['pending', 'on_the_way'].includes(stop.status)) return <Navigate to="/m/route" replace />
   const room = route.vehicle.capacity - day.loaded
   const value = Number(litres)
 
@@ -223,7 +244,7 @@ export function RecordScreen() {
               value={litres}
               onChange={(e) => setLitres(e.target.value)}
               error={error}
-              help={t('Prévu : {a}. Place dans le camion : {b}.', { a: L_(stop.planned_litres), b: L_(room) })}
+              help={t('Demandé : {a}. Place dans le camion : {b}.', { a: L_(stop.planned_litres), b: L_(room) })}
             />
           </div>
           <Choices
@@ -268,7 +289,7 @@ export function RecordScreen() {
         </form>
       )}
       <Dialog open={asking} title={t('Vérifiez le volume')} onClose={() => setAsking(false)}>
-        <p>{t('Vous notez {a}, mais {b} étaient prévus.', { a: L_(value), b: L_(stop.planned_litres) })}</p>
+        <p>{t('Vous notez {a}, mais l’atelier demandait {b}.', { a: L_(value), b: L_(stop.planned_litres) })}</p>
         <div className="row">
           <Button variant="primary" onClick={() => send(true)}>
             {t('Le volume est correct')}
@@ -305,7 +326,7 @@ export function MissScreen() {
   const [reason, setReason] = useState<string | null>(null)
   const [comment, setComment] = useState('')
   const [missing, setMissing] = useState(false)
-  if (!stop || route?.status !== 'in_progress' || !['pending', 'on_the_way'].includes(stop.status)) return <Navigate to="/m" replace />
+  if (!stop || route?.status !== 'in_progress' || !['pending', 'on_the_way'].includes(stop.status)) return <Navigate to="/m/route" replace />
   return (
     <Screen title={t('Collecte impossible')} back>
       <h2>{stop.site.name}</h2>

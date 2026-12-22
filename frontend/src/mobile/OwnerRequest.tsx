@@ -3,11 +3,13 @@ import { useState } from 'react'
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ApiError, api } from '../lib/api'
 import { useI18n } from '../lib/i18n'
-import { MIXING, REQUEST_REASON, REQUEST_STATUS, WASTE } from '../lib/labels'
+import { CATEGORIES, MIXING, REQUEST_REASON, REQUEST_STATUS, WASTE } from '../lib/labels'
 import type { Req, Waste } from '../lib/types'
-import { Button, Choices, Dialog, Field, FormError, Loaded, Notice, Status, errorField, useProblem, useToast } from '../ui/kit'
+import { Button, Choices, Dialog, Field, FormError, Loaded, Notice, Status, useToast } from '../ui/kit'
 import { Screen } from './MobileApp'
 import { useHome, type Home } from './OwnerHome'
+
+type Category = (typeof CATEGORIES)[number]
 
 const useRequest = (id?: string) =>
   useQuery({ queryKey: ['owner', 'request', id], queryFn: () => api<Req>(`owner/requests/${id}`), enabled: Boolean(id) })
@@ -38,18 +40,20 @@ function Form({ home, existing, wanted }: { home: Home; existing?: Req; wanted: 
   const navigate = useNavigate()
   const client = useQueryClient()
   const toast = useToast()
-  const problem = useProblem()
   const start = home.stocks.find((s) => s.waste_type === (existing?.waste_type ?? wanted)) ?? home.stocks[0]
   const [waste, setWaste] = useState(start.waste_type)
   const [litres, setLitres] = useState(String(existing?.litres ?? (Math.round(start.litres) || '')))
-  const [mixing, setMixing] = useState<string[]>(existing?.mixing ?? [])
+  const said = existing?.mixing[0]
+  // Older requests can name the liquid: it belongs to "another liquid".
+  const [category, setCategory] = useState<Category | null>(said ? (CATEGORIES.find((c) => c === said) ?? 'other') : null)
+  const [missing, setMissing] = useState(false)
   const [note, setNote] = useState(existing?.note ?? '')
   const save = useMutation({
     mutationFn: (confirmed: boolean) =>
       api<Req>(existing ? `owner/requests/${existing.id}` : 'owner/requests', existing ? 'PATCH' : 'POST', {
         waste_type: waste,
         litres,
-        mixing,
+        mixing: waste === 'oil' && category ? [category] : [],
         note,
         confirmed,
       }),
@@ -63,19 +67,14 @@ function Form({ home, existing, wanted }: { home: Home; existing?: Req; wanted: 
   if (!existing && open && !save.isPending && !save.isSuccess) return <Navigate to={`/m/request/${open.id}`} replace />
 
   const above = save.error instanceof ApiError && save.error.code === 'confirm_above_capacity' ? save.error : null
-  const alone = ['not_mixed', 'unknown']
-  const toggle = (m: string) =>
-    setMixing((now) => {
-      if (now.includes(m)) return now.filter((x) => x !== m)
-      return alone.includes(m) ? [m] : [...now.filter((x) => !alone.includes(x)), m]
-    })
   return (
     <form
       className="stack"
       style={{ gap: 'var(--s5)' }}
       onSubmit={(e) => {
         e.preventDefault()
-        save.mutate(false)
+        if (waste === 'oil' && !category) setMissing(true)
+        else save.mutate(false)
       }}
     >
       {home.stocks.length > 1 && !existing && (
@@ -94,7 +93,7 @@ function Form({ home, existing, wanted }: { home: Home; existing?: Req; wanted: 
       )}
       <div className="litres-input">
         <Field
-          label={home.stocks.length > 1 ? t('Combien de litres ?') : t('Combien de litres de {w} ?', { w: t(WASTE[waste]).toLowerCase() })}
+          label={t('Combien de litres ?')}
           name="litres"
           type="number"
           inputMode="numeric"
@@ -104,30 +103,35 @@ function Form({ home, existing, wanted }: { home: Home; existing?: Req; wanted: 
           value={litres}
           onChange={(e) => setLitres(e.target.value)}
           error={above ? null : save.error}
-          help={existing ? undefined : t('Rempli d’après votre stock estimé. Corrigez-le si besoin.')}
+          help={existing ? undefined : t('Rempli d’après votre stock noté. Corrigez-le si besoin.')}
         />
       </div>
       {waste === 'oil' && (
-        <Choices
-          legend={t('L’huile est-elle mélangée ? (facultatif)')}
-          multiple
-          options={Object.entries(MIXING).map(([k, v]) => [k, t(v)])}
-          value={mixing}
-          onChange={toggle}
-          error={errorField(save.error) === 'mixing' ? problem(save.error) : null}
-        />
+        <div className="stack-tight">
+          <Choices
+            legend={t('Qualité de l’huile')}
+            options={CATEGORIES.map((c) => [c, t(MIXING[c])])}
+            value={category}
+            onChange={(c) => {
+              setCategory(c)
+              setMissing(false)
+            }}
+            error={missing ? t('Choisissez une catégorie.') : null}
+          />
+          <p className="small muted">{t('Le collecteur vérifie sur place.')}</p>
+        </div>
       )}
       <Field label={t('Note pour le collecteur (facultatif)')} error={save.error} name="note">
         {(p) => (
           <textarea {...p} rows={2} maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('Exemple : entrée par la cour')} />
         )}
       </Field>
-      <FormError error={above ? null : save.error} fields={['litres', 'mixing', 'note']} />
+      <FormError error={above ? null : save.error} fields={['litres', 'note']} />
       <Button type="submit" variant="primary" className="big" busy={save.isPending}>
         {existing ? t('Enregistrer la demande') : t('Envoyer la demande')}
       </Button>
       <Dialog open={Boolean(above)} title={t('Vérifiez le volume')} onClose={() => save.reset()}>
-        <p>{t('Vous demandez {a} L pour une capacité déclarée de {b} L.', { a: num(Number(litres)), b: num(Number(above?.params.value)) })}</p>
+        <p>{t('Vous demandez {a} L, plus que votre cuve habituelle de {b} L.', { a: num(Number(litres)), b: num(Number(above?.params.value)) })}</p>
         <div className="row">
           <Button variant="primary" onClick={() => save.mutate(true)}>
             {t('Le volume est correct')}
@@ -161,7 +165,7 @@ export function RequestScreen() {
       <Loaded query={request}>
         {(r) => (
           <>
-            <div className="stack-tight">
+            <div className="stack-tight plate">
               <Status code={r.status} words={REQUEST_STATUS} />
               <p className="hero-figure" style={{ fontSize: 'var(--t-figure)' }}>
                 {litres(r.litres)}
@@ -169,7 +173,7 @@ export function RequestScreen() {
               <p>{t(WASTE[r.waste_type])}</p>
             </div>
             {r.planned_day && r.status === 'planned' && <Notice tone="good">{t('Le collecteur passera {d}.', { d: day(r.planned_day, 'long') })}</Notice>}
-            {r.status === 'submitted' && !r.reason && <Notice>{t('Votre demande est reçue. La date s’affichera ici dès que la tournée sera planifiée.')}</Notice>}
+            {r.status === 'submitted' && !r.reason && <Notice>{t('Votre demande est reçue. Vous serez prévenu dès qu’un collecteur la prendra.')}</Notice>}
             {r.status === 'submitted' && r.reason && (
               <Notice tone="warn">
                 {t('Collecte non effectuée : {reason}. Votre demande garde sa place dans la liste d’attente.', {
@@ -185,10 +189,10 @@ export function RequestScreen() {
               </Link>
             )}
             {(r.mixing.length > 0 || r.note) && (
-              <dl className="facts section">
+              <dl className="facts plate">
                 {r.mixing.length > 0 && (
                   <div>
-                    <dt>{t('Mélange déclaré')}</dt>
+                    <dt>{t('Qualité de l’huile')}</dt>
                     <dd>{r.mixing.map((m) => t(MIXING[m])).join(', ')}</dd>
                   </div>
                 )}
@@ -200,7 +204,7 @@ export function RequestScreen() {
                 )}
               </dl>
             )}
-            <section className="section">
+            <section className="stack plate">
               <h2>{t('Suivi')}</h2>
               <ol className="steps">
                 {r.history.map((h) => (

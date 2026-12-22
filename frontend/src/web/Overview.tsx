@@ -2,9 +2,10 @@ import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { api, query } from '../lib/api'
 import { useI18n } from '../lib/i18n'
-import { MISSED, READINESS, ROUTE_STATUS, WASTE } from '../lib/labels'
-import type { RouteBrief, SiteBrief, Stock, Waste } from '../lib/types'
+import { MISSED, READINESS, WASTE } from '../lib/labels'
+import type { SiteBrief, Stock, Waste } from '../lib/types'
 import { Empty, Loaded, MiniDrum, Status } from '../ui/kit'
+import { ControlRoom, SystemState } from './ControlRoom'
 import { CommuneBars, CommuneSelect, DayBars, Head, Select, Table, useFilters } from './parts'
 
 type Alert = {
@@ -28,7 +29,6 @@ type Data = {
   needing_collection: number
   urgent: (Stock & { site: SiteBrief })[]
   forecast: ({ day: string } & PerWaste)[]
-  routes: RouteBrief[]
   alerts: Alert[]
   alerts_open: number
 }
@@ -46,7 +46,7 @@ const ALERT: Record<string, string> = {
 
 /** W-03 */
 export function Overview() {
-  const { t, num, litres, day, dateTime } = useI18n()
+  const { t, litres, dateTime } = useI18n()
   const [get, set] = useFilters()
   const days = get('days') || '30'
   const commune = get('commune')
@@ -79,29 +79,7 @@ export function Overview() {
           const per = (w: Waste, rows: ({ day: string } & PerWaste)[]) => rows.map((r) => ({ day: r.day, litres: r[w] }))
           return (
             <>
-              <section className="lead" aria-label={t('Chiffres clés')}>
-                <div className="main">
-                  <p>{t('Huile usagée collectée depuis le {d}', { d: day(d.since) })}</p>
-                  <p className="fig">{litres(d.totals.oil.litres)}</p>
-                  <p className="muted">{t('{n} collectes', { n: num(d.totals.oil.count) })}</p>
-                </div>
-                <div>
-                  <p className="fig">{litres(d.totals.oily_water.litres)}</p>
-                  <p>{t('d’eau huileuse, comptée à part')}</p>
-                </div>
-                <div>
-                  <p className="fig">
-                    <Link to="/w/forecast">{num(d.needing_collection)}</Link>
-                  </p>
-                  <p>{t('ateliers prêts à collecter')}</p>
-                </div>
-                <div>
-                  <p className="fig">
-                    <Link to="/w/requests">{num(d.open_requests)}</Link>
-                  </p>
-                  <p>{t('demandes ouvertes, dont {n} en retard', { n: num(d.overdue_requests) })}</p>
-                </div>
-              </section>
+              <ControlRoom days={days} commune={commune} litres={d.totals.oil.litres} collections={d.totals.oil.count} open={d.open_requests} overdue={d.overdue_requests} />
 
               <div className="cols">
                 <section className="stack rule">
@@ -122,28 +100,7 @@ export function Overview() {
               </div>
 
               <div className="cols">
-                <section className="stack rule">
-                  <h2>{t('Tournées d’aujourd’hui')}</h2>
-                  {d.routes.length ? (
-                    <Table
-                      caption={t('Tournées d’aujourd’hui')}
-                      rows={d.routes}
-                      id={(r) => r.id}
-                      columns={[
-                        { key: 'c', name: t('Collecteur'), cell: (r) => <Link to={`/w/routes/${r.id}`}>{r.collector.name}</Link> },
-                        { key: 's', name: t('Statut'), cell: (r) => <Status code={r.status} words={ROUTE_STATUS} /> },
-                        { key: 'p', name: t('Arrêts faits'), number: true, cell: (r) => t('{a} sur {b}', { a: r.stops_collected + r.stops_missed, b: r.stops_total }) },
-                        { key: 'l', name: t('Collecté'), number: true, cell: (r) => litres(r.confirmed_litres) },
-                      ]}
-                    />
-                  ) : (
-                    <Empty title={t('Aucune tournée publiée pour aujourd’hui.')}>
-                      <Link className="btn secondary" to="/w/planning">
-                        {t('Préparer une tournée')}
-                      </Link>
-                    </Empty>
-                  )}
-                </section>
+                <SystemState days={days} commune={commune} />
                 <section className="stack rule">
                   <h2>{t('À vérifier')}</h2>
                   {d.alerts.length ? (

@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api } from '../lib/api'
 import { useI18n } from '../lib/i18n'
-import { ANSWER, CONFIDENCE, DAYS, METHOD, MIXING, QUALITY, READINESS, REQUEST_STATUS, SITE_STATUS, SITE_TYPE, WASTE, WEEK } from '../lib/labels'
+import { ANSWER, CONFIDENCE, DAYS, METHOD, QUALITY, READINESS, REQUEST_STATUS, SITE_STATUS, SITE_TYPE, WASTE, WEEK } from '../lib/labels'
 import type { CollectionRow, Readiness, Req, Site, Stock } from '../lib/types'
 import { Button, Dialog, Drum, Empty, Field, FormError, Loaded, Notice, Status, useToast } from '../ui/kit'
 import { MapView, type Pin } from '../ui/Map'
@@ -119,7 +119,6 @@ export function SitePage() {
                   { key: 'w', name: t('Liquide'), cell: (r) => t(WASTE[r.waste_type]) },
                   { key: 'l', name: t('Litres'), number: true, cell: (r) => num(r.litres) },
                   { key: 's', name: t('Statut'), cell: (r) => <Status code={r.status} words={REQUEST_STATUS} /> },
-                  { key: 'm', name: t('Mélange déclaré'), cell: (r) => r.mixing.map((m) => t(MIXING[m])).join(', ') || t('Non précisé') },
                 ]}
               />
             ) : (

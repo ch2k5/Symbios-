@@ -271,31 +271,31 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
 /* ---- Status labels ---- */
 
-type Tone = 'urgent' | 'petrol' | 'amber' | 'done' | ''
+type Tone = 'urgent' | 'active' | 'check' | 'done' | ''
 const ICONS: Record<string, [typeof Check, Tone]> = {
   urgent: [AlertTriangle, 'urgent'],
-  ready: [CheckCircle2, 'petrol'],
-  soon: [Clock, 'amber'],
+  ready: [CheckCircle2, 'active'],
+  soon: [Clock, 'check'],
   not_ready: [Circle, ''],
-  submitted: [Clock, 'amber'],
-  awaiting: [Clock, 'amber'],
-  planned: [CheckCircle2, 'petrol'],
-  published: [CheckCircle2, 'petrol'],
-  in_progress: [Truck, 'petrol'],
-  on_the_way: [Truck, 'petrol'],
+  submitted: [Clock, 'check'],
+  awaiting: [Clock, 'check'],
+  planned: [CheckCircle2, 'active'],
+  published: [CheckCircle2, 'active'],
+  in_progress: [Truck, 'active'],
+  on_the_way: [Truck, 'active'],
   collected: [Check, 'done'],
   completed: [Check, 'done'],
   confirmed: [Check, 'done'],
   resolved: [Check, 'done'],
   verified: [Check, 'done'],
-  disputed: [CircleHelp, 'amber'],
+  disputed: [CircleHelp, 'check'],
   missed: [X, ''],
   not_collected: [X, ''],
   rejected: [X, 'urgent'],
   likely_good: [Check, 'done'],
-  to_check: [CircleHelp, 'amber'],
-  likely_mixed: [Droplets, 'amber'],
-  offline: [WifiOff, 'amber'],
+  to_check: [CircleHelp, 'check'],
+  likely_mixed: [Droplets, 'check'],
+  offline: [WifiOff, 'check'],
 }
 
 export function Status({ code, words }: { code: string; words: Record<string, string> }) {
@@ -330,11 +330,11 @@ export function QualityNote({ quality, waste }: { quality: Quality; waste: Waste
 const percent = (share: number) => `${Math.min(100, Math.max(0, share * 100))}%`
 
 /** Drum with quarter marks. The dashed edge means the level is an estimate. */
-export function Drum({ share, waste, width = 96, height = 132 }: { share: number; waste: Waste; width?: number; height?: number }) {
+export function Drum({ share, waste, width = 96, height = 132, entered }: { share: number; waste: Waste; width?: number; height?: number; entered?: boolean }) {
   return (
     <div
       aria-hidden
-      className={`drum estimated ${waste === 'oily_water' ? 'water' : ''}`}
+      className={`drum ${entered ? '' : 'estimated'} ${waste === 'oily_water' ? 'water' : ''}`}
       style={{ '--w': `${width}px`, '--h': `${height}px` } as React.CSSProperties}
     >
       <div className="fill" style={{ height: percent(share) }} />

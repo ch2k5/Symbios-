@@ -16,6 +16,7 @@ import { RoutePage } from './RoutePage'
 import { SitePage } from './SitePage'
 import { Sites } from './Sites'
 import './web.css'
+import { Logo } from '../ui/Logo'
 
 export default function WebApp({ user }: { user: User }) {
   const { t } = useI18n()
@@ -32,7 +33,9 @@ export default function WebApp({ user }: { user: User }) {
   return (
     <div className="w">
       <div className="w-side">
-        <p className="w-brand">OILFLOW AI</p>
+        <p className="w-brand">
+          <Logo />
+        </p>
         <nav aria-label={t('Navigation principale')}>
           {items.map(([to, Icon, text]) => (
             <NavLink key={to} to={to} end={to === '/w'}>

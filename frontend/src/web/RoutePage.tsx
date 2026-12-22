@@ -92,6 +92,7 @@ export function RoutePage() {
               </Notice>
             )}
             {over && draft && <Notice tone="bad">{t('Le volume prévu dépasse la capacité du camion. Retirez un arrêt ou changez de véhicule avant de publier.')}</Notice>}
+            {r.self_made && r.status === 'in_progress' && <Notice>{t('Le collecteur a choisi ces demandes. Elles peuvent encore changer.')}</Notice>}
             {r.status === 'published' && canPlan && <Notice>{t('Tournée publiée. Pour la modifier, annulez-la puis générez-en une nouvelle : le collecteur et les ateliers seront prévenus.')}</Notice>}
             <Comparison r={r} />
             <Body r={r} draft={draft} busy={edit.isPending} change={(c) => edit.mutate(c)} />
@@ -145,7 +146,7 @@ function Comparison({ r }: { r: Route }) {
             <div className="distances">
               <div>
                 <div className="row between">
-                  <span>{r.manual ? t('Cette tournée (composée à la main)') : t('Cette tournée')}</span>
+                  <span>{r.self_made ? t('Cette tournée (choisie par le collecteur)') : r.manual ? t('Cette tournée (composée à la main)') : t('Cette tournée')}</span>
                   <strong className="num">{km(r.distance_m)}</strong>
                 </div>
                 <div className="d" style={{ width: `${(r.distance_m / top) * 100}%` }} />
@@ -171,12 +172,12 @@ function Comparison({ r }: { r: Route }) {
               [
                 [t('Liquide'), t(WASTE[r.waste_type])],
                 [t('Durée estimée'), hours(r.duration_s)],
-                [t('Départ'), t('{p}, à 08:00', { p: r.depot.name })],
+                [t('Départ'), r.self_made ? r.depot.name : t('{p}, à 08:00', { p: r.depot.name })],
                 [t('Livraison'), r.delivery.name],
                 ...(compared && saved > 0
                   ? [[t('Carburant évité'), t('environ {n} (hypothèse : {f} L pour 100 km)', { n: litresOne(num, (saved / 100000) * r.vehicle.fuel_per_100km, t('L')), f: r.vehicle.fuel_per_100km })]]
                   : []),
-                ...(['in_progress', 'completed'].includes(r.status) ? [[t('Déjà collecté'), litres(r.confirmed_litres)]] : []),
+                ...(['in_progress', 'completed'].includes(r.status) ? [[t('Déjà collecté'), litres(r.collected_litres)]] : []),
               ] as [string, string][]
             ).map(([k, v]) => (
               <div key={k}>
@@ -249,7 +250,7 @@ function Body({ r, draft, busy, change }: { r: Route; draft: boolean; busy: bool
           <li><span className="pin place" aria-hidden>R</span>{t('Centre de réception')}</li>
         </ul>
       </div>
-      <div className="stack" aria-busy={busy}>
+      <div className="stack plate" aria-busy={busy}>
         {draft && planning.data ? (
           <div className="crew" style={{ gridTemplateColumns: '1fr 1fr' }}>
             <Select label={t('Collecteur')} value={String(r.collector.id)} onChange={(v) => change({ collector: Number(v) })} options={planning.data.collectors.filter((c) => !c.busy || c.id === r.collector.id).map((c) => [String(c.id), c.name])} />

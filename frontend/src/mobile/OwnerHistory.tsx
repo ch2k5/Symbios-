@@ -22,7 +22,7 @@ export function History() {
         {(d) => (
           <>
             {Object.entries(d.totals).map(([w, n]) => (
-              <div key={w}>
+              <div key={w} className="plate stack-tight">
                 <p className="muted">{t('{w} collectée en {y}', { w: t(WASTE[w]), y: d.year })}</p>
                 <p className="hero-figure" style={{ fontSize: 'var(--t-figure)' }}>
                   {litres(n)}
@@ -99,7 +99,7 @@ export function ReceiptScreen() {
       <Loaded query={receipt}>
         {(c) => (
           <>
-            <div className="stack-tight">
+            <div className="stack-tight plate">
               <p className="hero-figure">{litres(c.litres)}</p>
               <p>{t(WASTE[c.waste_type])}</p>
               <Status code={c.answer} words={ANSWER} />
@@ -139,7 +139,7 @@ export function ReceiptScreen() {
             {c.answer === 'disputed' && (
               <Notice tone="warn">{t('Vous avez indiqué {n}. Le superviseur va comparer les deux volumes.', { n: litres(c.answer_litres ?? 0) })}</Notice>
             )}
-            <dl className="facts section">
+            <dl className="facts plate">
               {(
                 [
                   [t('Référence'), <span className="ltr">{c.reference}</span>],

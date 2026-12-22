@@ -1,56 +1,88 @@
-.start {
+/* Start page and administration sign-in: paint above, a plate across its edge */
+.start-top {
+  padding: var(--s4) var(--s4) 88px;
+  border-radius: 0 0 32px 32px;
+  background: var(--accent);
+}
+.start-top > * {
   max-width: 720px;
   margin-inline: auto;
-  padding: var(--s4) var(--s4) var(--s7);
-  display: grid;
-  gap: var(--s6);
 }
 .start h1 {
-  font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.75rem);
+  margin-top: var(--s6);
+  font-size: clamp(1.875rem, 1.2rem + 2.8vw, 3rem);
   line-height: 1.15;
-  max-width: 18ch;
+  letter-spacing: -0.02em;
 }
 :lang(ar) .start h1 {
   line-height: 1.4;
 }
+.start-body {
+  display: grid;
+  gap: var(--s6);
+  max-width: 752px;
+  margin: -56px auto 0;
+  padding: 0 var(--s4) var(--s7);
+  animation: arrive 420ms var(--ease);
+}
 .start-doors {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: var(--s3);
 }
 .start-doors .btn {
-  min-height: 48px;
+  min-height: 60px;
+  border-radius: 20px;
+  font-size: 1.0625rem;
 }
 .start-roles {
+  overflow: hidden;
+  padding: 0;
+}
+.start-roles li + li {
   border-top: 1px solid var(--divider);
 }
-.start-roles li {
-  border-bottom: 1px solid var(--divider);
-}
-.start-roles button {
+.start-roles :is(button, a) {
   display: flex;
   align-items: center;
   gap: var(--s4);
   width: 100%;
-  min-height: 72px;
-  padding: var(--s3) var(--s2);
+  min-height: 84px;
+  padding: var(--s3) 20px;
   border: 0;
   background: none;
+  color: inherit;
   text-align: start;
+  text-decoration: none;
   cursor: pointer;
+  transition: background-color var(--quick) ease-out;
 }
-.start-roles button:hover {
-  background: var(--petrol-wash);
+.start-roles :is(button, a):hover,
+.start-roles :is(button, a):active {
+  background: var(--accent-wash);
 }
-.start-roles button > span {
+.start-roles :is(button, a):focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--radius-large);
+}
+.start-roles :is(button, a) > span {
   display: grid;
 }
 .start-roles svg {
-  color: var(--petrol);
   flex: none;
+  box-sizing: content-box;
+  padding: 11px;
+  border-radius: 50%;
+  background: var(--accent);
 }
-.start .btn[aria-pressed='true'],
-.m-settings .btn[aria-pressed='true'] {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
+.gate .start-top {
+  padding-bottom: 136px;
+}
+.gate .start-body {
+  max-width: 452px;
+  margin-top: -88px;
+}
+.gate h1 {
+  margin: 0;
+  font-size: var(--t-title);
 }

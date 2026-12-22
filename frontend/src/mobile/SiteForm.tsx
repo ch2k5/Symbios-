@@ -19,7 +19,7 @@ type Draft = {
   contact_phone: string
   services_per_day: string
   hours: Hours
-  wastes: Partial<Record<Waste, { capacity: string; level: string }>>
+  wastes: Partial<Record<Waste, { level: string }>>
 }
 const DRAFT = 'oilflow.registration'
 const NO_PINS: never[] = []
@@ -27,7 +27,7 @@ const NO_PINS: never[] = []
 /** G-01 Site registration (no site yet) and G-08 My site */
 export function SiteForm() {
   const { t } = useI18n()
-  const { user, config } = useSession()
+  const { user, config, leave } = useSession()
   const known = Boolean(user?.site_id)
   const site = useQuery({ queryKey: ['owner', 'site'], queryFn: () => api<Site>('owner/site'), enabled: known, refetchInterval: false })
   const title = known ? t('Mon atelier') : t('Enregistrer votre atelier')
@@ -38,6 +38,13 @@ export function SiteForm() {
   return (
     <Screen title={title}>
       <Form key={site.data?.id ?? 'new'} site={site.data} user={user} config={config} />
+      {!known && (
+        <div>
+          <Button variant="quiet" onClick={() => leave()}>
+            {t('Quitter et revenir à l’accueil')}
+          </Button>
+        </div>
+      )}
     </Screen>
   )
 }
@@ -48,7 +55,7 @@ function firstDraft(site: Site | undefined, user: User): Draft {
       ...site,
       position: [site.lat, site.lng],
       services_per_day: site.services_per_day === null ? '' : String(site.services_per_day),
-      wastes: Object.fromEntries(site.wastes.map((w) => [w.waste_type, { capacity: String(w.capacity), level: '' }])),
+      wastes: Object.fromEntries(site.wastes.map((w) => [w.waste_type, { level: '' }])),
     }
   const saved = localStorage.getItem(`${DRAFT}.${user.id}`)
   if (saved) return JSON.parse(saved)
@@ -61,7 +68,7 @@ function firstDraft(site: Site | undefined, user: User): Draft {
     contact_phone: user.phone ?? '',
     services_per_day: '',
     hours: Object.fromEntries([6, 0, 1, 2, 3].map((d) => [d, ['08:00', '17:00']])),
-    wastes: { oil: { capacity: '', level: '' } },
+    wastes: { oil: { level: '' } },
   }
 }
 
@@ -94,7 +101,6 @@ function Form({ site, user, config }: { site?: Site; user: User; config: Config 
         lng: d.position?.[1],
         wastes: Object.entries(d.wastes).map(([waste_type, w]) => ({
           waste_type,
-          capacity: w.capacity,
           ...(w.level === '' ? {} : { level: w.level }),
         })),
       }),
@@ -191,7 +197,7 @@ function Form({ site, user, config }: { site?: Site; user: User; config: Config 
         <h2 id="liquids">{t('Vos liquides')}</h2>
         {(['oil', 'oily_water'] as Waste[]).map((w) => {
           const row = d.wastes[w]
-          const change = (value?: { capacity: string; level: string }) => {
+          const change = (value?: { level: string }) => {
             const next = { ...d.wastes }
             if (value) next[w] = value
             else delete next[w]
@@ -200,16 +206,20 @@ function Form({ site, user, config }: { site?: Site; user: User; config: Config 
           return (
             <div key={w} className="stack-tight">
               <label className="choice">
-                <input type="checkbox" checked={Boolean(row)} onChange={() => change(row ? undefined : { capacity: '', level: site ? '0' : '' })} />
+                <input type="checkbox" checked={Boolean(row)} onChange={() => change(row ? undefined : { level: site ? '0' : '' })} />
                 <span>{w === 'oil' ? t(WASTE.oil) : t('Eau sale avec de l’huile (lavage)')}</span>
               </label>
-              {row && (
-                <div className="row" style={{ flexWrap: 'nowrap', alignItems: 'start' }}>
-                  <Field label={t('Capacité')} unit={t('L')} type="number" inputMode="numeric" min={1} required value={row.capacity} onChange={(e) => change({ ...row, capacity: e.target.value })} />
-                  {!site && (
-                    <Field label={t('Niveau actuel')} unit={t('L')} type="number" inputMode="numeric" min={0} max={row.capacity || undefined} required value={row.level} onChange={(e) => change({ ...row, level: e.target.value })} />
-                  )}
-                </div>
+              {row && !site && (
+                <Field
+                  label={w === 'oil' ? t('Huile présente aujourd’hui, environ') : t('Eau huileuse présente aujourd’hui, environ')}
+                  unit={t('L')}
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  required
+                  value={row.level}
+                  onChange={(e) => change({ level: e.target.value })}
+                />
               )}
             </div>
           )
@@ -231,7 +241,7 @@ function Form({ site, user, config }: { site?: Site; user: User; config: Config 
           value={d.services_per_day}
           onChange={(e) => set({ services_per_day: e.target.value })}
           error={save.error}
-          help={t('Aide à estimer votre stock tant qu’il n’y a pas d’historique.')}
+          help={t('Aide l’administration à prévoir les collectes.')}
         />
       )}
       <fieldset className="stack-tight">

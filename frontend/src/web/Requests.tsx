@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { api, query } from '../lib/api'
 import { useI18n } from '../lib/i18n'
-import { MIXING, QUALITY, REQUEST_REASON, REQUEST_STATUS, WASTE } from '../lib/labels'
+import { QUALITY, REQUEST_REASON, REQUEST_STATUS, WASTE } from '../lib/labels'
 import type { Req } from '../lib/types'
 import { Empty, Loaded, Status } from '../ui/kit'
 import { CommuneSelect, Head, Select, Table, WasteSelect, useCanPlan, useFilters } from './parts'
@@ -47,8 +47,7 @@ export function Requests() {
                     { key: 'a', name: t('Attente'), number: true, cell: (r) => <>{t('{n} j', { n: r.waiting_days })}{r.overdue && <><br /><Status code="urgent" words={{ urgent: 'En retard' }} /></>}</> },
                     { key: 't', name: t('Statut'), cell: (r) => <><Status code={r.status} words={REQUEST_STATUS} />{r.reason && <p className="small muted">{t(REQUEST_REASON[r.reason] ?? r.reason)}</p>}</> },
                     { key: 'p', name: t('Collecte prévue'), cell: (r) => (r.planned_day ? day(r.planned_day) : t('Pas encore')) },
-                    { key: 'q', name: t('Qualité estimée'), cell: (r) => (r.quality ? <Status code={r.quality.level} words={QUALITY} /> : t('Non classée')) },
-                    { key: 'm', name: t('Mélange déclaré'), cell: (r) => r.mixing.map((m) => t(MIXING[m])).join(', ') || t('Non précisé') },
+                    { key: 'q', name: t('Qualité déclarée'), cell: (r) => (r.quality ? <Status code={r.quality.level} words={QUALITY} /> : t('Non classée')) },
                     { key: 'd', name: t('Envoyée le'), cell: (r) => <span className="num">{day(r.created_at)}</span> },
                   ]}
                 />
