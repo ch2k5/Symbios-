@@ -1,7 +1,7 @@
 # 01 — Project Overview
 
-**Working title:** OILFLOW AI (from the project brief; not a confirmed brand)
-**Document status:** Draft for team review
+**Working title:** Qatra
+**Document status:** Under review
 **Market:** Algeria
 
 ## How to read this package
@@ -39,7 +39,7 @@ Where the brief's long industry analysis differs from the later, shorter instruc
 
 ## 1. Description and vision
 
-OILFLOW AI connects the businesses that produce used motor oil with the government collectors who pick it up, and gives the government a clear view of the whole operation.
+Qatra connects the businesses that produce used motor oil with the government collectors who pick it up, and gives the government a clear view of the whole operation.
 
 It has three parts:
 
