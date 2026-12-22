@@ -1,0 +1,9 @@
+fastapi==0.121.2
+uvicorn[standard]==0.40.0
+sqlalchemy==2.0.46
+psycopg[binary]==3.2.12
+pydantic==2.12.5
+pydantic-settings==2.13.0
+celery==5.6.0
+kombu==5.6.1
+flower==2.0.1
