@@ -1,0 +1,56 @@
+.start {
+  max-width: 720px;
+  margin-inline: auto;
+  padding: var(--s4) var(--s4) var(--s7);
+  display: grid;
+  gap: var(--s6);
+}
+.start h1 {
+  font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.75rem);
+  line-height: 1.15;
+  max-width: 18ch;
+}
+:lang(ar) .start h1 {
+  line-height: 1.4;
+}
+.start-doors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+}
+.start-doors .btn {
+  min-height: 48px;
+}
+.start-roles {
+  border-top: 1px solid var(--divider);
+}
+.start-roles li {
+  border-bottom: 1px solid var(--divider);
+}
+.start-roles button {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  width: 100%;
+  min-height: 72px;
+  padding: var(--s3) var(--s2);
+  border: 0;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+}
+.start-roles button:hover {
+  background: var(--petrol-wash);
+}
+.start-roles button > span {
+  display: grid;
+}
+.start-roles svg {
+  color: var(--petrol);
+  flex: none;
+}
+.start .btn[aria-pressed='true'],
+.m-settings .btn[aria-pressed='true'] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}

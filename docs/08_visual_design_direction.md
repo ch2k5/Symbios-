@@ -2,14 +2,15 @@
 
 ## 1. What is decided and what is proposed
 
-| Item | Status |
-|---|---|
-| Name "OILFLOW AI" | Working title from the brief |
-| Logo, colours, typeface, brand rules | **None exist** |
-| Government visual identity to follow | Unknown (OQ-02) |
-| Everything below | **Recommendation** |
+**Name** Qatra
+**Logo** docs\design\ui\qatra.svg
+**Color palette**
+1. foreground : #0D0E11
+2. background : #FFD600
 
-If the government body has its own visual identity, its rules take priority over this document.
+**Typeface**
+1. english :Roboto
+2. arabic : Noto Sans Arabic
 
 ## 2. Personality
 
