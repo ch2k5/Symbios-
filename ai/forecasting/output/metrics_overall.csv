@@ -1,0 +1,13 @@
+model,MAE_litres,WAPE_pct,bias_pct,ready_precision,ready_recall,ready_F1,coverage_80pct
+B1 declared only,45.855,25.265,4.528,0.719,0.803,0.759,
+B2 last interval,36.418,20.065,-0.429,0.821,0.794,0.807,
+B3 moving avg (3),31.295,17.243,-0.557,0.851,0.81,0.83,
+B5 exp. smoothing (a=0.3),31.533,17.374,2.926,0.819,0.861,0.84,
+B4 pooled regression,41.488,22.859,-2.17,0.799,0.72,0.757,
+"M1 Bayes, prior: type only",34.667,19.101,-4.15,0.867,0.718,0.785,85.632
+"M1 Bayes, prior: type+maps (no declaration)",34.347,18.925,-3.961,0.867,0.724,0.789,85.846
+"M1 Bayes, prior: type+declared",31.142,17.159,-2.132,0.866,0.787,0.824,88.168
+"M1 Bayes, prior: type+declared+maps",31.131,17.153,-2.02,0.866,0.787,0.824,88.177
+M2 Bayes +maps +calendar,30.658,16.892,-1.405,0.866,0.798,0.831,88.21
+M3 Bayes +calendar +full-drum fix,28.805,15.871,1.041,0.855,0.848,0.852,88.195
+REF oracle (true rate),24.283,13.38,1.635,0.873,0.905,0.889,

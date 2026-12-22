@@ -1,0 +1,13 @@
+,MAE_vs_recorded,WAPE_vs_recorded_pct
+B1 declared only,,
+B2 last interval,,
+B3 moving avg (3),,
+B5 exp. smoothing (a=0.3),,
+B4 pooled regression,,
+"M1 Bayes, prior: type only",,
+"M1 Bayes, prior: type+maps (no declaration)",,
+"M1 Bayes, prior: type+declared",,
+"M1 Bayes, prior: type+declared+maps",,
+M2 Bayes +maps +calendar,,
+M3 Bayes +calendar +full-drum fix,,
+REF oracle (true rate),,

@@ -1,0 +1,63 @@
+simulated + backtested 334 days x 12 models in 32s
+
+=== Overall (all horizons 1-7 days) ===
+                                              MAE_litres  WAPE_pct  bias_pct  ready_precision  ready_recall  ready_F1  coverage_80pct
+model                                                                                                                               
+B1 declared only                                  44.05     23.59      2.80             0.72          0.74      0.73             NaN
+B2 last interval                                  38.81     20.79      0.55             0.78          0.76      0.77             NaN
+B3 moving avg (3)                                 32.97     17.66     -0.07             0.82          0.78      0.80             NaN
+B5 exp. smoothing (a=0.3)                         32.40     17.35      2.29             0.80          0.81      0.81             NaN
+B4 pooled regression                              41.06     21.99     -0.84             0.78          0.72      0.75             NaN
+M1 Bayes, prior: type only                        34.50     18.48     -2.12             0.83          0.74      0.78           86.59
+M1 Bayes, prior: type+maps (no declaration)       33.87     18.14     -2.12             0.83          0.75      0.79           87.18
+M1 Bayes, prior: type+declared                    31.52     16.88     -0.74             0.84          0.78      0.81           89.02
+M1 Bayes, prior: type+declared+maps               31.40     16.82     -0.89             0.84          0.78      0.81           89.24
+M2 Bayes +maps +calendar                          30.12     16.13      0.08             0.84          0.80      0.82           89.75
+M3 Bayes +calendar +full-drum fix                 29.53     15.81      1.67             0.83          0.83      0.83           89.25
+REF oracle (true rate)                            25.48     13.64      1.90             0.86          0.87      0.86             NaN
+
+=== WAPE % by horizon ===
+                                               h=1   h=2   h=3   h=4   h=5   h=6   h=7
+B1 declared only                             27.6  26.4  25.1  23.8  22.6  21.4  20.2
+B2 last interval                             23.9  22.9  21.9  21.0  20.1  19.1  18.2
+B3 moving avg (3)                            20.6  19.7  18.8  17.8  17.0  16.1  15.2
+B5 exp. smoothing (a=0.3)                    20.5  19.5  18.5  17.5  16.6  15.7  14.8
+B4 pooled regression                         25.0  24.1  23.2  22.2  21.3  20.3  19.3
+M1 Bayes, prior: type only                   21.2  20.5  19.6  18.7  17.8  16.9  16.0
+M1 Bayes, prior: type+maps (no declaration)  20.9  20.1  19.2  18.4  17.5  16.6  15.7
+M1 Bayes, prior: type+declared               19.7  18.8  18.0  17.1  16.2  15.3  14.5
+M1 Bayes, prior: type+declared+maps          19.6  18.8  17.9  17.0  16.1  15.3  14.5
+M2 Bayes +maps +calendar                     18.9  18.1  17.2  16.3  15.4  14.6  13.8
+M3 Bayes +calendar +full-drum fix            18.7  17.8  16.9  16.0  15.1  14.2  13.5
+REF oracle (true rate)                       16.3  15.5  14.6  13.8  13.0  12.2  11.4
+
+=== Cold start: WAPE % at 3 days ahead, by pickups already seen ===
+                                              0 pickups seen  1 pickups seen  2 pickups seen  3-4 pickups seen  5+ pickups seen
+B1 declared only                                       25.8            26.1            22.0              23.5             26.2
+B2 last interval                                       25.8            19.2            21.7              20.9             22.5
+B3 moving avg (3)                                      25.8            19.2            18.7              16.7             18.9
+B5 exp. smoothing (a=0.3)                              25.8            22.5            19.0              16.7             17.8
+B4 pooled regression                                   23.8            23.8            21.4              23.0             23.5
+M1 Bayes, prior: type only                             38.2            21.8            19.4              18.5             17.7
+M1 Bayes, prior: type+maps (no declaration)            37.6            20.7            19.0              17.8             17.6
+M1 Bayes, prior: type+declared                         24.4            18.0            18.7              16.9             17.5
+M1 Bayes, prior: type+declared+maps                    23.8            18.1            18.6              16.8             17.5
+M2 Bayes +maps +calendar                               23.5            16.6            16.9              16.0             17.2
+M3 Bayes +calendar +full-drum fix                      23.6            16.1            16.5              15.0             17.1
+REF oracle (true rate)                                 13.8            12.4            12.8              13.1             16.1
+   site-days per bucket: [996, 1672, 2103, 4493, 10776]
+
+=== Observable metric: forecast the day before a full pickup vs recorded litres ===
+                                              MAE_vs_recorded  WAPE_vs_recorded_pct
+B1 declared only                                        64.0                  23.6
+B2 last interval                                        63.2                  23.3
+B3 moving avg (3)                                       54.4                  20.1
+B5 exp. smoothing (a=0.3)                               53.3                  19.7
+B4 pooled regression                                    63.1                  23.3
+M1 Bayes, prior: type only                              56.9                  21.0
+M1 Bayes, prior: type+maps (no declaration)             56.3                  20.8
+M1 Bayes, prior: type+declared                          52.5                  19.4
+M1 Bayes, prior: type+declared+maps                     52.5                  19.4
+M2 Bayes +maps +calendar                                51.3                  18.9
+M3 Bayes +calendar +full-drum fix                       50.7                  18.7
+REF oracle (true rate)                                  44.2                  16.3

@@ -1,0 +1,13 @@
+,MAE_vs_recorded,WAPE_vs_recorded_pct
+B1 declared only,80.16,23.05
+B2 last interval,66.37,19.08
+B3 moving avg (3),59.47,17.1
+B5 exp. smoothing (a=0.3),59.32,17.05
+B4 pooled regression,77.84,22.38
+"M1 Bayes, prior: type only",65.4,18.8
+"M1 Bayes, prior: type+maps (no declaration)",62.72,18.03
+"M1 Bayes, prior: type+declared",58.71,16.88
+"M1 Bayes, prior: type+declared+maps",57.83,16.63
+M2 Bayes +maps +calendar,55.69,16.01
+M3 Bayes +calendar +full-drum fix,54.75,15.74
+REF oracle (true rate),47.63,13.69

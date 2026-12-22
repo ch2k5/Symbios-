@@ -1,0 +1,15 @@
+,WAPE_pct,WAPE_pct,bias_pct,bias_pct,ready_F1,ready_F1,coverage_80pct,coverage_80pct
+,mean,std,mean,std,mean,std,mean,std
+model,,,,,,,,
+B1 declared only,25.36,1.97,8.2,4.56,0.78,0.02,,
+B2 last interval,20.07,1.01,-0.25,0.74,0.81,0.01,,
+B3 moving avg (3),17.58,0.71,-0.14,1.05,0.83,0.01,,
+B5 exp. smoothing (a=0.3),17.51,1.03,3.7,1.78,0.84,0.01,,
+B4 pooled regression,21.28,2.29,-0.73,1.69,0.78,0.02,,
+"M1 Bayes, prior: type only",19.53,1.71,-3.32,1.77,0.79,0.02,84.96,1.55
+"M1 Bayes, prior: type+maps (no declaration)",19.22,1.72,-3.07,1.66,0.79,0.02,85.07,1.57
+"M1 Bayes, prior: type+declared",17.12,1.36,-1.2,1.15,0.83,0.01,87.79,0.94
+"M1 Bayes, prior: type+declared+maps",17.07,1.37,-1.15,1.16,0.83,0.01,87.83,0.98
+M2 Bayes +maps +calendar,16.57,1.47,-0.45,1.12,0.84,0.02,87.71,0.97
+M3 Bayes +calendar +full-drum fix,15.8,1.26,1.63,0.86,0.85,0.01,87.49,0.91
+REF oracle (true rate),13.28,0.7,1.62,0.66,0.88,0.01,,

@@ -1,0 +1,37 @@
+site_id,osm_id,name,lat,lon,osm_tag,site_type,type_source
+0,node/1423341664,Station Boukendakdji,36.4722522,2.8171286,yes,station_service,tag amenity=fuel
+1,node/1423341665,Naftal,36.4723732,2.8165789,convenience,station_service,tag amenity=fuel
+2,node/1703193650,نفطال,36.4725938,2.8192087,fuel,station_service,tag amenity=fuel
+3,node/1725052850,Station service Zouaoui,36.5169868,2.8001133,fuel,station_service,tag amenity=fuel
+4,node/1725062318,,36.4813593,2.8366103,fuel,station_service,tag amenity=fuel
+5,node/1725063394,Berekhissa,36.4819929,2.8096365,fuel,station_service,tag amenity=fuel
+6,node/1789719255,Renault Benkiar,36.5078002,2.8416411,car,concessionnaire,tag shop=car
+7,node/2806146184,Mitsubishi,36.4991778,2.8475233,car,concessionnaire,tag shop=car
+8,node/3100265622,,36.4861608,2.8394788,fuel,station_service,tag amenity=fuel
+9,node/3225664692,Station Joel,36.4720987,2.8148706,fuel,station_service,tag amenity=fuel
+10,node/3250832262,BMW Blida Autoaxe,36.4953842,2.8334549,car,concessionnaire,tag shop=car
+11,node/3250832263,BMW MINI Blida,36.4955209,2.8334391,car,concessionnaire,tag shop=car
+12,node/3250832877,GMS,36.4977686,2.8330701,car,concessionnaire,tag shop=car
+13,node/3250832878,BMW Blida,36.4952253,2.8334786,car_repair,mecanicien,random (general garage)
+14,node/3274239027,Vulcanisateur - Réparation Roues,36.4728653,2.8192896,car_repair,specialiste,name keyword (specialiste)
+15,node/3633221538,Nissan,36.5141809,2.8570497,car,concessionnaire,tag shop=car
+16,node/3811126206,,36.4918635,2.8617908,car_repair,vidange,random (general garage)
+17,node/4266332903,,36.4879458,2.8321249,car_repair,vidange,random (general garage)
+18,node/4523206983,Benkiar,36.5115171,2.839942,car,concessionnaire,tag shop=car
+19,node/5257885191,AUTO VITE Mahieddine pneumatique et suspension,36.4720372,2.8110134,car_repair,specialiste,name keyword (specialiste)
+20,node/5258130529,Mecanique Auto,36.4770373,2.8062102,car_repair,vidange,random (general garage)
+21,node/6083432533,Boudi Omar,36.4830459,2.8145304,car_repair,mecanicien,random (general garage)
+22,node/8305460411,ECO GAZ,36.4834644,2.8277023,car_repair,mecanicien,random (general garage)
+23,node/8574758194,Amir Gaz GPL,36.4970229,2.8565391,car_repair,specialiste,name keyword (specialiste)
+24,node/11010448274,,36.4763351,2.817332,car_repair,mecanicien,random (general garage)
+25,way/86147398,Concessionaire Fiat et Mazda Boumehdi,36.4786972,2.8137567,car,concessionnaire,tag shop=car
+26,way/172067895,Peugeot Blida,36.5028968,2.8336535,car,concessionnaire,tag shop=car
+27,way/289027272,Toyota,36.5098867,2.8546499,car,concessionnaire,tag shop=car
+28,way/305544284,Renault,36.4916373,2.842255,car,concessionnaire,tag shop=car
+29,way/307776180,Cima Motors,36.5013408,2.8341825,car,concessionnaire,tag shop=car
+30,way/333891160,Mercedes-Benz,36.4961519,2.8300477,car,concessionnaire,tag shop=car
+31,way/350647834,SARL Halil commerce & industrie,36.5005687,2.8632642,car,concessionnaire,tag shop=car
+32,way/380663306,Station Service de Bab Essebt,36.473191,2.8227851,fuel,station_service,tag amenity=fuel
+33,way/417071701,,36.4802445,2.8359882,fuel,station_service,tag amenity=fuel
+34,way/1174109983,Zaki Auto Kia Motors,36.5144746,2.8978797,car,concessionnaire,tag shop=car
+35,way/1174134495,Les Palmiers,36.4829706,2.8375951,fuel,station_service,tag amenity=fuel
