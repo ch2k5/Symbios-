@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, QrCode } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { api } from '../lib/api'
 import { useI18n } from '../lib/i18n'
@@ -103,6 +103,15 @@ function StockBlock({ stock: s, named }: { stock: OwnerStock; named: boolean }) 
             <span className="grow">
               <strong>{s.visit_day ? t('Collecte prévue {d}', { d: day(s.visit_day, 'long') }) : t('Aucune collecte prévue')}</strong>
             </span>
+          </li>
+        )}
+        {(s.request?.status === 'planned' || s.request?.status === 'on_the_way' || s.visit_day) && (
+          <li>
+            <Link className="list-link" to="/m/handover">
+              <QrCode size={20} aria-hidden />
+              <span className="grow">{t('Montrer le code de remise au collecteur')}</span>
+              <Go size={20} aria-hidden />
+            </Link>
           </li>
         )}
         <li>

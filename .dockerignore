@@ -1,0 +1,9 @@
+**/node_modules
+**/.venv
+**/__pycache__
+**/*.pyc
+**/db.sqlite3
+**/dist
+.git
+archive
+design-backup

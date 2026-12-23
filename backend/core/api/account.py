@@ -1,3 +1,4 @@
+import re
 import secrets
 from datetime import timedelta
 
@@ -11,7 +12,7 @@ from rest_framework.decorators import api_view, authentication_classes, permissi
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
-from core.access import SignInThrottle, phone_number
+from core.access import SignInThrottle, phone_number, text
 from core.errors import Problem
 from core.models import GOVERNMENT, LoginCode, Role, User
 from core.places import AREA, COMMUNES
@@ -26,6 +27,8 @@ def user_data(user) -> dict:
         "id": user.id, "name": user.name, "role": user.role, "language": user.language,
         "phone": user.phone, "email": user.email,
         "site_id": getattr(getattr(user, "site", None), "id", None),
+        "licence_plate": user.licence_plate or None, "review": user.review or None,
+        "review_reason": user.review_reason or None,
     }
 
 
@@ -84,12 +87,39 @@ def verify_code(request):
     user = User.objects.filter(phone=phone).first()
     if user is None and request.data.get("create") is not True:
         raise Problem("no_account", 404)  # a typing mistake must not open a new account
-    row.delete()
+    applicant = collector_application(request.data) if user is None and request.data.get("role") == "collector" else None
+    row.delete()  # only now: a mistake in the application form must not burn the code
     if user is None:
-        user = User(username=phone, phone=phone, role=Role.OWNER)
+        user = User(username=phone, phone=phone, **(applicant or {"role": Role.OWNER}))
         user.set_unusable_password()
         user.save()
     return session(user)
+
+
+PLATE = re.compile(r"^(\d{5,6})(\d{3})(\d{2})$")
+
+
+def licence_plate(raw) -> str:
+    """Algerian civil plates: serial (5-6 digits), category and year (3), wilaya (2). Stored as 12345-116-16."""
+    digits = re.sub(r"[\s\-.]", "", str(raw or ""))
+    m = PLATE.match(digits)
+    if not m or not 1 <= int(m.group(3)) <= 69:
+        raise Problem("plate_invalid", field="licence_plate")
+    plate = "-".join(m.groups())
+    if User.objects.filter(licence_plate=plate).exists():
+        raise Problem("plate_taken", field="licence_plate")
+    return plate
+
+
+def collector_application(data) -> dict:
+    """A collector with their own truck applies; a supervisor decides (gov/collectors)."""
+    first, last = text(data, "first_name", 40), text(data, "last_name", 40)
+    if not first:
+        raise Problem("required", field="first_name")
+    if not last:
+        raise Problem("required", field="last_name")
+    return {"role": Role.COLLECTOR, "name": f"{first} {last}", "licence_plate": licence_plate(data.get("licence_plate")),
+            "review": "awaiting", "applied_at": timezone.now()}
 
 
 @api_view(["POST"])
@@ -123,6 +153,15 @@ def demo_sign_in(request):
         while User.objects.filter(phone=phone).exists():
             phone = f"0558{secrets.randbelow(10**6):06d}"
         user = User(username=phone, phone=phone, role=Role.OWNER)
+        user.set_unusable_password()
+        user.save()
+    elif role == "collector_new":  # a collector who just applied, to see the waiting screen and the review
+        phone = f"0669{secrets.randbelow(10**6):06d}"
+        while User.objects.filter(phone=phone).exists():
+            phone = f"0669{secrets.randbelow(10**6):06d}"
+        plate = f"{secrets.randbelow(90000) + 10000}-1{secrets.randbelow(10)}{secrets.randbelow(10)}-16"
+        user = User(username=phone, phone=phone, role=Role.COLLECTOR, name="Nouveau collecteur (démo)",
+                    licence_plate=plate, review="awaiting", applied_at=timezone.now())
         user.set_unusable_password()
         user.save()
     elif role == "collector2":  # to try two collectors on the same list

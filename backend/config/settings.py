@@ -32,7 +32,18 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
+# The API authenticates with a token header, never a cookie, so a forged cross-site request carries no credentials:
+# CSRF middleware has nothing to protect.
+SILENCED_SYSTEM_CHECKS = ["security.W003"]
+# Behind HTTPS (set HTTPS=1 in production): redirect plain HTTP, ask browsers to stay on HTTPS, trust the proxy.
+if flag("HTTPS", "0"):
+    SECURE_SSL_REDIRECT = True
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_HSTS_SECONDS = 31536000
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
 DATABASES = {
@@ -60,4 +71,6 @@ REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": "core.errors.handler",
     "DEFAULT_THROTTLE_RATES": {"signin": "30/min"},
 }
+# The FastAPI AI service (ai/service). Empty: the models run inside this process.
+AI_SERVICE_URL = os.environ.get("AI_SERVICE_URL", "")
 OSRM_URL = os.environ.get("OSRM_URL", "https://router.project-osrm.org")

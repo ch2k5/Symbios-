@@ -8,7 +8,7 @@ from django.http import HttpResponse
 from django.utils import timezone
 from rest_framework.response import Response
 
-from core.access import audit, endpoint, notify, one_of, text
+from core.access import audit, endpoint, notify, number, one_of, text
 from core.errors import Problem
 from core.models import (GOVERNMENT, Alert, Collection, Facility, ForecastRun, Request, Role, Route, Site, Stop, User,
                          Vehicle, Waste)
@@ -114,6 +114,20 @@ def forecast_days(states, today) -> list[dict]:
     return result
 
 
+def forecast_ranges(states, today, waste) -> list[dict]:
+    """Total low and high per coming day: the sum of the sites' 80% ranges (a cautious, wide total)."""
+    out = []
+    for i in range(1, rules.MAX_DAYS_AHEAD + 1):
+        day, low, high, known = today + timedelta(days=i), 0.0, 0.0, 0
+        for o in states:
+            span = o.range(day)
+            litres = o.available(day)
+            low, high = low + (span[0] if span else litres), high + (span[1] if span else litres)
+            known += bool(span)
+        out.append({"day": day, "range": {"low": round(low), "high": round(high), "sites_with_range": known}})
+    return out
+
+
 @endpoint(GOVERNMENT)
 def forecast(request):
     today = timezone.localdate()
@@ -135,6 +149,7 @@ def forecast(request):
     run = ForecastRun.objects.order_by("-at").first()
     return Response({
         "day": day, "waste_type": waste, "days": forecast_days(states, today),
+        "range_days": [{"day": x["day"], **x["range"]} for x in forecast_ranges(states, today, waste)],
         "by_commune": sorted(({"commune": k, "litres": round(v)} for k, v in by_commune.items()), key=lambda x: -x["litres"]),
         "sites": [
             {"site": site_brief(o.site), "site_status": o.site.status, "has_request": bool(o.request),
@@ -147,7 +162,8 @@ def forecast(request):
             "average_litres": round(sum(b for _, b in pairs) / len(pairs), 1) if pairs else None,
         },
         "model": {"at": run.at, "chosen": run.chosen, "error_average": run.error_average,
-                  "error_regression": run.error_regression, "days_tested": run.days_tested} if run else None,
+                  "error_regression": run.error_regression, "error_bayes": run.error_bayes,
+                  "days_tested": run.days_tested} if run else None,
     })
 
 
@@ -245,6 +261,47 @@ def collection(request, pk):
     })
 
 
+def collector_row(u: User) -> dict:
+    return {"id": u.id, "name": u.name, "phone": u.phone, "licence_plate": u.licence_plate or None,
+            "review": u.review or "staff", "review_reason": u.review_reason, "applied_at": u.applied_at,
+            "collections": u.collections.count(), "active": u.is_active}
+
+
+@endpoint(GOVERNMENT)
+def collectors(request):
+    """Collectors, applications first: the ones who signed up with their own truck wait for a decision."""
+    rows = User.objects.filter(role=Role.COLLECTOR)
+    review = request.query_params.get("review", "")
+    if review == "staff":
+        rows = rows.filter(review="")
+    elif review:
+        rows = rows.filter(review=review)
+    order = {"awaiting": 0, "rejected": 1, "accepted": 2, "": 3}
+    return Response(sorted((collector_row(u) for u in rows), key=lambda r: (order.get(r["review"], 3), r["name"])))
+
+
+@endpoint((Role.SUPERVISOR, Role.ADMIN), "POST")
+def collector_decision(request, pk):
+    """Accept (the collector's truck joins the fleet under its plate) or refuse with a reason they will read."""
+    u = User.objects.filter(pk=pk, role=Role.COLLECTOR).exclude(review="").first()
+    if u is None:
+        raise Problem("not_found", 404)
+    decision, reason = one_of(request.data, "decision", ("accepted", "rejected")), text(request.data, "reason")
+    if decision == "rejected" and not reason:
+        raise Problem("required", field="reason")
+    capacity = None
+    if decision == "accepted":
+        capacity = round(number(request.data, "capacity", low=100, high=20000, required=False) or 1000)
+    with transaction.atomic():
+        audit(request.user, "collector_review", u.name, u.review, {"review": decision, "reason": reason})
+        u.review, u.review_reason = decision, reason
+        u.save(update_fields=["review", "review_reason"])
+        if decision == "accepted":
+            Vehicle.objects.update_or_create(registration=u.licence_plate, defaults={"capacity": capacity, "active": True})
+        notify(u, f"collector_{decision}", "/m", reason=reason)
+    return Response(collector_row(u))
+
+
 @endpoint(GOVERNMENT)
 def sites(request):
     today, params = timezone.localdate(), request.query_params
@@ -296,7 +353,8 @@ def site(request, pk):
         **site_data(s),
         "stocks": [
             {**o.summary(today), "days": [
-                {"day": d, "litres": round(o.available(d)), "readiness": o.readiness(d)}
+                {"day": d, "litres": round(o.available(d)), "readiness": o.readiness(d),
+                 **dict(zip(("low", "high"), (round(v) for v in o.range(d)) if o.range(d) else (None, None)))}
                 for d in (today + timedelta(days=i) for i in range(rules.MAX_DAYS_AHEAD + 1))]}
             for o in states
         ],

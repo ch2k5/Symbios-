@@ -378,6 +378,25 @@ td .ltr,
 .bars .bar.expected.water.current {
   background: var(--water);
 }
+/* 80 % range: a thin whisker over the bar */
+.bars .range {
+  position: absolute;
+  width: 2px;
+  background: var(--ink, #222);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.bars .range::before,
+.bars .range::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: -4px;
+  width: 10px;
+  height: 2px;
+  background: inherit;
+}
+.bars .range::before { top: 0; }
+.bars .range::after { bottom: 0; }
 .bars .col:hover .bar {
   filter: brightness(0.85);
 }

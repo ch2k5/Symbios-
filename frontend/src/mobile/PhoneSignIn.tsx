@@ -9,6 +9,7 @@ import type { User } from '../lib/types'
 import { Button, Field, FormError, Notice } from '../ui/kit'
 import './mobile.css'
 import { Logo } from '../ui/Logo'
+import { CollectorApplication, type Application } from './CollectorSignUp'
 
 // Accounts created by seed_demo
 const DEMO = [
@@ -24,6 +25,7 @@ export function PhoneSignIn() {
   const [phone, setPhone] = useState('')
   const [code, setCode] = useState('')
   const [sent, setSent] = useState<{ phone: string; demo_code?: string } | null>(null)
+  const [applying, setApplying] = useState(false)
   const send = useMutation({
     mutationFn: () => api<{ phone: string; demo_code?: string }>('auth/code', 'POST', { phone }),
     onSuccess: (r) => {
@@ -36,10 +38,17 @@ export function PhoneSignIn() {
     mutationFn: (create: boolean) => api<{ token: string; user: User }>('auth/verify', 'POST', { phone: sent!.phone, code, create }),
     onSuccess: enter,
   })
+  const apply = useMutation({
+    mutationFn: (form: Application) =>
+      api<{ token: string; user: User }>('auth/verify', 'POST', { phone: sent!.phone, code, create: true, role: 'collector', ...form }),
+    onSuccess: enter,
+  })
   const unknown = verify.error instanceof ApiError && verify.error.code === 'no_account'
   const restart = () => {
     setSent(null)
+    setApplying(false)
     verify.reset()
+    apply.reset()
   }
   useTitle(unknown ? t('Numéro inconnu') : sent ? t('Entrez le code') : t('Votre numéro de téléphone'))
   return (
@@ -49,7 +58,9 @@ export function PhoneSignIn() {
         <LanguageSwitch />
       </div>
       <main className="m-main">
-        {sent && unknown ? (
+        {sent && unknown && applying ? (
+          <CollectorApplication busy={apply.isPending} error={apply.error} onSend={(form) => apply.mutate(form)} onBack={() => setApplying(false)} />
+        ) : sent && unknown ? (
           <section className="stack plate">
             <h1>{t('Numéro inconnu')}</h1>
             <p>
@@ -61,6 +72,7 @@ export function PhoneSignIn() {
             <Button busy={verify.isPending} onClick={() => verify.mutate(true)}>
               {t('Créer un compte atelier')}
             </Button>
+            <Button onClick={() => setApplying(true)}>{t('Devenir collecteur avec mon camion')}</Button>
           </section>
         ) : sent ? (
           <form
@@ -147,7 +159,7 @@ export function PhoneSignIn() {
               </div>
             )}
             <p className="muted">
-              {t('Collecteurs : votre compte est créé par votre employeur. Si votre numéro n’est pas reconnu, contactez l’administrateur.')}
+              {t('Collecteurs : avec votre propre camion, entrez votre numéro pour créer votre compte. Il sera vérifié par un superviseur.')}
             </p>
           </form>
         )}

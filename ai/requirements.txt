@@ -1,4 +1,7 @@
 numpy
 scipy
+# The AI service (ai/service):
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
 # Only for the pictures (charts.py):
 matplotlib

@@ -8,7 +8,7 @@ from django.utils import timezone
 
 from core.models import Request, SiteWaste, StockEntry
 
-from . import future, rules
+from . import bayes, future, rules
 
 
 def local_day(at: datetime) -> date:
@@ -40,6 +40,8 @@ class Outlook:
     collections: int
     today: date = field(default_factory=timezone.localdate)
     ahead: future.Ahead | None = None  # the trained forecast, when it is in service
+    learned: object = None  # the pickup-based forecast (ai/forecasting/bayes), when it is in service
+    cal: object = None
 
     def __post_init__(self):
         self.site = self.waste.site
@@ -104,6 +106,29 @@ class Outlook:
         later = day + timedelta(days=rules.SOON_DAYS)
         return "soon" if self._level(later) else "not_ready"
 
+    def range(self, day: date) -> tuple[float, float] | None:
+        """80% range of the litres available during `day`, when the method in service gives one."""
+        if day > self.today and self.ahead and self.ahead.knows(day):
+            low, high = self.ahead.range(day)
+        elif self.learned and self.anchor is not None:
+            first, last = local_day(self.anchor.at) + timedelta(days=1), max(day, self.today) - timedelta(days=1)
+            mean, lo, hi = self.learned.spread(self.cal.exposure(first, last, frozenset(int(d) for d in self.site.hours)))
+            litres = self.available(day)
+            low, high = litres - (mean - lo), litres + (hi - mean)
+        else:
+            return None
+        cap = self.waste.capacity
+        return max(0.0, min(low, cap)), max(0.0, min(high, cap))
+
+    @property
+    def basis(self) -> dict:
+        """What the estimate is built on, for the "why" line."""
+        if self.learned:
+            return {"from": self.learned.method, "pickups_used": self.learned.pickups_used, "rate": round(self.learned.rate, 1)}
+        opened = [r for d, r in enumerate(self.rates) if str(d) in self.site.hours]
+        return {"from": "starting_estimate" if self.waste.method == "declared" else "history",
+                "pickups_used": self.collections, "rate": round(sum(opened) / len(opened), 1) if opened else 0.0}
+
     @property
     def last_data(self) -> datetime | None:
         return self.entries[-1].at if self.entries else None
@@ -122,11 +147,16 @@ class Outlook:
     def summary(self, day: date | None = None, entered: bool = False) -> dict:
         day = day or self.today
         litres = self.known if entered else self.available(day)
+        span = None if entered else self.range(day)
         return {
             "waste_type": self.waste.waste_type,
             "capacity": self.waste.capacity,
             "litres": round(litres, 1),
             "share": round(litres / self.waste.capacity, 3),
+            "low": round(span[0]) if span else None,
+            "high": round(span[1]) if span else None,
+            "overflow_risk": bool(span and span[1] >= self.waste.capacity),
+            "basis": self.basis,
             "readiness": self.readiness(day),
             "confidence": self.confidence,
             "method": self.waste.method,
@@ -153,8 +183,9 @@ def outlooks(sites=None, waste_type: str | None = None) -> list[Outlook]:
     for r in Request.objects.filter(site__in=ids, status__in=Request.OPEN):
         requests[r.site_id, r.waste_type] = r
     coming = future.ahead()
+    learned, cal = bayes.current(future.stamp()) if any(w.method == bayes.METHOD for w in wastes) else ({}, None)
     return [
-        Outlook(w, entries[k], requests.get(k), counts[k], ahead=coming.get(w.id))
+        Outlook(w, entries[k], requests.get(k), counts[k], ahead=coming.get(w.id), learned=learned.get(w.id), cal=cal)
         for w in wastes
         for k in [(w.site_id, w.waste_type)]
     ]

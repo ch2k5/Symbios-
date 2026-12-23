@@ -7,6 +7,7 @@ import { CHECKS, MISSED, SITE_TYPE, STOP_STATUS, WASTE } from '../lib/labels'
 import type { Route, Stop } from '../lib/types'
 import { Button, Choices, Dialog, Field, FormError, Loading, Notice, QualityNote, Status, errorField, useToast } from '../ui/kit'
 import { useDay } from './day'
+import { HandoverField } from './Handover'
 import { Screen } from './MobileApp'
 import { OfflineNote } from './Today'
 
@@ -169,6 +170,7 @@ export function RecordScreen() {
   const [left, setLeft] = useState('')
   const [checks, setChecks] = useState<Record<string, (typeof answers)[number]>>({})
   const [note, setNote] = useState('')
+  const [proof, setProof] = useState('')
   const [asking, setAsking] = useState(false)
   if (!stop || !route || !day || route.status !== 'in_progress' || !['pending', 'on_the_way'].includes(stop.status)) return <Navigate to="/m/route" replace />
   const room = route.vehicle.capacity - day.loaded
@@ -183,6 +185,7 @@ export function RecordScreen() {
       ...(emptied === 'no' && left !== '' ? { litres_left: Number(left) } : {}),
       checks: Object.fromEntries(Object.entries(checks).filter(([, v]) => v !== 'unchecked')),
       observation: note,
+      ...(proof.startsWith('QATRA.') || proof.length === 6 ? { handover: proof } : {}),
       confirmed,
       ...(await position()),
     }
@@ -281,7 +284,8 @@ export function RecordScreen() {
             </section>
           )}
           <Field label={t('Problème visible (facultatif)')} name="observation" maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} error={error} />
-          <FormError error={error} fields={['litres', 'litres_left', 'observation']} />
+          <HandoverField value={proof} onChange={setProof} error={error} />
+          <FormError error={error} fields={['litres', 'litres_left', 'observation', 'handover']} />
           <Button type="submit" variant="primary" className="big" busy={busy}>
             {t('Enregistrer la collecte')}
           </Button>

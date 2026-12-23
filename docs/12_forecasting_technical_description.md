@@ -1,6 +1,9 @@
 # 12 — Forecasting: Technical Description for the Frontend
 
-**Document status:** Working draft, prototype in `forecasting/`
+**Document status:** Working draft, prototype in `ai/forecasting/bayes/`
+
+> **Update (integrated):** the model now runs inside the backend. Engine: `ai/forecasting/bayes/engine.py` (`predict()` is the service entry point). Backend adapter: `backend/core/services/bayes.py`. The API (`/api/gov/forecast`, `/api/gov/sites/<id>`) now returns, per workshop, `low`, `high` (80 % range), `overflow_risk`, `basis {from, pickups_used, rate}`, `confidence` (high/medium/low) and `method` (`bayes` | `boosting` | `average` | `declared`); and for the whole area `range_days [{day, low, high, sites_with_range}]` and `model.error_bayes`. Demo workshops are real OpenStreetMap places (`backend/data/osm_sites.json`, built by `ai/forecasting/bayes/export_backend_sites.py`).
+
 **Audience:** Frontend developers (web dashboard and mobile app)
 **Related:** [02 — F-08 Oil forecast, BR-05 to BR-07](02_product_requirements.md) · [07 — screens G-02, G-07, G-09, W-03, W-04, W-07, W-08, W-12, W-18](07_screen_inventory.md) · [09 — Forecast](09_data_and_system_specification.md)
 
@@ -18,7 +21,7 @@
   - **overflow_risk**
 - Per site, it also sends a **confidence level** (`low` | `medium` | `high`) and a **basis**: what the estimate is built on, for "why" text.
 - **The frontend never calculates forecasts or readiness.** It only displays what the backend sends.
-- **A real sample file exists now:** `forecasting/output_alger/forecast_2026-11-15.json` has 260 real Algiers locations (from OpenStreetMap) with simulated volumes. Use it to build screens before the API exists.
+- **A real sample file exists now:** `ai/forecasting/bayes/output_alger/forecast_2026-11-15.json` has 260 real Algiers locations (from OpenStreetMap) with simulated volumes. Use it to build screens before the API exists.
 
 ---
 
@@ -260,7 +263,7 @@ Arabic strings to be written by the team.
 
 ### 5.3 Charts
 
-**W-12 Site details: forecast chart** (reference image: `forecasting/output/example_sites.png`)
+**W-12 Site details: forecast chart** (reference image: `ai/forecasting/bayes/output/example_sites.png`)
 - X axis: the past 30 days plus the next 7 days.
 - Past: measured points at each collection (litres collected), with a vertical marker for each pickup.
 - Future: a line for `litres`, a shaded band for `litres_low`–`litres_high`, and a dashed horizontal line at `capacity_l`.
@@ -274,7 +277,7 @@ Arabic strings to be written by the team.
 - **Forecast vs actual:** a scatter or bar chart of the litres forecast the day before each collection vs litres collected (data from the accuracy endpoint).
 
 **W-18 Reports: accuracy**
-- Weekly line of forecast error (%), lower is better. Reference image: `forecasting/output/learning_curve.png`.
+- Weekly line of forecast error (%), lower is better. Reference image: `ai/forecasting/bayes/output/learning_curve.png`.
 - Accuracy endpoint response (proposal):
 ```json
 { "period": {"from": "2026-10-01", "to": "2026-10-31"},
@@ -324,7 +327,7 @@ Frontend: refetch on page load and after the user records a collection or edits 
 
 ## 8. Files available now
 
-All in `forecasting/` (Python 3.12 with numpy, pandas, scipy, scikit-learn, matplotlib):
+All in `ai/forecasting/bayes/` (Python 3.12 with numpy, pandas, scipy, scikit-learn, matplotlib):
 
 | File | Use for the frontend |
 |---|---|

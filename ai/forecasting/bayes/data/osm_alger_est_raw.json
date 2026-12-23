@@ -1,0 +1,6405 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-22T23:09:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 287467691,
+  "lat": 36.7612384,
+  "lon": 3.0572963,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station-Service Naftal 1er Mai",
+    "name:ar": "نفطال قاعة العرض 1 ماي",
+    "name:fr": "Station-Service Naftal 1er Mai",
+    "not:brand:wikidata": "Q1273376",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:fr": "Naftal",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 319843890,
+  "lat": 36.7564260,
+  "lon": 3.0491562,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station service Djenan Mahydine",
+    "not:brand:wikidata": "Q1273376",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 326375340,
+  "lat": 36.7172041,
+  "lon": 3.0814370,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "City Badr - Autoroute",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 326715485,
+  "lat": 36.7304068,
+  "lon": 3.1031753,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station service City maya",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال"
+  }
+},
+{
+  "type": "node",
+  "id": 326859133,
+  "lat": 36.7357415,
+  "lon": 3.1349772,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Madania Auto-route",
+    "opening_hours": "Sa-Th 06:00-23:00; Fr 06:00-12:00, 14:00-23:00",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 346915018,
+  "lat": 36.7427987,
+  "lon": 3.1864708,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "محطة الوقود برج الكيفان",
+    "name:ar": "محطة الوقود برج الكيفان",
+    "name:en": "BEK Bordj El Kiffan",
+    "name:fr": "Station-service Bordj El Kiffan",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 374522205,
+  "lat": 36.7201559,
+  "lon": 3.0505514,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Birkhadem 1",
+    "name:ar": "بئر خادم 1",
+    "name:fr": "Birkhadem 1",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 446470039,
+  "lat": 36.7448177,
+  "lon": 3.0973278,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "E.Leclerc",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q1273376",
+    "brand:wikipedia": "fr:Naftal",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station service Kharouba",
+    "opening_hours": "24/7",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "shop": "convenience",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 446470040,
+  "lat": 36.7437165,
+  "lon": 3.0965607,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "E.Leclerc",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q1273376",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station service Tripoli Hossein Dey",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 446470041,
+  "lat": 36.7402855,
+  "lon": 3.0956742,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "E.Leclerc",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q1273376",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station Service Hussein Dey",
+    "name:ar": "محطة وقود حسين داي",
+    "name:fr": "Station Service Hussein Dey",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 446470042,
+  "lat": 36.7405026,
+  "lon": 3.0897734,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station service La Résidence",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال"
+  }
+},
+{
+  "type": "node",
+  "id": 446470047,
+  "lat": 36.7411936,
+  "lon": 3.0840058,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station service Les fusillés",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 446470057,
+  "lat": 36.7387546,
+  "lon": 3.0675475,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station service Madania",
+    "name:ar": "المدنية",
+    "name:fr": "El Madania",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 446470060,
+  "lat": 36.7382871,
+  "lon": 3.0691914,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station service Naftal Madania 2",
+    "name:ar": "المدنية 2",
+    "name:fr": "El Madania 2",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 446470061,
+  "lat": 36.7478981,
+  "lon": 3.0701935,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal نفطال",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/",
+    "brand:wikidata": "Q3335043",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Belcourt بلكور",
+    "name:ar": "بلكور",
+    "name:fr": "Belcourt",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 446470062,
+  "lat": 36.7485515,
+  "lon": 3.0694639,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal نفطال",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/",
+    "brand:wikidata": "Q3335043",
+    "language:ar": "main",
+    "name": "Belcourt 2 بلكور",
+    "name:ar": "بلكور 2",
+    "name:fr": "Belcourt 2",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال"
+  }
+},
+{
+  "type": "node",
+  "id": 446470064,
+  "lat": 36.7529666,
+  "lon": 3.0688202,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal نفطال",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/",
+    "brand:wikidata": "Q3335043",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station service El Hamma محطة وقود الحامة",
+    "name:ar": "محطة وقود الحامة",
+    "name:fr": "Station service El Hamma",
+    "not:brand:wikidata": "Q1273376",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 446470066,
+  "lat": 36.7583642,
+  "lon": 3.0621171,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station service Aissat Idir",
+    "not:brand:wikidata": "Q1273376",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 446470068,
+  "lat": 36.7471677,
+  "lon": 3.0643353,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "المدنيةStation service",
+    "name:ar": "المدنيةStation service",
+    "name:fr": "Naftal",
+    "name:kab": "Naftal",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 446470069,
+  "lat": 36.7469452,
+  "lon": 3.0641015,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station service Makam El Chahid",
+    "name:ar": "مقام الشهيد",
+    "name:fr": "Makam El Chahid",
+    "not:brand:wikidata": "Q1273376",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 650336912,
+  "lat": 36.7480236,
+  "lon": 3.0322328,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "compressed_air": "yes",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station service Paradou Hydra",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 691111694,
+  "lat": 36.7158731,
+  "lon": 3.2084155,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "دار البيضاء مركز المدينة",
+    "name:ar": "دار البيضاء مركز المدينة",
+    "name:fr": "Dar El Baida centre-ville",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 950614139,
+  "lat": 36.7557855,
+  "lon": 3.2241440,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "compressed_air": "yes",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Bateau Cassé",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 958646000,
+  "lat": 36.7376460,
+  "lon": 3.0487061,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Bir Mourad Raïs",
+    "name:ar": "بئر مراد رايس",
+    "name:fr": "Bir Mourad Raïs",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 1001134586,
+  "lat": 36.7290996,
+  "lon": 3.0891658,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Kouba Centre",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 1001134587,
+  "lat": 36.7289467,
+  "lon": 3.0895401,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Kouba Stade",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 1001134589,
+  "lat": 36.7295948,
+  "lon": 3.0890921,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Omar ben hadad Koubz",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 1001136215,
+  "lat": 36.7318125,
+  "lon": 3.0880565,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Kouba Centre",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 1087937818,
+  "lat": 36.7340306,
+  "lon": 3.0999337,
+  "tags": {
+    "addr:city": "حسين داي",
+    "addr:city:ar": "حسين داي",
+    "addr:street": "طريق فرنان حنافي",
+    "addr:street:ar": "طريق فرنان حنافي",
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "محطة خدمة البحر والشمس",
+    "name:ar": "محطة خدمة البحر والشمس",
+    "name:fr": "Station service Mer et Soleil",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 1087945222,
+  "lat": 36.7203028,
+  "lon": 3.0930410,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "City Badr",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 1088995354,
+  "lat": 36.7139466,
+  "lon": 3.0475473,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Birkhadem 3",
+    "name:ar": "بئر خادم 3",
+    "name:fr": "Birkhadem 3",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 1088995358,
+  "lat": 36.7268291,
+  "lon": 3.0501008,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Les Vergers",
+    "name:fr": "Les Vergers",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 1242624608,
+  "lat": 36.7018914,
+  "lon": 3.1032986,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "E.Leclerc",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q1273376",
+    "brand:wikipedia": "fr:Naftal",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station Service",
+    "name:ar": "سمار",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال"
+  }
+},
+{
+  "type": "node",
+  "id": 1337246373,
+  "lat": 36.7479286,
+  "lon": 3.0400615,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Place Hydra",
+    "name:ar": "ساحة حيدرة",
+    "name:fr": "Place Hydra",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 1337269304,
+  "lat": 36.7520032,
+  "lon": 3.0482769,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal نفطال",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/",
+    "brand:wikidata": "Q3335043",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "El Mouradia المرادية",
+    "name:ar": "المرادية",
+    "name:fr": "El Mouradia",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال"
+  }
+},
+{
+  "type": "node",
+  "id": 1368831454,
+  "lat": 36.7037698,
+  "lon": 3.0335305,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station El Gantra",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1474275417,
+  "lat": 36.6683140,
+  "lon": 3.0525451,
+  "tags": {
+    "amenity": "car_wash",
+    "name": "Lavage Loumi"
+  }
+},
+{
+  "type": "node",
+  "id": 1474275860,
+  "lat": 36.6683828,
+  "lon": 3.0524057,
+  "tags": {
+    "name": "Garage auto Rachid",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 1624210434,
+  "lat": 36.7359931,
+  "lon": 3.2783476,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Rouiba",
+    "name:fr": "Rouïba",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 1624210438,
+  "lat": 36.7407139,
+  "lon": 3.2820871,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Castors Rouiba",
+    "name:fr": "Les Castors de Rouïba",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 1624210450,
+  "lat": 36.7370448,
+  "lon": 3.2863384,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Rouiba Hôpital",
+    "name:fr": "Hôpital de Rouïba",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 1624210452,
+  "lat": 36.7361600,
+  "lon": 3.2794998,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Rouiba",
+    "name:fr": "Rouïba",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 1624392948,
+  "lat": 36.7444586,
+  "lon": 3.2862402,
+  "tags": {
+    "brand": "نيسان",
+    "name": "Nissan Algérie",
+    "name:ar": "نيسان الجزائر",
+    "name:fr": "Nissan Algérie",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 1626615593,
+  "lat": 36.7356078,
+  "lon": 3.2773921,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Rouiba",
+    "name:fr": "Rouïba",
+    "opening_hours": "Mo-Su,PH 07:00-21:00",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 1798795562,
+  "lat": 36.7363951,
+  "lon": 3.0360029,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 1866349400,
+  "lat": 36.7470000,
+  "lon": 3.0405092,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Place Hydra",
+    "name:ar": "ساحة حيدرة",
+    "name:fr": "Place Hydra",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 2175819879,
+  "lat": 36.7107820,
+  "lon": 3.2599724,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "E.Leclerc",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q1273376",
+    "brand:wikipedia": "fr:Naftal",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station service Ben Chouban",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال"
+  }
+},
+{
+  "type": "node",
+  "id": 2208801190,
+  "lat": 36.7397331,
+  "lon": 3.0515626,
+  "tags": {
+    "addr:city": "Bir Mourad Raïs",
+    "addr:street": "Avenue des Frères Bouadou",
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Bir Mourad Raïs 2",
+    "name:ar": "بئر مراد رايس 2",
+    "name:fr": "Bir Mourad Raïs 2",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 2209210346,
+  "lat": 36.7088491,
+  "lon": 3.0824613,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Aïn Naâdja",
+    "name:ar": "عين النعجة",
+    "name:fr": "Aïn Naâdja",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 2268958045,
+  "lat": 36.7335363,
+  "lon": 3.0621355,
+  "tags": {
+    "brand": "Opel",
+    "brand:ar": "أوبل",
+    "name": "Opel",
+    "name:ar": "أوبل",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 2311184332,
+  "lat": 36.7421365,
+  "lon": 3.2813366,
+  "tags": {
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 2311191261,
+  "lat": 36.7424672,
+  "lon": 3.2785713,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 2311191262,
+  "lat": 36.7423128,
+  "lon": 3.2870041,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 2311191264,
+  "lat": 36.7406040,
+  "lon": 3.2779516,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 2330451837,
+  "lat": 36.7423940,
+  "lon": 3.2872161,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 2330451839,
+  "lat": 36.7434730,
+  "lon": 3.2782871,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 2330451842,
+  "lat": 36.7433741,
+  "lon": 3.2778203,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 2343257815,
+  "lat": 36.7152151,
+  "lon": 3.2210944,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 2403451016,
+  "lat": 36.6724403,
+  "lon": 3.0878137,
+  "tags": {
+    "addr:city": "براقي",
+    "addr:city:ar": "براقي",
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Naftal",
+    "name:ar": "نفطال براقي 2",
+    "name:fr": "Naftal",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 2488802032,
+  "lat": 36.7233416,
+  "lon": 3.1244228,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 2488802034,
+  "lat": 36.7237099,
+  "lon": 3.1242195,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 2515585236,
+  "lat": 36.7192216,
+  "lon": 3.2073591,
+  "tags": {
+    "name": "DIAMAL (Concessionnaire d'Automobiles)",
+    "name:fr": "DIAMAL (Concessionnaire d'Automobiles)",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 2526109801,
+  "lat": 36.6920506,
+  "lon": 3.0578944,
+  "tags": {
+    "name": "MAN",
+    "name:ar": "مان",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 2557726866,
+  "lat": 36.6752963,
+  "lon": 3.0972099,
+  "tags": {
+    "name": "toumi djilali",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 2565227525,
+  "lat": 36.7175703,
+  "lon": 3.2694121,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Haouch Khachba",
+    "name:fr": "Haouch Khachba",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 2660488365,
+  "lat": 36.7416894,
+  "lon": 3.0939820,
+  "tags": {
+    "brand": "BMW",
+    "brand:wikidata": "Q26678",
+    "name": "Motors Algérie (BMW) moto",
+    "operator": "BMW",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 2677003306,
+  "lat": 36.6985020,
+  "lon": 3.2785764,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 2684139282,
+  "lat": 36.7646463,
+  "lon": 3.0387252,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "E.Leclerc",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q1273376",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station service Jenint Tounis",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 2684789313,
+  "lat": 36.7411159,
+  "lon": 3.1772664,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 2684789315,
+  "lat": 36.7433844,
+  "lon": 3.1712811,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 2684789349,
+  "lat": 36.7446063,
+  "lon": 3.1778910,
+  "tags": {
+    "name": "Tolier",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 2692483854,
+  "lat": 36.7551150,
+  "lon": 3.0472255,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Hôtel El Djazaïr",
+    "name:ar": "فندق الجزائر",
+    "name:fr": "Hôtel El Djazaïr",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 2767339789,
+  "lat": 36.7289276,
+  "lon": 3.1109640,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 2767339810,
+  "lat": 36.7269745,
+  "lon": 3.0746762,
+  "tags": {
+    "name": "agent agrée hyundai",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 2768532936,
+  "lat": 36.7472714,
+  "lon": 3.0857255,
+  "tags": {
+    "name": "Sodi Automotiv (Fiat, Lancia, Alfa)",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 2793796928,
+  "lat": 36.7330718,
+  "lon": 3.0603361,
+  "tags": {
+    "name": "Chevrolet",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 2793796929,
+  "lat": 36.7290898,
+  "lon": 3.0742815,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 2793796932,
+  "lat": 36.7295721,
+  "lon": 3.0752401,
+  "tags": {
+    "name": "Motrio",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 2793874669,
+  "lat": 36.7366994,
+  "lon": 3.0327186,
+  "tags": {
+    "name": "Mondial Auto",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 2798858944,
+  "lat": 36.7355810,
+  "lon": 3.0646925,
+  "tags": {
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 2804843828,
+  "lat": 36.7503095,
+  "lon": 3.0393972,
+  "tags": {
+    "name": "Ford",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 2867705359,
+  "lat": 36.7557393,
+  "lon": 3.0470592,
+  "tags": {
+    "alt_name:ar": "القديس جورج 1",
+    "amenity": "fuel",
+    "brand": "Naftal نفطال",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/",
+    "brand:wikidata": "Q3335043",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Saint-George 1 سان جورج",
+    "name:ar": "سان جورج 1",
+    "name:fr": "Saint George 1",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 2930999769,
+  "lat": 36.7068603,
+  "lon": 3.2210147,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 2930999771,
+  "lat": 36.7064217,
+  "lon": 3.2217013,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 2932733510,
+  "lat": 36.7436245,
+  "lon": 3.2790978,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 2950519738,
+  "lat": 36.7086759,
+  "lon": 3.1619427,
+  "tags": {
+    "name": "Electricite Auto",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 2955628534,
+  "lat": 36.7412373,
+  "lon": 3.2866602,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 2966097922,
+  "lat": 36.7287714,
+  "lon": 3.1662154,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 3003272523,
+  "lat": 36.7460222,
+  "lon": 3.0966088,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "E.Leclerc",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q1273376",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station service Kharouba 1",
+    "opening_hours": "24/7",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370",
+    "shop": "kiosk",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3009226497,
+  "lat": 36.7435660,
+  "lon": 3.1953630,
+  "tags": {
+    "name": "Catering Air Algerie",
+    "office": "government",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 3009232402,
+  "lat": 36.7503710,
+  "lon": 3.2109241,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3009232413,
+  "lat": 36.7512562,
+  "lon": 3.2125813,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 3009232918,
+  "lat": 36.7482594,
+  "lon": 3.2015437,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 3009233103,
+  "lat": 36.7435312,
+  "lon": 3.1933414,
+  "tags": {
+    "addr:city": "Bordj El Kiffan",
+    "name": "SPPDY",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3017253550,
+  "lat": 36.7361649,
+  "lon": 3.2329859,
+  "tags": {
+    "amenity": "car_wash",
+    "automated": "no",
+    "self_service": "only"
+  }
+},
+{
+  "type": "node",
+  "id": 3021822775,
+  "lat": 36.6949106,
+  "lon": 3.2725324,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3021822781,
+  "lat": 36.6950397,
+  "lon": 3.2724520,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 3021831533,
+  "lat": 36.7067443,
+  "lon": 3.2645047,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 3025700072,
+  "lat": 36.7406536,
+  "lon": 3.0896741,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 3027848374,
+  "lat": 36.7086190,
+  "lon": 3.2627652,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3027848393,
+  "lat": 36.6565951,
+  "lon": 3.1731065,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3033229784,
+  "lat": 36.6964268,
+  "lon": 3.1788556,
+  "tags": {
+    "name": "Daewoo véhicules lourds",
+    "name:ar": "المركبات الثقيلة دايو",
+    "operator": "Daewoo",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 3033231790,
+  "lat": 36.7073361,
+  "lon": 3.1979814,
+  "tags": {
+    "addr:city": "Oued Smar",
+    "addr:housenumber": "bp 60",
+    "addr:postcode": "16309",
+    "addr:street": "Zone industrielle, Oued Smar",
+    "name": "Hyundai showroom",
+    "name:ar": "معرض هيونداي",
+    "operator": "HYUNDAI MOTOR ALGERIE",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 3033234296,
+  "lat": 36.7040654,
+  "lon": 3.1968158,
+  "tags": {
+    "name": "sovac",
+    "name:ar": "سوفاك",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 3033234353,
+  "lat": 36.7047654,
+  "lon": 3.1956912,
+  "tags": {
+    "addr:city": "وادي السمار",
+    "name": "audi ouad semar",
+    "name:ar": "أودي وادي السمار",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 3033265819,
+  "lat": 36.7212918,
+  "lon": 3.2041674,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3042181453,
+  "lat": 36.7629961,
+  "lon": 3.0400890,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3046316762,
+  "lat": 36.7287230,
+  "lon": 3.1664268,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3065000054,
+  "lat": 36.7628127,
+  "lon": 3.0442269,
+  "tags": {
+    "brand": "Hyundai",
+    "brand:wikidata": "Q55931",
+    "name": "Hyundai Telemly",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 3065000057,
+  "lat": 36.7516219,
+  "lon": 3.0635468,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 3068220604,
+  "lat": 36.7284708,
+  "lon": 3.1789844,
+  "tags": {
+    "brand": "Isuzu",
+    "brand:wikidata": "Q29803",
+    "name": "Isuzu",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 3070049286,
+  "lat": 36.7425710,
+  "lon": 3.1108991,
+  "tags": {
+    "brand": "Kia",
+    "name": "KIA Motors",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 3071722433,
+  "lat": 36.6959305,
+  "lon": 3.1843029,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3076748825,
+  "lat": 36.7220610,
+  "lon": 3.1204368,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3089099956,
+  "lat": 36.7245329,
+  "lon": 3.0597139,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3092510356,
+  "lat": 36.7361597,
+  "lon": 3.2281415,
+  "tags": {
+    "addr:city": "Dar El Beïda",
+    "addr:street": "Roue Ben Haoua",
+    "amenity": "car_wash",
+    "automated": "no",
+    "self_service": "only"
+  }
+},
+{
+  "type": "node",
+  "id": 3092512036,
+  "lat": 36.7549479,
+  "lon": 3.0639358,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3095536557,
+  "lat": 36.7137498,
+  "lon": 3.0955226,
+  "tags": {
+    "brand": "Suzuki",
+    "name": "Douib Auto Suzuki bachjrah",
+    "name:ar": "سوزوكي السيارات",
+    "phone": "0555540455",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 3095540843,
+  "lat": 36.7136966,
+  "lon": 3.0938995,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3095540844,
+  "lat": 36.7172046,
+  "lon": 3.0817808,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 3095540846,
+  "lat": 36.7190983,
+  "lon": 3.0772535,
+  "tags": {
+    "name": "FAW",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 3098170723,
+  "lat": 36.7565179,
+  "lon": 3.2358439,
+  "tags": {
+    "amenity": "car_wash",
+    "name": "Hamiz Ali Sadek"
+  }
+},
+{
+  "type": "node",
+  "id": 3098171281,
+  "lat": 36.7579342,
+  "lon": 3.2346737,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3100313420,
+  "lat": 36.7453545,
+  "lon": 3.0960947,
+  "tags": {
+    "name": "JMC JAC",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 3100313421,
+  "lat": 36.7434218,
+  "lon": 3.0989266,
+  "tags": {
+    "name": "Mazda Chery",
+    "name:ar": "مازدا شيري",
+    "not:brand:wikidata": "Q35996",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 3100318930,
+  "lat": 36.7458287,
+  "lon": 3.0963669,
+  "tags": {
+    "name": "Vidange et Gerésage",
+    "shop": "car_repair",
+    "transportation": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3102188622,
+  "lat": 36.7606700,
+  "lon": 3.0510535,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3105256155,
+  "lat": 36.7560081,
+  "lon": 3.2245690,
+  "tags": {
+    "brand": "Peugeot",
+    "brand:wikidata": "Q6742",
+    "name": "Peugeot BAKALEM AUTO",
+    "name:fr": "Peugeot BAKALEM AUTO",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 3109238097,
+  "lat": 36.7219158,
+  "lon": 3.1462669,
+  "tags": {
+    "addr:street": "Rue Cheikh Bouamama",
+    "name:ar": "بيجو حسن بادي",
+    "name:en": "Peugeot Hacen Badi",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 3109238483,
+  "lat": 36.7502981,
+  "lon": 3.1987696,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 3120938947,
+  "lat": 36.6987239,
+  "lon": 3.0563303,
+  "tags": {
+    "name": "VAG_DZ",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 3138275959,
+  "lat": 36.7393521,
+  "lon": 3.2356183,
+  "tags": {
+    "addr:city": "El Hamiz",
+    "addr:street": "Rue Hamiz E",
+    "opening_hours": "Mo-Su 08:00-22:00",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3138282782,
+  "lat": 36.7390859,
+  "lon": 3.2353875,
+  "tags": {
+    "addr:city": "Dar El Beïda",
+    "addr:street": "Rue Hamiz E",
+    "amenity": "car_wash",
+    "automated": "no",
+    "name": "Hamiz five",
+    "opening_hours": "Mo-Su 08:00-18:00+",
+    "self_service": "only"
+  }
+},
+{
+  "type": "node",
+  "id": 3145534618,
+  "lat": 36.7324369,
+  "lon": 3.0590212,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 3150325830,
+  "lat": 36.7636764,
+  "lon": 3.0474288,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "القلب المقدس",
+    "name:ar": "القلب المقدس",
+    "name:fr": "Sacré Cœur",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 3152642266,
+  "lat": 36.7386167,
+  "lon": 3.2352560,
+  "tags": {
+    "addr:city": "El Hamiz",
+    "addr:street": "Rue Hamiz E",
+    "name": "electricité auto",
+    "opening_hours": "Sa-Th 08:00-17:00",
+    "shop": "car_repair",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3152642267,
+  "lat": 36.7393963,
+  "lon": 3.2351353,
+  "tags": {
+    "addr:city": "El Hamiz",
+    "addr:street": "Rue Hamiz E",
+    "name": "Mecanique Auto",
+    "opening_hours": "Sa-Th 07:00-22:00,08:00-18:00",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3186544499,
+  "lat": 36.7302880,
+  "lon": 3.1776211,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 3201189093,
+  "lat": 36.7372818,
+  "lon": 3.2314497,
+  "tags": {
+    "amenity": "car_wash",
+    "automated": "no",
+    "self_service": "only"
+  }
+},
+{
+  "type": "node",
+  "id": 3204202784,
+  "lat": 36.7392610,
+  "lon": 3.2377242,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3220011164,
+  "lat": 36.7212695,
+  "lon": 3.2072117,
+  "tags": {
+    "name": "Motrio",
+    "name:ar": "موتريو",
+    "name:fr": "Motrio",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3220013744,
+  "lat": 36.7211194,
+  "lon": 3.2074497,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 3233328170,
+  "lat": 36.7277599,
+  "lon": 3.1537828,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Madania",
+    "name:ar": "مدنية",
+    "name:fr": "Madania",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 3263166208,
+  "lat": 36.7575436,
+  "lon": 3.2373937,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3263169153,
+  "lat": 36.7573016,
+  "lon": 3.2359721,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3280641163,
+  "lat": 36.7499614,
+  "lon": 3.1980298,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 3280641292,
+  "lat": 36.7518587,
+  "lon": 3.2120321,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 3280641866,
+  "lat": 36.7506981,
+  "lon": 3.2005427,
+  "tags": {
+    "name": "car",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3305676258,
+  "lat": 36.7362586,
+  "lon": 3.2804041,
+  "tags": {
+    "brand": "Renault",
+    "brand:wikidata": "Q6686",
+    "brand:wikipedia": "fr:Renault",
+    "email": "rouibauto@renault.dz",
+    "name": "Renault ROUIBAUTO",
+    "name:ar": "رونو الجزائر",
+    "name:en": "Renault Algria",
+    "name:fr": "Renault ROUIBAUTO",
+    "operator": "RENAULT",
+    "phone": "021 81 42 92",
+    "shop": "car",
+    "source": "Algrien Mapper Team",
+    "website": "https://www.renault.dz/"
+  }
+},
+{
+  "type": "node",
+  "id": 3392706046,
+  "lat": 36.6968812,
+  "lon": 3.1921310,
+  "tags": {
+    "name": "Isuzu Bus ouad semar",
+    "name:ar": "إيسوزو باص وادي السمار",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 3392707981,
+  "lat": 36.7064974,
+  "lon": 3.2044699,
+  "tags": {
+    "name": "Faw ouad semar",
+    "name:fr": "FAW Oued Smar",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 3392707984,
+  "lat": 36.6632632,
+  "lon": 3.2439313,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "oulad brahim",
+    "name:ar": "أولاد إبراهيم",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 3392708125,
+  "lat": 36.6960854,
+  "lon": 3.1899125,
+  "tags": {
+    "name": "Mercedes Benz ouad smar",
+    "name:ar": "مرسيدس بنز وادي السمار",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 3392708126,
+  "lat": 36.6959624,
+  "lon": 3.1894985,
+  "tags": {
+    "name": "CAT ouad semar",
+    "name:ar": "كات وادي السمار",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 3392708127,
+  "lat": 36.6676668,
+  "lon": 3.2475068,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Ouled Brahim 2",
+    "name:ar": "أولاد إبراهيم 2",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 3493843304,
+  "lat": 36.7112795,
+  "lon": 3.2594627,
+  "tags": {
+    "brand": "Renault",
+    "brand:wikidata": "Q6686",
+    "brand:wikipedia": "fr:Renault",
+    "name": "Renault",
+    "name:ar": "رونو الجزائر",
+    "name:en": "Renault Algria",
+    "name:fr": "Renault Algérie",
+    "operator": "RENAULT",
+    "shop": "car",
+    "source": "Algrien Mapper Team",
+    "website": "https://www.renault.dz/"
+  }
+},
+{
+  "type": "node",
+  "id": 3550955687,
+  "lat": 36.7261687,
+  "lon": 3.1912638,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3551016229,
+  "lat": 36.7267062,
+  "lon": 3.1881150,
+  "tags": {
+    "brand": "Toyota",
+    "brand:wikidata": "Q53268",
+    "name": "Agent Agrée Toyota - ETS Lehziel Youcef",
+    "name:ar": "تويوتا الجزائر",
+    "name:en": "Toyota Algria",
+    "name:fr": "Toyota Algérie",
+    "operator": "TOYOTA",
+    "shop": "car_repair",
+    "website": "http://www.toyota-algerie.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 3603124342,
+  "lat": 36.7260217,
+  "lon": 3.1827013,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station Bab Ezzouar Nord",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 3700251829,
+  "lat": 36.7284825,
+  "lon": 3.1661930,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:HGV_diesel": "yes",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "El Bahdja Safex",
+    "opening_hours": "24/7",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370",
+    "shop": "kiosk",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3730726719,
+  "lat": 36.7396684,
+  "lon": 3.2346156,
+  "tags": {
+    "addr:city": "El Hamiz",
+    "addr:street": "Rue Hamiz",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3732893607,
+  "lat": 36.7391146,
+  "lon": 3.2345571,
+  "tags": {
+    "name": "Suspension général",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3744420421,
+  "lat": 36.7360494,
+  "lon": 3.0961818,
+  "tags": {
+    "addr:city": "حسين داي",
+    "addr:city:ar": "حسين داي",
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 3749271439,
+  "lat": 36.7429824,
+  "lon": 3.0710765,
+  "tags": {
+    "addr:street": "Boulevard Oulmane Khelifa",
+    "name": "Hyundai",
+    "shop": "car",
+    "website": "www.hyundai-algerie.com"
+  }
+},
+{
+  "type": "node",
+  "id": 3755895758,
+  "lat": 36.7252539,
+  "lon": 3.2149410,
+  "tags": {
+    "brand": "Renault",
+    "brand:wikidata": "Q6686",
+    "brand:wikipedia": "fr:Renault",
+    "name": "Renault Shawroom",
+    "name:ar": "رونو الجزائر",
+    "name:en": "Renault Algria",
+    "name:fr": "Renault Algérie",
+    "operator": "RENAULT",
+    "shop": "car",
+    "source": "Algrien Mapper Team",
+    "website": "https://www.renault.dz/"
+  }
+},
+{
+  "type": "node",
+  "id": 3755895759,
+  "lat": 36.7249041,
+  "lon": 3.2155337,
+  "tags": {
+    "amenity": "car_wash",
+    "name": "Lavage Automatique"
+  }
+},
+{
+  "type": "node",
+  "id": 3755895760,
+  "lat": 36.7251141,
+  "lon": 3.2158703,
+  "tags": {
+    "brand": "Renault",
+    "name": "Renault Pro+",
+    "name:fr": "Renault Pro+",
+    "operator": "RENAULT",
+    "shop": "car_repair",
+    "source": "Algrien Mapper Team",
+    "website": "https://www.renault.dz/"
+  }
+},
+{
+  "type": "node",
+  "id": 3755896780,
+  "lat": 36.7194130,
+  "lon": 3.1984580,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 3771806061,
+  "lat": 36.7540981,
+  "lon": 3.2358023,
+  "tags": {
+    "name": "Toyota réparation",
+    "name:ar": "تويوتا الجزائر",
+    "name:en": "Toyota Algria",
+    "name:fr": "Toyota Algérie",
+    "operator": "TOYOTA",
+    "shop": "car_repair",
+    "website": "http://www.toyota-algerie.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 3771806062,
+  "lat": 36.7256689,
+  "lon": 3.2178519,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 3773238657,
+  "lat": 36.7196476,
+  "lon": 3.0301331,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3778447820,
+  "lat": 36.7570859,
+  "lon": 3.0631387,
+  "tags": {
+    "brand": "Dacia داسيا",
+    "brand:ar": "داسيا",
+    "brand:fr": "Dacia",
+    "brand:wikidata": "Q27460",
+    "name": "Dacia داسيا",
+    "name:ar": "داسيا",
+    "name:fr": "Dacia",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 3787104889,
+  "lat": 36.7594774,
+  "lon": 3.0622787,
+  "tags": {
+    "addr:housenumber": "13",
+    "name": "Kalmar vidange",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3795551863,
+  "lat": 36.7269233,
+  "lon": 3.1950972,
+  "tags": {
+    "name": "Service après vente Jak",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3803405003,
+  "lat": 36.7340054,
+  "lon": 3.0456717,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 3808794837,
+  "lat": 36.7279182,
+  "lon": 3.0493654,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station Service Les Vergers",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 3811146198,
+  "lat": 36.7240141,
+  "lon": 3.1531602,
+  "tags": {
+    "addr:street": "Avenue Bekri Bouguerra",
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station Service Cité La Radieuse",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "node",
+  "id": 3937845633,
+  "lat": 36.7391074,
+  "lon": 3.2352725,
+  "tags": {
+    "name": "Hamiz électricité Disel",
+    "opening_hours": "Mo-Su 08:00-18:00",
+    "phone": "0551174437",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3959087407,
+  "lat": 36.7568094,
+  "lon": 3.0641336,
+  "tags": {
+    "brand": "Renault",
+    "brand:wikidata": "Q6686",
+    "name": "Renault",
+    "name:ar": "رينو",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3959364773,
+  "lat": 36.7546695,
+  "lon": 3.2354622,
+  "tags": {
+    "name": "Ivico",
+    "name:fr": "Iveco",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 3985484256,
+  "lat": 36.7538801,
+  "lon": 3.2115589,
+  "tags": {
+    "name": "VEDIS",
+    "name:fr": "Vedis",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4028626115,
+  "lat": 36.7259605,
+  "lon": 3.1924334,
+  "tags": {
+    "brand": "Mercedes-Benz",
+    "brand:wikidata": "Q36008",
+    "name": "Mercedes-Benz",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4028626118,
+  "lat": 36.7259811,
+  "lon": 3.1923070,
+  "tags": {
+    "brand": "Renault",
+    "brand:wikidata": "Q6686",
+    "name": "Renault",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4028626122,
+  "lat": 36.7260035,
+  "lon": 3.1921700,
+  "tags": {
+    "brand": "Renault",
+    "brand:wikidata": "Q6686",
+    "name": "Renault",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4028626127,
+  "lat": 36.7260258,
+  "lon": 3.1920329,
+  "tags": {
+    "brand": "Peugeot",
+    "brand:wikidata": "Q6742",
+    "name": "Peugeot",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4028626134,
+  "lat": 36.7260502,
+  "lon": 3.1918834,
+  "tags": {
+    "brand": "Hyundai",
+    "brand:wikidata": "Q55931",
+    "name": "Hyundai",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4028626142,
+  "lat": 36.7260740,
+  "lon": 3.1917370,
+  "tags": {
+    "brand": "Ford",
+    "brand:wikidata": "Q44294",
+    "name": "Ford",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4028626151,
+  "lat": 36.7261054,
+  "lon": 3.1915444,
+  "tags": {
+    "brand": "Peugeot",
+    "brand:wikidata": "Q6742",
+    "name": "Peugeot",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4028626165,
+  "lat": 36.7261360,
+  "lon": 3.1913565,
+  "tags": {
+    "brand": "Citroën",
+    "brand:wikidata": "Q6746",
+    "name": "Citroën",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4028626178,
+  "lat": 36.7261629,
+  "lon": 3.1911916,
+  "tags": {
+    "brand": "Renault",
+    "brand:wikidata": "Q6686",
+    "name": "Renault",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4054836971,
+  "lat": 36.7362877,
+  "lon": 3.2302690,
+  "tags": {
+    "name": "Electricité Auto",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4069410331,
+  "lat": 36.7332939,
+  "lon": 3.2776656,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 4069996701,
+  "lat": 36.7291673,
+  "lon": 3.1381757,
+  "tags": {
+    "name": "Hund",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 4077759169,
+  "lat": 36.7400871,
+  "lon": 3.2346752,
+  "tags": {
+    "name": "Mécanicien auto",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4106250124,
+  "lat": 36.7395831,
+  "lon": 3.2342106,
+  "tags": {
+    "name": "Vidande",
+    "opening_hours": "Su-Fr 05:00-17:30",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4113838457,
+  "lat": 36.7641998,
+  "lon": 3.2484247,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 4113839920,
+  "lat": 36.7648040,
+  "lon": 3.2484566,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 4113839930,
+  "lat": 36.7615330,
+  "lon": 3.2482697,
+  "tags": {
+    "name": "Tourneur",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4118555084,
+  "lat": 36.7564441,
+  "lon": 3.2186754,
+  "tags": {
+    "name": "Lidovem",
+    "name:ar": "ليدوفم",
+    "name:fr": "Lidovem",
+    "operator": "ليدوفم",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4118555085,
+  "lat": 36.7547988,
+  "lon": 3.2189077,
+  "tags": {
+    "brand": "Peugeot",
+    "brand:ar": "بيجو",
+    "brand:fr": "Peugeot",
+    "brand:wikidata": "Q6742",
+    "brand:wikipedia": "fr:Peugeot",
+    "name": "Peugeot",
+    "name:ar": "بيجو",
+    "name:fr": "Peugeot",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 4118555989,
+  "lat": 36.7563842,
+  "lon": 3.2169525,
+  "tags": {
+    "brand": "فوتون",
+    "name": "Foton",
+    "name:ar": "فوتون",
+    "name:fr": "Foton",
+    "phone": "+213 21216040",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 4118555990,
+  "lat": 36.7545536,
+  "lon": 3.2129198,
+  "tags": {
+    "name": "Electricité auto",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4122910190,
+  "lat": 36.7360234,
+  "lon": 3.0966060,
+  "tags": {
+    "addr:city": "حسين داي",
+    "addr:city:ar": "حسين داي",
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 4146611131,
+  "lat": 36.7177019,
+  "lon": 3.2105971,
+  "tags": {
+    "name": "electricité auto",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4158106281,
+  "lat": 36.7194206,
+  "lon": 3.0887300,
+  "tags": {
+    "name": "Proglass pare-brise voiture",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4193285426,
+  "lat": 36.6598506,
+  "lon": 3.1456618,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "محطة الوقود بقاح",
+    "name:ar": "محطة الوقود بقاح",
+    "name:fr": "Naftal",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال"
+  }
+},
+{
+  "type": "node",
+  "id": 4202597862,
+  "lat": 36.6790080,
+  "lon": 3.1420007,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "طلحا",
+    "name:ar": "طلحا",
+    "name:fr": "Talha",
+    "name:kab": "Ṭelḥa",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "shop": "kiosk"
+  }
+},
+{
+  "type": "node",
+  "id": 4224113690,
+  "lat": 36.7324187,
+  "lon": 3.0739450,
+  "tags": {
+    "amenity": "car_wash",
+    "name": "Lavage auto Kouba ENS 2"
+  }
+},
+{
+  "type": "node",
+  "id": 4225839989,
+  "lat": 36.7323022,
+  "lon": 3.0750895,
+  "tags": {
+    "amenity": "car_wash",
+    "name": "Lavage Kouba ENS 1",
+    "opening_hours": "Mo-Su 10:00-20:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4231820196,
+  "lat": 36.7042402,
+  "lon": 3.0852633,
+  "tags": {
+    "amenity": "car_wash",
+    "name:fr": "lavage automobiles"
+  }
+},
+{
+  "type": "node",
+  "id": 4235305736,
+  "lat": 36.7371051,
+  "lon": 3.0985833,
+  "tags": {
+    "addr:city": "حسين داي",
+    "addr:city:ar": "حسين داي",
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 4235411213,
+  "lat": 36.7371392,
+  "lon": 3.0984526,
+  "tags": {
+    "addr:city": "حسين داي",
+    "addr:city:ar": "حسين داي",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 4246550468,
+  "lat": 36.7391011,
+  "lon": 3.2760178,
+  "tags": {
+    "amenity": "car_wash",
+    "name": "Lavage Auto"
+  }
+},
+{
+  "type": "node",
+  "id": 4254309593,
+  "lat": 36.7249610,
+  "lon": 3.0727118,
+  "tags": {
+    "addr:street": "Rue Sidi Garidi",
+    "amenity": "car_wash",
+    "name": "Lavage Auto Garidi",
+    "opening_hours": "Mo-Su 09:00-18:30"
+  }
+},
+{
+  "type": "node",
+  "id": 4254310100,
+  "lat": 36.7219606,
+  "lon": 3.0772899,
+  "tags": {
+    "addr:street": "Vers Kouba",
+    "amenity": "car_wash",
+    "name": "Lavage voyou (à éviter)"
+  }
+},
+{
+  "type": "node",
+  "id": 4254310101,
+  "lat": 36.7269973,
+  "lon": 3.0777923,
+  "tags": {
+    "addr:street": "Rue Général Nadjaat Slimane",
+    "amenity": "car_wash",
+    "name": "Lavage Auto Kouba"
+  }
+},
+{
+  "type": "node",
+  "id": 4254337798,
+  "lat": 36.7293277,
+  "lon": 3.0741623,
+  "tags": {
+    "addr:postcode": "16000",
+    "addr:street": "avenue Frères ABDESSLAMI",
+    "amenity": "car_wash",
+    "name": "Lavage Kouba",
+    "opening_hours": "Sa-Th 10:00-18:00; Fr 15:00-18:00",
+    "phone": "05 61341630"
+  }
+},
+{
+  "type": "node",
+  "id": 4312147744,
+  "lat": 36.7320664,
+  "lon": 3.0719135,
+  "tags": {
+    "name": "Autos occasion",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 4312147752,
+  "lat": 36.7532064,
+  "lon": 3.2203115,
+  "tags": {
+    "brand": "Nissan",
+    "brand:wikidata": "Q20165",
+    "name": "Nissan",
+    "name:fr": "Nissan",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 4312147753,
+  "lat": 36.7525131,
+  "lon": 3.2166905,
+  "tags": {
+    "name": "Novo Car",
+    "name:fr": "Novo Car",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 4312147755,
+  "lat": 36.7508586,
+  "lon": 3.2146238,
+  "tags": {
+    "name": "Vedis car",
+    "name:fr": "Vedis Car",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 4312147831,
+  "lat": 36.7475802,
+  "lon": 3.2187385,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 4332607705,
+  "lat": 36.7293570,
+  "lon": 3.1269633,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4355456591,
+  "lat": 36.7306608,
+  "lon": 3.1835084,
+  "tags": {
+    "brand": "Suzuki",
+    "brand:wikidata": "Q181642",
+    "name": "Suzuki car",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 4381258495,
+  "lat": 36.7596802,
+  "lon": 3.2251491,
+  "tags": {
+    "amenity": "car_wash",
+    "name": "LIFTING FAHD",
+    "name:fr": "LIFTING FAHD"
+  }
+},
+{
+  "type": "node",
+  "id": 4397487689,
+  "lat": 36.7325078,
+  "lon": 3.2418791,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4415335995,
+  "lat": 36.7139825,
+  "lon": 3.1248479,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 4419078393,
+  "lat": 36.7337688,
+  "lon": 3.1238299,
+  "tags": {
+    "name": "sovac volkswagen service",
+    "name:ar": "خدمة فولكسفاغن سوفاك",
+    "name:en": "sovac volkswagen service",
+    "phone": "06 60807315",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4458291688,
+  "lat": 36.7212484,
+  "lon": 3.1907479,
+  "tags": {
+    "amenity": "car_wash",
+    "name": "Lavage des voiture Enasser"
+  }
+},
+{
+  "type": "node",
+  "id": 4460822716,
+  "lat": 36.6706767,
+  "lon": 3.1696122,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 4485414129,
+  "lat": 36.7468431,
+  "lon": 3.0406018,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 4489115790,
+  "lat": 36.7116292,
+  "lon": 3.0920590,
+  "tags": {
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 4492572043,
+  "lat": 36.7251680,
+  "lon": 3.1917921,
+  "tags": {
+    "name": "Mécanique générale",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4492572044,
+  "lat": 36.7251564,
+  "lon": 3.1923684,
+  "tags": {
+    "name": "Mécanique générale",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4505173193,
+  "lat": 36.7339563,
+  "lon": 3.1790446,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 4511266991,
+  "lat": 36.7119036,
+  "lon": 3.0879102,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4511266992,
+  "lat": 36.7123896,
+  "lon": 3.0881008,
+  "tags": {
+    "amenity": "car_wash",
+    "name": "Lavage Auto",
+    "name:fr": "Lavage Auto"
+  }
+},
+{
+  "type": "node",
+  "id": 4513492489,
+  "lat": 36.7243523,
+  "lon": 3.0998093,
+  "tags": {
+    "addr:street": "Chemin Ben Omar",
+    "amenity": "car_wash",
+    "name": "Metro hai el badr",
+    "name:fr": "Metro hai el badr"
+  }
+},
+{
+  "type": "node",
+  "id": 4524437998,
+  "lat": 36.7291318,
+  "lon": 3.1882556,
+  "tags": {
+    "amenity": "compressed_air",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4536221870,
+  "lat": 36.7635613,
+  "lon": 3.0559042,
+  "tags": {
+    "name": "Réparateur de radiateur auto/moto",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4544633890,
+  "lat": 36.7034324,
+  "lon": 3.0776041,
+  "tags": {
+    "name": "Accessoires auto",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 4555504952,
+  "lat": 36.7123774,
+  "lon": 3.0879077,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4555506459,
+  "lat": 36.7122635,
+  "lon": 3.0879265,
+  "tags": {
+    "addr:housenumber": "10",
+    "addr:street": "Rue Hales Cité Djenane El Kares",
+    "name": "Electricien Automobile",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4555509619,
+  "lat": 36.7123516,
+  "lon": 3.0874169,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4555510708,
+  "lat": 36.7124140,
+  "lon": 3.0873726,
+  "tags": {
+    "name": "Réparation mécanique automobile",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4564222612,
+  "lat": 36.7649299,
+  "lon": 3.0442267,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4569606692,
+  "lat": 36.7121246,
+  "lon": 3.2165515,
+  "tags": {
+    "addr:street": "Lotissement Abdouni lot N°1",
+    "amenity": "car_wash",
+    "name": "Net Pressing Express la résidence",
+    "name:fr": "Net Pressing Express \" la résidence \"",
+    "opening_hours": "Sa-Th 08:00-19:00",
+    "phone": "0770305296"
+  }
+},
+{
+  "type": "node",
+  "id": 4623235991,
+  "lat": 36.7237755,
+  "lon": 3.0741644,
+  "tags": {
+    "addr:city": "Kouba",
+    "name": "Mécanique Express",
+    "name:ar": "طيب",
+    "name:fr": "Mécanique Express",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4624285699,
+  "lat": 36.7332434,
+  "lon": 3.1045023,
+  "tags": {
+    "name": "Clim Auto",
+    "name:fr": "Clim Auto",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 4624301389,
+  "lat": 36.7330240,
+  "lon": 3.1044973,
+  "tags": {
+    "name": "Pare-choc Carénage",
+    "name:fr": "Pare-choc Carénage",
+    "phone": "+213 553101379",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4624301489,
+  "lat": 36.7330761,
+  "lon": 3.1043944,
+  "tags": {
+    "name": "Scanner Auto",
+    "name:fr": "Scanner Auto",
+    "phone": "0773356248",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4624301889,
+  "lat": 36.7329800,
+  "lon": 3.1043255,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 4625180089,
+  "lat": 36.7473282,
+  "lon": 3.2866422,
+  "tags": {
+    "addr:street": "Vers Hraoua et Ain Taya Rouiba",
+    "name": "سبيدي الجزائر",
+    "name:ar": "سبيدي الجزائر",
+    "name:en": "Auto Speedy Algeria",
+    "name:fr": "Auto Speedy Algérie",
+    "opening_hours": "Sa-Th 08:00-18:00",
+    "phone": "0770352089",
+    "shop": "car_repair",
+    "website": "http://www.speedyalgerie.com"
+  }
+},
+{
+  "type": "node",
+  "id": 4635793189,
+  "lat": 36.7110145,
+  "lon": 3.0633987,
+  "tags": {
+    "name": "زونكة",
+    "name:ar": "زونكة",
+    "name:fr": "zonka",
+    "opening_hours": "Sa-Th 08:00-17:00",
+    "phone": "0556775297",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4672344289,
+  "lat": 36.6689238,
+  "lon": 3.1439570,
+  "tags": {
+    "addr:housenumber": "0554306688",
+    "name:fr": "Comfort auto",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 4674267289,
+  "lat": 36.7439747,
+  "lon": 3.1797531,
+  "tags": {
+    "name": "Fabrication de flexibles hydrauliques",
+    "name:ar": "Fabrication de flexibles hydrauliques",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4710124790,
+  "lat": 36.6989170,
+  "lon": 3.2750251,
+  "tags": {
+    "addr:street": "Rue ouled belhadi",
+    "amenity": "car_wash",
+    "name": "Ouled belhadi",
+    "name:fr": "Ouled belhadi"
+  }
+},
+{
+  "type": "node",
+  "id": 4729054007,
+  "lat": 36.7221572,
+  "lon": 3.0511697,
+  "tags": {
+    "addr:housenumber": "96",
+    "addr:postcode": "16000",
+    "addr:street": "Rue Frères Djilali",
+    "amenity": "car_wash",
+    "name": "lavage Bir Khadem",
+    "name:fr": "lavage Bir Khadem"
+  }
+},
+{
+  "type": "node",
+  "id": 4734326829,
+  "lat": 36.7021413,
+  "lon": 3.0801212,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 4749129921,
+  "lat": 36.7065404,
+  "lon": 3.1978621,
+  "tags": {
+    "addr:street": "oued Smar",
+    "internet_access": "wlan",
+    "name": "Hyundai motors algerie",
+    "name:ar": "هيونداي موتور الجزائر",
+    "name:en": "HMA",
+    "name:fr": "hyundai Motor algerie",
+    "opening_hours": "Mo-Su 09:00-17:00",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4753822821,
+  "lat": 36.7577024,
+  "lon": 3.2353965,
+  "tags": {
+    "addr:street": "Rue el Hamiz (artisanat), Alger",
+    "name": "Azzoug Glass",
+    "name:fr": "Azzoug Glass",
+    "phone": "+213557678262",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 4771869921,
+  "lat": 36.6801150,
+  "lon": 3.2582623,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 4786640230,
+  "lat": 36.7097168,
+  "lon": 3.0476812,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 4820486529,
+  "lat": 36.7210685,
+  "lon": 3.1897107,
+  "tags": {
+    "amenity": "car_wash",
+    "name": "الحاج",
+    "name:ar": "الحاج",
+    "name:fr": "Hadj"
+  }
+},
+{
+  "type": "node",
+  "id": 4852804050,
+  "lat": 36.6739314,
+  "lon": 3.0379056,
+  "tags": {
+    "addr:city": "Ouled Belhadj",
+    "addr:street": "Guechatella Fraction zoubiri",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4855428123,
+  "lat": 36.6643389,
+  "lon": 3.0950094,
+  "tags": {
+    "name:fr": "Clim auto",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 4855428124,
+  "lat": 36.6642705,
+  "lon": 3.0951029,
+  "tags": {
+    "name:fr": "Eléctristé auto",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 4855605123,
+  "lat": 36.6647709,
+  "lon": 3.0943598,
+  "tags": {
+    "name:fr": "Gaz clim auto",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 4860353222,
+  "lat": 36.7029412,
+  "lon": 3.1679392,
+  "tags": {
+    "addr:city": "وادي السمار",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4887721421,
+  "lat": 36.7233931,
+  "lon": 3.2082449,
+  "tags": {
+    "addr:city": "الدار البيضاء",
+    "addr:city:ar": "الدار البيضاء",
+    "amenity": "car_wash",
+    "language:ar": "main",
+    "name": "لوس",
+    "name:ar": "لوس",
+    "name:fr": "Laouas"
+  }
+},
+{
+  "type": "node",
+  "id": 4888258621,
+  "lat": 36.7277658,
+  "lon": 3.0747268,
+  "tags": {
+    "name": "Parallélisme/suspension Mhamdi (jolie-vue)",
+    "name:ar": "Parallélisme/suspension Mhamdi (jolie-vue)",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4891784385,
+  "lat": 36.7233282,
+  "lon": 3.1636782,
+  "tags": {
+    "name": "CARBON GREEN Decalaminage a l'Hydrogene",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4893934321,
+  "lat": 36.7347278,
+  "lon": 3.1057675,
+  "tags": {
+    "addr:street": "Rue Boudjemâa Moghni",
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 4943169221,
+  "lat": 36.7337475,
+  "lon": 3.1001491,
+  "tags": {
+    "addr:city": "حسين داي",
+    "addr:city:ar": "حسين داي",
+    "addr:street": "طريق فرنان حنافي",
+    "addr:street:ar": "طريق فرنان حنافي",
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Naftal",
+    "name:ar": "محطة خدمة البحر والشمس",
+    "name:fr": "Mer et Soleil",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال"
+  }
+},
+{
+  "type": "node",
+  "id": 4967233923,
+  "lat": 36.6591305,
+  "lon": 3.0980514,
+  "tags": {
+    "name": "قطع غيار السيارات",
+    "name:ar": "قطع غيار السيارات",
+    "name:fr": "Pièces d'automobiles",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 4996282247,
+  "lat": 36.7213190,
+  "lon": 3.1460935,
+  "tags": {
+    "name": "Dehairi",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5015352123,
+  "lat": 36.6754285,
+  "lon": 3.0955798,
+  "tags": {
+    "addr:street": "Rue Youcer Boubaya",
+    "name:fr": "MAJOR GRUE",
+    "phone": "0557819925",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5045437325,
+  "lat": 36.7150677,
+  "lon": 3.0560932,
+  "tags": {
+    "addr:housenumber": "55",
+    "addr:postcode": "16000",
+    "addr:street": "Rue Arab Sid Ahmed",
+    "amenity": "car_wash",
+    "internet_access": "wlan",
+    "name": "محطة غسل السيارات و ضبط العجلات ...",
+    "name:ar": "محطة غسل السيارات و ضبط العجلات ...",
+    "name:fr": "Station 7 lavage auto et vulganisateur",
+    "opening_hours": "Sa-Th 08:00-18:00",
+    "phone": "0771280882"
+  }
+},
+{
+  "type": "node",
+  "id": 5055789422,
+  "lat": 36.7352560,
+  "lon": 3.2365862,
+  "tags": {
+    "name": "Tolier",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5062266123,
+  "lat": 36.7340376,
+  "lon": 3.2396849,
+  "tags": {
+    "amenity": "car_wash",
+    "automated": "no",
+    "self_service": "only"
+  }
+},
+{
+  "type": "node",
+  "id": 5062347323,
+  "lat": 36.7340513,
+  "lon": 3.2397515,
+  "tags": {
+    "name:fr": "Scanner Volkswagen",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 5114641721,
+  "lat": 36.7507766,
+  "lon": 3.2143948,
+  "tags": {
+    "name": "KIA AL DJAZAIR Succursale",
+    "name:fr": "Kia El Djazaïr (Succursale)",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5130396821,
+  "lat": 36.7339421,
+  "lon": 3.1743342,
+  "tags": {
+    "brand": "Volkswagen",
+    "brand:wikidata": "Q246",
+    "name": "Volkswagen Audi Seat",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5130679560,
+  "lat": 36.7463691,
+  "lon": 3.0876207,
+  "tags": {
+    "brand": "Hyundai",
+    "brand:ar": "هيونداي",
+    "brand:wikidata": "Q55931",
+    "name": "Hyundai",
+    "name:ar": "هيونداي",
+    "name:fr": "Hyundai",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5176115221,
+  "lat": 36.7192706,
+  "lon": 3.2073400,
+  "tags": {
+    "brand": "Mitsubishi",
+    "brand:ar": "ميتسوبيشي",
+    "brand:fr": "Mitsubishi",
+    "brand:wikidata": "Q36033",
+    "brand:wikipedia": "fr:Mitsubishi Motors",
+    "brand:wikipedia:ar": "ميتسوبيشي موتورز",
+    "name": "Mitsubishi",
+    "name:ar": "ميتسوبيشي",
+    "name:fr": "Mitsubishi",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 5259928724,
+  "lat": 36.7023247,
+  "lon": 3.1957208,
+  "tags": {
+    "name": "الغزال غاز",
+    "name:ar": "الغزال غاز",
+    "name:en": "Sarl Ghazal GPL",
+    "name:fr": "Sarl Ghazal GPL",
+    "service:vehicle:lpg": "yes",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5260571224,
+  "lat": 36.7019189,
+  "lon": 3.1951249,
+  "tags": {
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 5289522397,
+  "lat": 36.7572986,
+  "lon": 3.2265117,
+  "tags": {
+    "name": "Donlop",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5327656824,
+  "lat": 36.6457132,
+  "lon": 3.2967555,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال"
+  }
+},
+{
+  "type": "node",
+  "id": 5370081798,
+  "lat": 36.7582974,
+  "lon": 3.0622158,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 5372324421,
+  "lat": 36.7241595,
+  "lon": 3.1835867,
+  "tags": {
+    "name:fr": "Entretien et reparation, Electricité, Programmation et réparation calculateur",
+    "phone": "0550593506",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5377126256,
+  "lat": 36.7550165,
+  "lon": 3.2242739,
+  "tags": {
+    "name": "Scanner auto",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5442551123,
+  "lat": 36.7438530,
+  "lon": 3.0939408,
+  "tags": {
+    "brand": "Renault",
+    "brand:ar": "رينو",
+    "brand:wikidata": "Q6686",
+    "name": "Renault",
+    "name:ar": "رينو",
+    "name:fr": "Renault",
+    "opening_hours": "24/7",
+    "operator": "Renault",
+    "shop": "car",
+    "website": "https://www.renault.dz/"
+  }
+},
+{
+  "type": "node",
+  "id": 5442554024,
+  "lat": 36.7435507,
+  "lon": 3.0942598,
+  "tags": {
+    "brand": "Renault",
+    "brand:ar": "رينو",
+    "brand:wikidata": "Q6686",
+    "name": "Renault",
+    "name:ar": "رينو",
+    "name:fr": "Renault",
+    "opening_hours": "Su-Th 09:30-16:30",
+    "operator": "Renault",
+    "shop": "car_repair",
+    "website": "https://www.renault.dz/"
+  }
+},
+{
+  "type": "node",
+  "id": 5443263621,
+  "lat": 36.7512341,
+  "lon": 3.0692740,
+  "tags": {
+    "name": "rezki mecano",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5448390149,
+  "lat": 36.7173706,
+  "lon": 3.0812359,
+  "tags": {
+    "name": "Vulcanisation",
+    "service:vehicle:tyres": "yes",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5464470486,
+  "lat": 36.7355632,
+  "lon": 3.2772980,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 5464938130,
+  "lat": 36.6962962,
+  "lon": 3.1767690,
+  "tags": {
+    "name": "Geely",
+    "name:ar": "جيلي",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5464938237,
+  "lat": 36.6811683,
+  "lon": 3.1907525,
+  "tags": {
+    "amenity": "car_wash",
+    "automated": "no",
+    "name:signed": "no",
+    "self_service": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5464938238,
+  "lat": 36.6783477,
+  "lon": 3.1923115,
+  "tags": {
+    "name": "Mm auto",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5464938520,
+  "lat": 36.6964091,
+  "lon": 3.1777303,
+  "tags": {
+    "name": "Hyundai",
+    "name:ar": "هيونداي",
+    "name:fr": "Hyundai",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5480873121,
+  "lat": 36.7193761,
+  "lon": 3.1059652,
+  "tags": {
+    "amenity": "car_wash",
+    "name:fr": "Lavage"
+  }
+},
+{
+  "type": "node",
+  "id": 5531759898,
+  "lat": 36.7185710,
+  "lon": 3.1428267,
+  "tags": {
+    "name": "Scanner auto chez mouhamed",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5531760214,
+  "lat": 36.6669900,
+  "lon": 3.1176333,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5531760215,
+  "lat": 36.6664166,
+  "lon": 3.1191669,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 5531760447,
+  "lat": 36.7431520,
+  "lon": 3.2105790,
+  "tags": {
+    "name": "Mahle",
+    "name:fr": "Mahle",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5550174905,
+  "lat": 36.7436627,
+  "lon": 3.2131540,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5564041719,
+  "lat": 36.7293634,
+  "lon": 3.2430566,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5572303521,
+  "lat": 36.7333548,
+  "lon": 3.1931185,
+  "tags": {
+    "name": "Moho mécanique",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5576555621,
+  "lat": 36.7539721,
+  "lon": 3.0633877,
+  "tags": {
+    "amenity": "car_wash",
+    "name": "ElHadj Nacer الحاج ناصر",
+    "name:ar": "الحاج ناصر",
+    "name:en": "ElHadj Nacer",
+    "name:fr": "El Hadj Nacer"
+  }
+},
+{
+  "type": "node",
+  "id": 5589462064,
+  "lat": 36.7572694,
+  "lon": 3.0632957,
+  "tags": {
+    "brand": "Renault رينو",
+    "brand:ar": "رينو",
+    "brand:fr": "Renault",
+    "brand:wikidata": "Q6686",
+    "name": "Renault رينو",
+    "name:ar": "رينو",
+    "name:fr": "Renault",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 5640124908,
+  "lat": 36.7519106,
+  "lon": 3.0485336,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال"
+  }
+},
+{
+  "type": "node",
+  "id": 5641635841,
+  "lat": 36.7436254,
+  "lon": 3.0961376,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "E.Leclerc",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q1273376",
+    "brand:wikipedia": "fr:Naftal",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station service Tripoli Hossein Dey",
+    "name:fr": "Station de service Naftal",
+    "opening_hours": "Mo-Su 07:00-19:00",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال"
+  }
+},
+{
+  "type": "node",
+  "id": 5641654528,
+  "lat": 36.7359891,
+  "lon": 3.0975182,
+  "tags": {
+    "addr:city": "حسين داي",
+    "addr:city:ar": "حسين داي",
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 5641664621,
+  "lat": 36.7365642,
+  "lon": 3.0979832,
+  "tags": {
+    "addr:city": "حسين داي",
+    "addr:city:ar": "حسين داي",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 5641664622,
+  "lat": 36.7405743,
+  "lon": 3.0896072,
+  "tags": {
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 5652229326,
+  "lat": 36.7599054,
+  "lon": 3.0560175,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station-Service Naftal 1er Mai",
+    "name:ar": "نفطال قاعة العرض 1 ماي",
+    "name:fr": "Station-Service Naftal 1er Mai",
+    "not:brand:wikidata": "Q1273376",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:fr": "Naftal",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال"
+  }
+},
+{
+  "type": "node",
+  "id": 5759122029,
+  "lat": 36.7365547,
+  "lon": 3.1818451,
+  "tags": {
+    "name:fr": "tunning",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 5779544755,
+  "lat": 36.7248393,
+  "lon": 3.0992196,
+  "tags": {
+    "name": "عجلات السيارات",
+    "name:ar": "عجلات السيارات",
+    "name:fr": "Pneus auto",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5796167654,
+  "lat": 36.7320775,
+  "lon": 3.1379639,
+  "tags": {
+    "addr:street": "Rue de Biskra",
+    "name:en": "scanner Auto VAG (VOLKSWAGEN,SEAT,SKODA,AUDI,PORSCHE..)",
+    "name:fr": "Scanner Auto VAG (VOLKSWAGEN,SEAT,SKODA,AUDI,PORSCHE..)",
+    "opening_hours": "24/7",
+    "phone": "+213 778771220",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5799764354,
+  "lat": 36.6625369,
+  "lon": 3.0945027,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5806747977,
+  "lat": 36.7431768,
+  "lon": 3.1922989,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5815261622,
+  "lat": 36.7141631,
+  "lon": 3.1241672,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 5826992189,
+  "lat": 36.7127773,
+  "lon": 3.0869403,
+  "tags": {
+    "addr:city": "القبة",
+    "addr:city:ar": "القبة",
+    "alt_name": "عين النعجة",
+    "alt_name:ar": "عين النعجة",
+    "name": "موتريو",
+    "name:ar": "موتريو",
+    "name:en": "MOTRIO",
+    "name:fr": "MOTRIO",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5841486685,
+  "lat": 36.7244285,
+  "lon": 3.0825133,
+  "tags": {
+    "name": "ميكانيكي مرسيدس مراد",
+    "name:ar": "ميكانيكي مرسيدس مراد",
+    "name:en": "Mechanic mercedes-benz Mourad",
+    "name:fr": "Mecanicien mercedes-benz Mourad",
+    "opening_hours": "Su-Th 09:00-18:00",
+    "phone": "0552215516",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 5841486686,
+  "lat": 36.7231797,
+  "lon": 3.0778561,
+  "tags": {
+    "name": "ميكانيكي مرسيدس مراد",
+    "name:ar": "ميكانيكي مرسيدس مراد",
+    "name:en": "Machanic mercedes-benz Mourad",
+    "name:fr": "Mecanicien mercedes-benz Mourad",
+    "opening_hours": "Su-Th 09:00-18:00",
+    "phone": "0552215516",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 5859210250,
+  "lat": 36.7503144,
+  "lon": 3.1987521,
+  "tags": {
+    "name": "À réparation monter glace poireaux volant de voiture",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5922916501,
+  "lat": 36.7372595,
+  "lon": 3.1788672,
+  "tags": {
+    "name": "Fourniture pièces automobiles Peugeot",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 5961186591,
+  "lat": 36.7402020,
+  "lon": 3.1041619,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "language:ar": "main",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال"
+  }
+},
+{
+  "type": "node",
+  "id": 5998886187,
+  "lat": 36.6965970,
+  "lon": 3.0722028,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 6032894687,
+  "lat": 36.6549288,
+  "lon": 3.1469569,
+  "tags": {
+    "addr:street": "Vers Les Eucalyptus",
+    "name": "محل بيع بطاريات السيارات",
+    "name:ar": "محل بيع بطاريات السيارات",
+    "name:en": "Batteries Store",
+    "name:fr": "Magasin de batteries",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 6044365859,
+  "lat": 36.6626082,
+  "lon": 3.1455385,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 6046191426,
+  "lat": 36.7551406,
+  "lon": 3.2244331,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 6046191427,
+  "lat": 36.7558669,
+  "lon": 3.2261154,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 6048761985,
+  "lat": 36.6531363,
+  "lon": 3.1466279,
+  "tags": {
+    "addr:city": "الكاليتوس",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 6055553224,
+  "lat": 36.7260136,
+  "lon": 3.1497602,
+  "tags": {
+    "name": "NAFTAL GPL",
+    "name:ar": "غاز نفطي مسال نفطال",
+    "operator": "نفطال",
+    "service:vehicle:lpg": "yes",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 6061074053,
+  "lat": 36.7270236,
+  "lon": 3.1833609,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 6061074508,
+  "lat": 36.7444536,
+  "lon": 3.1963423,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 6061074509,
+  "lat": 36.7451129,
+  "lon": 3.1972274,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 6069985846,
+  "lat": 36.7340918,
+  "lon": 3.0393281,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 6083107847,
+  "lat": 36.7290022,
+  "lon": 3.1989154,
+  "tags": {
+    "name": "Tata",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 6083110290,
+  "lat": 36.7292808,
+  "lon": 3.1986931,
+  "tags": {
+    "name": "Ford",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 6083110291,
+  "lat": 36.7288337,
+  "lon": 3.1986719,
+  "tags": {
+    "name": "Daewoo",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 6425499585,
+  "lat": 36.7453381,
+  "lon": 3.1793592,
+  "tags": {
+    "name": "ميكانيك فولكس فاغون",
+    "name:ar": "ميكانيك فولكس فاغون",
+    "name:fr": "Mecanicien scanner Volkswagon s",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 6425499586,
+  "lat": 36.7453738,
+  "lon": 3.1794796,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 6437950368,
+  "lat": 36.7167818,
+  "lon": 3.2245293,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 6437952262,
+  "lat": 36.7165946,
+  "lon": 3.2246409,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 6547160993,
+  "lat": 36.7335252,
+  "lon": 3.1938142,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 6673631989,
+  "lat": 36.7635275,
+  "lon": 3.0469791,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fuel:lpg": "yes",
+    "language:ar": "main",
+    "name": "محطة نفطال",
+    "name:ar": "محطة نفطال",
+    "name:fr": "Station naftal",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال"
+  }
+},
+{
+  "type": "node",
+  "id": 6759100256,
+  "lat": 36.6745077,
+  "lon": 3.1424914,
+  "tags": {
+    "name": "EURL GHAZMO GPLc",
+    "service:vehicle:lpg": "yes",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 6759143968,
+  "lat": 36.7454144,
+  "lon": 3.0894832,
+  "tags": {
+    "name": "GHAZEL SARL (DERBAL & ARRACHICHE)",
+    "service:vehicle:lpg": "yes",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 6767265255,
+  "lat": 36.7394333,
+  "lon": 3.1868216,
+  "tags": {
+    "fixme": "service = GPL",
+    "name": "GPL C SAHEL",
+    "phone": "0550 51 33 17",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 6767282628,
+  "lat": 36.6597674,
+  "lon": 3.1427090,
+  "tags": {
+    "name": "ENV ECO",
+    "phone": "0661604808",
+    "service:vehicle:lpg": "yes",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 6860307896,
+  "lat": 36.7407081,
+  "lon": 3.2235443,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 6876155559,
+  "lat": 36.7111041,
+  "lon": 3.1620294,
+  "tags": {
+    "description": "Lavage Automobiles",
+    "name": "Lavage Auto",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 6876295690,
+  "lat": 36.7008668,
+  "lon": 3.1682269,
+  "tags": {
+    "description": "Garage Mécanique Automobile",
+    "name": "Garage Mécanique Automobile",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 6909385581,
+  "lat": 36.7172815,
+  "lon": 3.1438362,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 6909386881,
+  "lat": 36.7479584,
+  "lon": 3.1968643,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 6909403734,
+  "lat": 36.7349649,
+  "lon": 3.1965157,
+  "tags": {
+    "brand": "Hyundai",
+    "brand:wikidata": "Q55931",
+    "name": "Hyundai",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 7061144786,
+  "lat": 36.6909660,
+  "lon": 3.0807372,
+  "tags": {
+    "name": "Agent Renault SOCAD AUTO",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 7086756685,
+  "lat": 36.7340148,
+  "lon": 3.1816650,
+  "tags": {
+    "addr:street": "Rue Nacib Abboud",
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 7263943126,
+  "lat": 36.6499454,
+  "lon": 3.0842599,
+  "tags": {
+    "name": "SARL SOLUTION GPL",
+    "phone": "0554900995",
+    "service:vehicle:lpg": "yes",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 7263966438,
+  "lat": 36.6647374,
+  "lon": 3.1991957,
+  "tags": {
+    "name": "SERVICE GPLC",
+    "phone": "+213666828025",
+    "service:vehicle:lpg": "yes",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 7418698623,
+  "lat": 36.7185307,
+  "lon": 3.1232296,
+  "tags": {
+    "amenity": "car_wash",
+    "name": "station de lavage de vehicule",
+    "operator": "brahim"
+  }
+},
+{
+  "type": "node",
+  "id": 7840347296,
+  "lat": 36.7455534,
+  "lon": 3.0982603,
+  "tags": {
+    "amenity": "car_wash",
+    "name": "Car wash"
+  }
+},
+{
+  "type": "node",
+  "id": 8087847353,
+  "lat": 36.7093093,
+  "lon": 3.1556362,
+  "tags": {
+    "shop": "car_repair",
+    "source": "superadlen"
+  }
+},
+{
+  "type": "node",
+  "id": 8087863790,
+  "lat": 36.7079569,
+  "lon": 3.1566674,
+  "tags": {
+    "shop": "car_repair",
+    "source": "superadlen"
+  }
+},
+{
+  "type": "node",
+  "id": 8824621417,
+  "lat": 36.6558766,
+  "lon": 3.1500520,
+  "tags": {
+    "addr:street": "N61, Les Eucalyptus, Algeria",
+    "name": "نحب بيع و تغيير عجلات و إطارات السيارات",
+    "name:en": "Tire Shop",
+    "name:fr": "Service pneumatique boulemia vente pneus équilibrage parallélisme",
+    "opening_hours": "Sa-Th 08:30-18:00",
+    "phone": "+213 555 53 30 21",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 9895596820,
+  "lat": 36.6599395,
+  "lon": 3.1548734,
+  "tags": {
+    "amenity": "car_wash",
+    "name": "غسيل السيارات",
+    "name:en": "Car Wash",
+    "name:fr": "Lavage Auto"
+  }
+},
+{
+  "type": "node",
+  "id": 10113918117,
+  "lat": 36.6704861,
+  "lon": 3.1097291,
+  "tags": {
+    "name": "scanner auto chez yacoub",
+    "phone": "0553446036",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 10114457022,
+  "lat": 36.6776235,
+  "lon": 3.1923049,
+  "tags": {
+    "name": "الوحدة الافريقية لتصليح علبة السرعات",
+    "name:fr": "Unité Africaine Réparation Boîtes de Vitesses",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 10114462090,
+  "lat": 36.6608557,
+  "lon": 3.2016642,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 10127888017,
+  "lat": 36.7021877,
+  "lon": 3.0801682,
+  "tags": {
+    "name:fr": "Tolier Rabah",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 10554286509,
+  "lat": 36.7376900,
+  "lon": 3.1927084,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 10918001071,
+  "lat": 36.7634259,
+  "lon": 3.2344458,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 10978597221,
+  "lat": 36.7217432,
+  "lon": 3.1120483,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 11253270792,
+  "lat": 36.7346660,
+  "lon": 3.1971583,
+  "tags": {
+    "addr:city": "Bab Ezzouar ⴱⴰⴱ ⵣⵡⴰⵔ باب الزوار",
+    "addr:street": "Bab Ezzouar",
+    "name": "SAV Kaïdi - Bab Ezzouar",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 11302440068,
+  "lat": 36.7249907,
+  "lon": 3.0861222,
+  "tags": {
+    "name": "Scanner vidange SMJ",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 11381529374,
+  "lat": 36.7191070,
+  "lon": 3.1242723,
+  "tags": {
+    "name": "Mécanicien à ciel ouvert el carré",
+    "operator": "el carré",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 11660172521,
+  "lat": 36.7204798,
+  "lon": 3.1265234,
+  "tags": {
+    "name": "Reparation de Véhicules",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 11660194613,
+  "lat": 36.7204424,
+  "lon": 3.1261794,
+  "tags": {
+    "name": "Reparation de Véhicules",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 12367743177,
+  "lat": 36.7137381,
+  "lon": 3.0921395,
+  "tags": {
+    "amenity": "car_wash"
+  }
+},
+{
+  "type": "node",
+  "id": 12407897116,
+  "lat": 36.7220725,
+  "lon": 3.1649407,
+  "tags": {
+    "name": "Rs tronic dz",
+    "second_hand": "only",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 12407897117,
+  "lat": 36.7240129,
+  "lon": 3.1661513,
+  "tags": {
+    "name": "قطاع الغيار السيارات ولواحقها",
+    "name:fr": "Pièces Détachées Automobiles et Accessoires",
+    "second_hand": "only",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 12458934302,
+  "lat": 36.7254508,
+  "lon": 3.1814821,
+  "tags": {
+    "amenity": "fuel",
+    "name:ar": "محطة الوقود",
+    "name:en": "GAS STATION"
+  }
+},
+{
+  "type": "node",
+  "id": 12585182135,
+  "lat": 36.7640843,
+  "lon": 3.2555753,
+  "tags": {
+    "name": "Réparation des pneus équilibrage",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 12585199875,
+  "lat": 36.7643788,
+  "lon": 3.2555944,
+  "tags": {
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 13075747701,
+  "lat": 36.6924858,
+  "lon": 3.0312077,
+  "tags": {
+    "name": "بيع وتصليحالدراجات النارية والهوائية ولوازمها",
+    "name:fr": "Vente et Réparation Motos et Vélos",
+    "shop": "motorcycle_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 13161591912,
+  "lat": 36.7390569,
+  "lon": 3.2037662,
+  "tags": {
+    "second_hand": "only",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 13235100101,
+  "lat": 36.7045589,
+  "lon": 3.0803230,
+  "tags": {
+    "name": "أصلح الدرجة - réparation vélo, moto...",
+    "name:fr": "Réparation de vélos et motos",
+    "shop": "motorcycle_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 13329534501,
+  "lat": 36.6926139,
+  "lon": 3.0576019,
+  "tags": {
+    "email": "contact@mtc-man.com",
+    "name": "مغرب تروك كومباني  (مان الجزائر)",
+    "name:en": "Maghreb Truck Company Spa (MAN Algeria)",
+    "name:fr": "Maghreb Truck Company Spa (MAN Algerie)",
+    "opening_hours": "Sa-We 08:00-16:30; Fr 08:00-12:45",
+    "shop": "car",
+    "website": "http://mtc-man.com"
+  }
+},
+{
+  "type": "way",
+  "id": 39610896,
+  "center": {
+    "lat": 36.7357715,
+    "lon": 3.1212959
+  },
+  "tags": {
+    "name": "Chevrolet",
+    "shop": "car"
+  }
+},
+{
+  "type": "way",
+  "id": 82571741,
+  "center": {
+    "lat": 36.7357455,
+    "lon": 3.0648555
+  },
+  "tags": {
+    "brand": "Renault;Dacia",
+    "landuse": "retail",
+    "name": "Renault Dacia",
+    "name:ar": "رينو داسيا",
+    "shop": "car"
+  }
+},
+{
+  "type": "way",
+  "id": 195990174,
+  "center": {
+    "lat": 36.7283254,
+    "lon": 3.1940756
+  },
+  "tags": {
+    "addr:city": "Alger",
+    "addr:postcode": "16000",
+    "addr:street": "Cité Sidi M'hamed, Bab Ezzouar",
+    "landuse": "retail",
+    "name": "DIAMAL - KSAR EZZOUAR",
+    "shop": "car",
+    "source": "Algerie Mapper Team (Superadlen)"
+  }
+},
+{
+  "type": "way",
+  "id": 195991411,
+  "center": {
+    "lat": 36.7296517,
+    "lon": 3.1904048
+  },
+  "tags": {
+    "brand": "Ford",
+    "brand:wikidata": "Q44294",
+    "name": "Elsecom Motors Ford",
+    "shop": "car"
+  }
+},
+{
+  "type": "way",
+  "id": 224275230,
+  "center": {
+    "lat": 36.7304393,
+    "lon": 3.1822156
+  },
+  "tags": {
+    "addr:city": "Bab Ezzouar",
+    "brand": "Suzuki",
+    "brand:wikidata": "Q181642",
+    "landuse": "retail",
+    "name": "Elsecom (Suzuki-Maruti)",
+    "shop": "car"
+  }
+},
+{
+  "type": "way",
+  "id": 226742769,
+  "center": {
+    "lat": 36.7245430,
+    "lon": 3.1988105
+  },
+  "tags": {
+    "addr:city": "Dar El Beida",
+    "addr:street": "Route de l'aéroport طريق المطار",
+    "name": "Falcon Motors",
+    "phone": "+213 21 75 34 49",
+    "shop": "car",
+    "website": "https://falcon-motors.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 241176577,
+  "center": {
+    "lat": 36.7220985,
+    "lon": 3.1203602
+  },
+  "tags": {
+    "addr:city": "Bourouba",
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Eucalyptus",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "way",
+  "id": 241181652,
+  "center": {
+    "lat": 36.7085804,
+    "lon": 3.1129916
+  },
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Bourouba",
+    "name:ar": "بوروبة",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "way",
+  "id": 241183051,
+  "center": {
+    "lat": 36.7211674,
+    "lon": 3.1333303
+  },
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "way",
+  "id": 241184315,
+  "center": {
+    "lat": 36.7253741,
+    "lon": 3.1365372
+  },
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "way",
+  "id": 241634294,
+  "center": {
+    "lat": 36.6968023,
+    "lon": 3.1882255
+  },
+  "tags": {
+    "addr:city": "وادي السمار",
+    "brand": "رينو",
+    "name": "رينو وادي السمار",
+    "name:ar": "رينو وادي السمار",
+    "name:fr": "Renault Ouad Semar",
+    "operator": "مجموعة رينو",
+    "shop": "car"
+  }
+},
+{
+  "type": "way",
+  "id": 251247179,
+  "center": {
+    "lat": 36.7232740,
+    "lon": 3.1247696
+  },
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station service Djenan Mabrouk",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "way",
+  "id": 261967563,
+  "center": {
+    "lat": 36.6960560,
+    "lon": 3.1850957
+  },
+  "tags": {
+    "amenity": "car_wash",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 261967564,
+  "center": {
+    "lat": 36.6958414,
+    "lon": 3.1848358
+  },
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "building": "yes",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station Service",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "way",
+  "id": 293051666,
+  "center": {
+    "lat": 36.7278038,
+    "lon": 3.1947763
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Chevrolet",
+    "shop": "car",
+    "source": "Fb: OpenStreetMap Algeria"
+  }
+},
+{
+  "type": "way",
+  "id": 297094076,
+  "center": {
+    "lat": 36.7505741,
+    "lon": 3.2138676
+  },
+  "tags": {
+    "brand": "Citroën",
+    "name": "Citroën",
+    "name:fr": "Citroën",
+    "shop": "car"
+  }
+},
+{
+  "type": "way",
+  "id": 298736277,
+  "center": {
+    "lat": 36.7135233,
+    "lon": 3.0407514
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Hyundai",
+    "shop": "car"
+  }
+},
+{
+  "type": "way",
+  "id": 298736290,
+  "center": {
+    "lat": 36.7142741,
+    "lon": 3.0407768
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Peugeot",
+    "shop": "car"
+  }
+},
+{
+  "type": "way",
+  "id": 299591946,
+  "center": {
+    "lat": 36.6945617,
+    "lon": 3.1568894
+  },
+  "tags": {
+    "addr:city": "الكليتوس",
+    "addr:city:ar": "الكليتوس",
+    "brand": "بيجو",
+    "brand:ar": "بيجو",
+    "brand:wikidata": "Q6742",
+    "brand:wikipedia": "ar:بيجو",
+    "building": "yes",
+    "name": "بيجو وادي السمار",
+    "name:ar": "بيجو وادي السمار",
+    "name:fr": "Peugeot Oued Smar",
+    "shop": "car"
+  }
+},
+{
+  "type": "way",
+  "id": 304148833,
+  "center": {
+    "lat": 36.7456317,
+    "lon": 3.0977717
+  },
+  "tags": {
+    "amenity": "fuel",
+    "brand": "E.Leclerc",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q1273376",
+    "brand:wikipedia": "fr:Naftal",
+    "building": "roof",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_100": "no",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Station service Kharouba 2",
+    "opening_hours": "24/7",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370",
+    "shop": "kiosk",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 325588131,
+  "center": {
+    "lat": 36.7131162,
+    "lon": 3.2087525
+  },
+  "tags": {
+    "addr:city": "الدار البيضاء",
+    "building": "yes",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "way",
+  "id": 330776498,
+  "center": {
+    "lat": 36.7279445,
+    "lon": 3.1919264
+  },
+  "tags": {
+    "building": "yes",
+    "name": "GLOBAL MOTORS INDUSTRIES - Succursale",
+    "name:fr": "GLOBAL MOTORS INDUSTRIES - Succursale",
+    "shop": "car",
+    "source": "Fb: OpenStreetMap Algeria",
+    "website": "http://www.chevrolet-algerie.com"
+  }
+},
+{
+  "type": "way",
+  "id": 350931857,
+  "center": {
+    "lat": 36.7252363,
+    "lon": 3.2151215
+  },
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "building": "roof",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Bab Echerk",
+    "name:ar": "باب الشرق",
+    "name:fr": "Bab Ech-Chark",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "way",
+  "id": 364692363,
+  "center": {
+    "lat": 36.6724688,
+    "lon": 3.0876387
+  },
+  "tags": {
+    "addr:city": "براقي",
+    "addr:city:ar": "براقي",
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "نفطال براقي 2",
+    "name:ar": "نفطال براقي 2",
+    "name:fr": "Naftal",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "toilets": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 373695006,
+  "center": {
+    "lat": 36.7257366,
+    "lon": 3.0454739
+  },
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Les Vergers",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "way",
+  "id": 375389288,
+  "center": {
+    "lat": 36.7473891,
+    "lon": 3.0852400
+  },
+  "tags": {
+    "brand": "Hyundai",
+    "brand:wikidata": "Q55931",
+    "building": "yes",
+    "name": "Hyundai",
+    "shop": "car"
+  }
+},
+{
+  "type": "way",
+  "id": 391353063,
+  "center": {
+    "lat": 36.7553617,
+    "lon": 3.2221331
+  },
+  "tags": {
+    "name": "BYB",
+    "name:fr": "BYB",
+    "shop": "car"
+  }
+},
+{
+  "type": "way",
+  "id": 397530478,
+  "center": {
+    "lat": 36.7476373,
+    "lon": 3.0588993
+  },
+  "tags": {
+    "brand": "Peugeot",
+    "brand:ar": "بيجو",
+    "brand:fr": "Peugeot",
+    "brand:wikidata": "Q6742",
+    "brand:wikipedia": "fr:Peugeot",
+    "name": "Peugeot",
+    "name:ar": "بيجو",
+    "name:fr": "Peugeot",
+    "operator": "Peugeot",
+    "operator:ar": "بيجو",
+    "operator:fr": "Peugeot",
+    "operator:wikidata": "Q6742",
+    "operator:wikipedia": "fr:Peugeot",
+    "shop": "car"
+  }
+},
+{
+  "type": "way",
+  "id": 404371248,
+  "center": {
+    "lat": 36.7248830,
+    "lon": 3.1990074
+  },
+  "tags": {
+    "brand": "Mitsubishi",
+    "building": "yes",
+    "name": "Mitsubishi",
+    "name:ar": "Mitsubishi beb ezzouar",
+    "shop": "car",
+    "source": "Fb: OpenStreetMap Algeria"
+  }
+},
+{
+  "type": "way",
+  "id": 416465254,
+  "center": {
+    "lat": 36.7361886,
+    "lon": 3.1166067
+  },
+  "tags": {
+    "addr:street": "Avenue de Tripoli",
+    "name": "Marque Chery",
+    "name:ar": "علامة شيري",
+    "shop": "car"
+  }
+},
+{
+  "type": "way",
+  "id": 420320962,
+  "center": {
+    "lat": 36.6786460,
+    "lon": 3.1418641
+  },
+  "tags": {
+    "brand": "Peugeot",
+    "building": "yes",
+    "name": "Peugeot TALHA",
+    "name:fr": "Peugeot TALHA",
+    "opening_hours": "Sa-Th 08:00-17:00",
+    "shop": "car"
+  }
+},
+{
+  "type": "way",
+  "id": 438662132,
+  "center": {
+    "lat": 36.7402476,
+    "lon": 3.0956572
+  },
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال"
+  }
+},
+{
+  "type": "way",
+  "id": 458062738,
+  "center": {
+    "lat": 36.7180281,
+    "lon": 3.2975230
+  },
+  "tags": {
+    "building": "retail",
+    "name": "Foton",
+    "name:fr": "Foton",
+    "shop": "car"
+  }
+},
+{
+  "type": "way",
+  "id": 750117255,
+  "center": {
+    "lat": 36.7333819,
+    "lon": 3.0652805
+  },
+  "tags": {
+    "addr:city": "القبة",
+    "amenity": "car_wash",
+    "building": "commercial"
+  }
+},
+{
+  "type": "way",
+  "id": 986596727,
+  "center": {
+    "lat": 36.7182170,
+    "lon": 3.0333553
+  },
+  "tags": {
+    "amenity": "car_wash",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 994888832,
+  "center": {
+    "lat": 36.6527242,
+    "lon": 3.2717219
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Nouri Mécanique نوري ميكانيك",
+    "name:ar": "نوري ميكانيك",
+    "name:en": "Mechanic Nouri",
+    "name:fr": "Nouri Mécanique",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "way",
+  "id": 1171600920,
+  "center": {
+    "lat": 36.7084404,
+    "lon": 3.2679878
+  },
+  "tags": {
+    "addr:city": "الرويبة",
+    "addr:street": "Autoroute Est-Ouest الطريق السيار شرق-غرب",
+    "building": "yes",
+    "name": "خدمة ما بعد البيع هايما (أقبو أوتو)",
+    "name:ar": "خدمة ما بعد البيع هايما (أقبو أوتو)",
+    "name:en": "Akbou Auto Haima",
+    "name:fr": "Service après vente Akbou Auto",
+    "opening_hours": "Su-Th 09:00-17:00",
+    "shop": "car_repair",
+    "source": "FB: Algerie Mapper Team : (Superadlen)"
+  }
+},
+{
+  "type": "way",
+  "id": 1171831222,
+  "center": {
+    "lat": 36.7398302,
+    "lon": 3.0429328
+  },
+  "tags": {
+    "addr:street": "Chemin Sidi Yahia",
+    "amenity": "car_wash",
+    "building": "yes",
+    "name": "Sarl VAMAG",
+    "name:fr": "Sarl VAMAG",
+    "opening_hours": "Su-Th 08:30-16:30",
+    "source": "FB: Algerie Mapper Team : (Superadlen)"
+  }
+},
+{
+  "type": "way",
+  "id": 1171835922,
+  "center": {
+    "lat": 36.7292579,
+    "lon": 3.1375759
+  },
+  "tags": {
+    "addr:city": "الحراش",
+    "building": "yes",
+    "shop": "car_repair",
+    "source": "FB: Algerie Mapper Team : (Superadlen)"
+  }
+},
+{
+  "type": "way",
+  "id": 1171988267,
+  "center": {
+    "lat": 36.7018898,
+    "lon": 3.2835874
+  },
+  "tags": {
+    "addr:street": "Rue ouled el aid",
+    "amenity": "car_wash",
+    "building": "yes",
+    "name": "Rue ouled el aid",
+    "name:fr": "Rue ouled el aid",
+    "source": "Superadlen"
+  }
+},
+{
+  "type": "way",
+  "id": 1172009974,
+  "center": {
+    "lat": 36.7225933,
+    "lon": 3.0459814
+  },
+  "tags": {
+    "addr:city": "بئر خادم",
+    "amenity": "car_wash",
+    "building": "yes",
+    "source": "Algerie Mapper Team (Superadlen)"
+  }
+},
+{
+  "type": "way",
+  "id": 1172024107,
+  "center": {
+    "lat": 36.7185889,
+    "lon": 3.0487691
+  },
+  "tags": {
+    "addr:street": "9, rue Kettou Mahfoud,",
+    "building": "yes",
+    "name": "NAKIB GPL EURL",
+    "service:vehicle:lpg": "yes",
+    "shop": "car_repair",
+    "source": "Superadlen"
+  }
+},
+{
+  "type": "way",
+  "id": 1172143857,
+  "center": {
+    "lat": 36.6615904,
+    "lon": 3.1458398
+  },
+  "tags": {
+    "addr:city": "الكاليتوس",
+    "building": "yes",
+    "shop": "car_repair",
+    "source": "Superadlen"
+  }
+},
+{
+  "type": "way",
+  "id": 1172792071,
+  "center": {
+    "lat": 36.7222888,
+    "lon": 3.2088912
+  },
+  "tags": {
+    "addr:city": "الدار البيضاء",
+    "addr:city:ar": "الدار البيضاء",
+    "addr:housename": "Casa Paint",
+    "addr:housename:ar": "كازا بينت",
+    "addr:housenumber": "26",
+    "brand": "Duxone Roberlo",
+    "brand:ar": "دكسون روبرلو",
+    "building": "yes",
+    "email": "Casapaint.dz@gmail.com",
+    "language:ar": "main",
+    "name": "Casa Paint",
+    "name:ar": "كازا بينت",
+    "name:fr": "Casa Paint",
+    "opening_hours": "Sa-We 09:00-16:30",
+    "operator": "Casa Paint",
+    "operator:ar": "كازا بينت",
+    "payment:cash": "yes",
+    "phone": "0770650550",
+    "shop": "car_repair",
+    "source": "Algerie Mapper Team (Superadlen)"
+  }
+},
+{
+  "type": "way",
+  "id": 1172801193,
+  "center": {
+    "lat": 36.7292205,
+    "lon": 3.0797724
+  },
+  "tags": {
+    "addr:postcode": "16050",
+    "addr:street": "Avenue des Frères Abdeslami",
+    "amenity": "fuel",
+    "brand": "Naftal",
+    "brand:ar": "نفطال",
+    "brand:fr": "Naftal",
+    "brand:website": "https://www.naftal.dz/fr/",
+    "brand:wikidata": "Q3335043",
+    "brand:wikipedia": "fr:Naftal",
+    "building": "yes",
+    "fax": "+21321381919",
+    "fuel:1_25": "no",
+    "fuel:diesel": "yes",
+    "fuel:lpg": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "no",
+    "language:ar": "main",
+    "name": "Jolie Vue",
+    "name:ar": "المنظر الجميل",
+    "name:fr": "Station Bâtiment Blanc",
+    "operator": "نفطال",
+    "operator:ar": "نفطال",
+    "operator:wikidata": "Q3335043",
+    "operator:wikipedia": "ar:نفطال",
+    "phone": "+21321383370"
+  }
+},
+{
+  "type": "way",
+  "id": 1172806272,
+  "center": {
+    "lat": 36.6748344,
+    "lon": 3.0363750
+  },
+  "tags": {
+    "addr:city": "Ouled Belhadj",
+    "addr:street": "Guechatella Rue zobiri",
+    "amenity": "car_wash",
+    "building": "yes",
+    "source": "Algerie Mapper Team (Superadlen)"
+  }
+},
+{
+  "type": "way",
+  "id": 1173900347,
+  "center": {
+    "lat": 36.7356312,
+    "lon": 3.0624456
+  },
+  "tags": {
+    "addr:housenumber": "79",
+    "addr:postcode": "16005",
+    "addr:street": "Rue Fabri MARCELLO, Bir Miurad Raïs, Alger",
+    "building": "yes",
+    "email": "vamag.sav@gmail.com",
+    "name": "VAMAG SAV",
+    "opening_hours": "Su-Th 09:00-16:30",
+    "phone": "0560604801",
+    "shop": "car",
+    "source": "Algerie Mapper Team"
+  }
+},
+{
+  "type": "way",
+  "id": 1173905566,
+  "center": {
+    "lat": 36.7210482,
+    "lon": 3.0954736
+  },
+  "tags": {
+    "addr:postcode": "16000",
+    "addr:street": "Rue Abou Meziem Amar",
+    "amenity": "car_wash",
+    "building": "yes",
+    "name:fr": "Lavage auto .kamel",
+    "opening_hours": "24/7",
+    "phone": "0770392958",
+    "source": "Algerie Mapper Team (Superadlen)"
+  }
+}
+
+  ]
+}

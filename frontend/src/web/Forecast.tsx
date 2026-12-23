@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, query } from '../lib/api'
 import { isoDay, useI18n } from '../lib/i18n'
-import { CONFIDENCE, METHOD, READINESS, WASTE } from '../lib/labels'
+import { BASIS, CONFIDENCE, METHOD, READINESS, WASTE } from '../lib/labels'
 import type { SiteBrief, Stock, Waste } from '../lib/types'
 import { Empty, Loaded, MiniDrum, Notice, Status, readinessOrder } from '../ui/kit'
 import { CommuneBars, CommuneSelect, DayBars, DayPicker, Head, Select, Table, WasteSelect, useCanPlan, useFilters } from './parts'
@@ -12,10 +12,20 @@ type Row = Stock & { site: SiteBrief; has_request: boolean; open_that_day: boole
 type Data = {
   day: string
   days: ({ day: string } & Record<Waste, number>)[]
+  /** 80 % range of the total, summed over the workshops that have one */
+  range_days: { day: string; low: number; high: number; sites_with_range: number }[]
   by_commune: { commune: string; litres: number }[]
   sites: Row[]
   accuracy: { collections: number; average_error: number | null; average_litres: number | null }
-  model: { at: string; chosen: 'average' | 'regression'; error_average: number | null; error_regression: number | null; days_tested: number } | null
+  model: {
+    at: string
+    chosen: 'average' | 'regression' | 'boosting' | 'bayes'
+    error_average: number | null
+    /** error of the gradient-boosting model (the field kept its old name) */
+    error_regression: number | null
+    error_bayes: number | null
+    days_tested: number
+  } | null
 }
 const SORT: Record<string, (a: Row, b: Row) => number> = {
   readiness: (a, b) => readinessOrder[a.readiness] - readinessOrder[b.readiness] || b.litres - a.litres,
@@ -50,12 +60,18 @@ export function Forecast() {
           const total = d.sites.reduce((n, s) => n + s.litres, 0)
           const ready = d.sites.filter((s) => s.readiness === 'ready' || s.readiness === 'urgent')
           const m = d.model
+          const lo = d.sites.reduce((n, s) => n + (s.low ?? s.litres), 0)
+          const hi = d.sites.reduce((n, s) => n + (s.high ?? s.litres), 0)
+          const risky = d.sites.filter((s) => s.overflow_risk).length
+          const range = new Map((d.range_days ?? []).map((r) => [r.day, r]))
           return (
             <>
               <section className="lead">
                 <div className="main">
                   <p>{t('{w} attendue dans les ateliers, {d}', { w: t(WASTE[waste]), d: showDay(d.day, 'long') })}</p>
                   <p className="fig">{t('Environ {n}', { n: litres(total) })}</p>
+                  {hi > lo && <p className="small">{t('Fourchette probable : entre {a} et {b}', { a: num(lo), b: litres(hi) })}</p>}
+                  {risky > 0 && <p className="small">{t('{n} ateliers risquent de déborder ce jour-là', { n: risky })}</p>}
                 </div>
                 <div>
                   <p className="fig">{litres(ready.reduce((n, s) => n + s.litres, 0))}</p>
@@ -69,7 +85,7 @@ export function Forecast() {
               </section>
               <div className="cols">
                 <section className="rule">
-                  <DayBars title={t('Stock total estimé par jour, en litres')} days={d.days.map((x) => ({ day: x.day, litres: x[waste] }))} waste={waste} expected current={d.day} />
+                  <DayBars title={t('Stock total estimé par jour, en litres')} days={d.days.map((x) => ({ day: x.day, litres: x[waste], low: range.get(x.day)?.low, high: range.get(x.day)?.high }))} waste={waste} expected current={d.day} />
                 </section>
                 <section className="stack rule">
                   <h2>{t('Par commune')}</h2>
@@ -101,8 +117,22 @@ export function Forecast() {
                       { key: 's', name: t('Atelier'), cell: (s) => <><Link to={`/w/sites/${s.site.id}`}>{s.site.name}</Link><br /><span className="small muted">{s.site.commune}</span></> },
                       { key: 'r', name: t('État'), cell: (s) => <Status code={s.readiness} words={READINESS} /> },
                       { key: 'l', name: t('Litres attendus'), number: true, cell: (s) => <strong>{num(s.litres)}</strong> },
+                      {
+                        key: 'f',
+                        name: t('Fourchette'),
+                        number: true,
+                        cell: (s) =>
+                          s.low != null && s.high != null ? (
+                            <>
+                              {num(s.low)} – {num(s.high)}
+                              {s.overflow_risk && <><br /><span className="small">{t('Risque de débordement')}</span></>}
+                            </>
+                          ) : (
+                            '—'
+                          ),
+                      },
                       { key: 'p', name: t('Remplissage'), number: true, cell: (s) => <>{num(Math.min(100, s.share * 100))} % <MiniDrum share={s.share} waste={s.waste_type} /></> },
-                      { key: 'c', name: t('Fiabilité'), cell: (s) => <>{t(CONFIDENCE[s.confidence])}<br /><span className="small muted">{t('{n} collectes passées', { n: s.collections })}</span></> },
+                      { key: 'c', name: t('Fiabilité'), cell: (s) => <>{t(CONFIDENCE[s.confidence])}<br /><span className="small muted">{s.basis && BASIS[s.basis.from] ? t(BASIS[s.basis.from], { n: s.basis.pickups_used, r: litres(s.basis.rate) }) : t('{n} collectes passées', { n: s.collections })}</span></> },
                       { key: 'q', name: t('Demande'), cell: (s) => (s.has_request ? t('Oui') : t('Non')) },
                       { key: 'o', name: t('Ouvert ce jour'), cell: (s) => (s.open_that_day ? t('Oui') : t('Non')) },
                       { key: 'd', name: t('Dernière information'), cell: (s) => (s.last_data ? showDay(s.last_data) : t('Aucune')) },
@@ -127,14 +157,18 @@ export function Forecast() {
                   <p>
                     {t('Méthode utilisée : {m}. Calculée le {d}.', { m: t(METHOD[m.chosen]).toLowerCase(), d: dateTime(m.at) })}{' '}
                     {m.error_average !== null &&
-                      m.error_regression !== null &&
-                      t('Erreur sur {n} jours de test : {a} L par jour pour la moyenne, {b} L pour la régression. La régression n’est utilisée que si elle fait mieux d’au moins 2 %.', {
+                      t('Erreur sur {n} jours de test, en litres par atelier et par jour : moyenne {a}, boosting {b}, bayésien {c}. La méthode la plus juste est retenue.', {
                         n: m.days_tested,
                         a: num(m.error_average, 2),
-                        b: num(m.error_regression, 2),
+                        b: m.error_regression === null ? '—' : num(m.error_regression, 2),
+                        c: m.error_bayes === null ? '—' : num(m.error_bayes, 2),
                       })}
                   </p>
                 )}
+                <p>
+                  {t('Le modèle bayésien part d’une valeur typique pour chaque type d’atelier, puis apprend le vrai rythme de chaque atelier à chaque collecte. La fourchette dit où le stock a 8 chances sur 10 de se trouver. La fiabilité est haute après au moins 6 collectes avec une information récente, moyenne après 3 collectes ou un niveau signalé dans la semaine, faible sinon.')}
+                </p>
+                <p className="small muted">{t('Ateliers : positions, noms et types réels issus d’OpenStreetMap (© contributeurs OpenStreetMap, ODbL). Les volumes sont simulés.')}</p>
                 <Notice>{t('Ces mesures viennent de données simulées. Elles ne prouvent rien sur la précision en conditions réelles.')}</Notice>
               </section>
             </>

@@ -14,9 +14,10 @@ import { Logo } from './ui/Logo'
 const TITLE: Record<string, string> = {
   collector: 'Espace collecteur',
   collector2: 'Espace collecteur',
+  collector_new: 'Inscription collecteur',
   supervisor: 'Espace administration',
 }
-const ID: Record<string, string | undefined> = { collector: 'collecteur1', collector2: 'collecteur2', supervisor: 'superviseur' }
+const ID: Record<string, string | undefined> = { collector: 'collecteur1', collector2: 'collecteur2', collector_new: 'nouveau-collecteur', supervisor: 'superviseur' }
 
 /** Demo mode only. The sign-in form is for show: nothing typed is checked, sent or kept. */
 export function DemoEntry() {

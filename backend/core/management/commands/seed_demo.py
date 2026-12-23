@@ -3,7 +3,7 @@
 import random
 import uuid
 from itertools import permutations
-from datetime import datetime, time, timedelta
+from datetime import time, timedelta
 
 from django.conf import settings
 from django.contrib.auth.hashers import make_password
@@ -55,7 +55,8 @@ class Command(BaseCommand):
         self.stdout.write(
             f"{Site.objects.count()} sites, {Collection.objects.count()} collections. "
             f"Error per site and day on {run.days_tested} held-out simulated days: "
-            f"average {run.error_average:.2f} L, regression {run.error_regression or 0:.2f} L -> {run.chosen}"
+            f"average {run.error_average:.2f} L, boosting {run.error_regression or 0:.2f} L, "
+            f"bayes {run.error_bayes or 0:.2f} L -> {run.chosen}"
         )
         try:
             call_command("demo_today", stdout=self.stdout)  # so there is another collector to meet
@@ -253,6 +254,11 @@ class Command(BaseCommand):
         ask(40, 290, 1)
         ask(38, 410, 0)
         ask(41, 180, 3)
+        # Collectors who signed up with their own truck and wait for the supervisor (gov/collectors)
+        for phone, name, plate, days in (("0669000001", "Karim Benali (démo)", "01234-116-16", 1),
+                                         ("0669000002", "Yacine Haddad (démo)", "20456-119-09", 3)):
+            User.objects.create(username=phone, phone=phone, role="collector", name=name, licence_plate=plate,
+                                review="awaiting", applied_at=now - timedelta(days=days), password=make_password(None))
         fresh = User.objects.create(username="0559000001", phone="0559000001", name="Nouveau responsable (démo)",
                                     password=make_password(None))
         site = Site.objects.create(

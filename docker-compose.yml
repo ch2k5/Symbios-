@@ -1,0 +1,58 @@
+# The whole system: PostgreSQL, the Django API, the FastAPI AI service and the web/phone interface.
+#   docker compose up --build      then open http://localhost:8080
+# Local development needs none of this: see README.md (SQLite, runserver, pnpm dev).
+name: qatra
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: qatra
+      POSTGRES_USER: qatra
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-qatra-dev-only}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qatra -d qatra"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  ai:
+    build:
+      context: .
+      dockerfile: ai/Dockerfile
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8100/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgres://qatra:${POSTGRES_PASSWORD:-qatra-dev-only}@db:5432/qatra
+      DJANGO_DEBUG: "0"
+      DEMO_MODE: ${DEMO_MODE:-1}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-change-me-before-any-real-use}
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,backend
+      CORS_ORIGINS: http://localhost:8080
+      OSRM_URL: ${OSRM_URL:-https://router.project-osrm.org}
+      AI_SERVICE_URL: http://ai:8100
+    depends_on:
+      db:
+        condition: service_healthy
+      ai:
+        condition: service_healthy
+
+  web:
+    build: ./frontend
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      - backend
+
+volumes:
+  db-data:

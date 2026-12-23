@@ -14,6 +14,8 @@ import { DayProvider, useDay } from './day'
 import { LoadScreen } from './LoadScreen'
 import './mobile.css'
 import { History as HistoryScreen, ReceiptScreen } from './OwnerHistory'
+import { PendingReview } from './CollectorSignUp'
+import { HandoverScreen } from './Handover'
 import { OwnerHome } from './OwnerHome'
 import { RequestForm, RequestScreen } from './OwnerRequest'
 import { SiteForm } from './SiteForm'
@@ -78,6 +80,7 @@ function UnsentLink() {
 
 export function MobileApp({ user }: { user: User }) {
   const { t } = useI18n()
+  if (user.role === 'collector' && (user.review === 'awaiting' || user.review === 'rejected')) return <PendingReview user={user} />
   if (user.role === 'collector')
     return (
       <DayProvider user={user}>
@@ -123,6 +126,7 @@ export function MobileApp({ user }: { user: User }) {
         <Route path="stock" element={<StockScreen />} />
         <Route path="history" element={<HistoryScreen />} />
         <Route path="receipt/:id" element={<ReceiptScreen />} />
+        <Route path="handover" element={<HandoverScreen />} />
         <Route path="site" element={<SiteForm />} />
         <Route path="notifications" element={<Notifications />} />
         <Route path="settings" element={<SettingsScreen />} />
@@ -162,6 +166,8 @@ export const NOTE: Record<string, string> = {
   site_verified: 'Votre atelier est vérifié.',
   site_rejected: 'Votre atelier n’a pas été accepté : {reason}',
   site_closed: 'Votre atelier est marqué comme fermé : {reason}',
+  collector_accepted: 'Votre compte collecteur est accepté. Vous pouvez prendre des demandes.',
+  collector_rejected: 'Votre demande de collecteur est refusée : {reason}',
 }
 
 /** M-05 */

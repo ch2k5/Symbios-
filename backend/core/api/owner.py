@@ -9,7 +9,7 @@ from core.access import audit, endpoint, notify, number, one_of, phone_number, t
 from core.errors import Problem
 from core.models import Alert, Collection, Request, Route, Site, SiteWaste, StockEntry, Stop, Vehicle, Waste
 from core.places import COMMUNES, in_area
-from core.services import quality, rules
+from core.services import handover, quality, rules
 from core.services.routing import seconds
 from core.services.stock import outlook, outlooks, starting_rates
 
@@ -270,6 +270,15 @@ def receipts(request):
         if timezone.localtime(r["event_at"]).year == year:
             totals[r["waste_type"]] = totals.get(r["waste_type"], 0) + r["litres"]
     return Response({"items": rows, "year": year, "totals": totals})
+
+
+@endpoint(["owner"])
+def handover_code(request):
+    """The QR code and six digits the owner shows the collector at the gate. They renew every few minutes."""
+    site = own_site(request)
+    if site.status in ("rejected", "closed"):
+        raise Problem("site_inactive", 409)
+    return Response(handover.issue(site.id, timezone.now()))
 
 
 @endpoint(["owner"], "GET", "POST")

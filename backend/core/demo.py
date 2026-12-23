@@ -1,6 +1,12 @@
-"""Fictional businesses. Positions are random points and do not show real workshops."""
+"""Demo workshops. Real ones from OpenStreetMap when data/osm_sites.json exists (positions, names and kinds are
+real, volumes are simulated), otherwise fictional businesses at random points.
 
+Rebuild the real list: python ai/forecasting/bayes/export_backend_sites.py (from the project folder).
+"""
+
+import json
 import random
+from pathlib import Path
 
 from .places import COMMUNES
 
@@ -31,7 +37,17 @@ OIL_SITES = 38
 WASHES = 4
 
 
+OSM_FILE = Path(__file__).resolve().parent.parent / "data" / "osm_sites.json"
+
+
 def sites() -> list[dict]:
+    if OSM_FILE.exists():
+        return [{k: r[k] for k in ("name", "type", "waste", "capacity", "daily", "commune", "lat", "lng")}
+                for r in json.loads(OSM_FILE.read_text(encoding="utf-8"))["sites"]]
+    return fictional_sites()
+
+
+def fictional_sites() -> list[dict]:
     rnd = random.Random(7)
     names, rows = list(COMMUNES), []
     for i in range(OIL_SITES + WASHES):

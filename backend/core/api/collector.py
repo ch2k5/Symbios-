@@ -10,7 +10,7 @@ from core.access import audit, endpoint, notify, number, one_of, text
 from core.errors import Problem
 from core.models import (Alert, Collection, Correction, DropOff, DropOffLine, Facility, Request, Route, SiteWaste,
                          StockEntry, Stop)
-from core.services import quality, rules
+from core.services import handover, quality, rules
 from core.services.stock import outlook
 
 from .data import facility, on_board, route_brief, route_full
@@ -176,12 +176,15 @@ def collect(request, pk):
         checks = data.get("checks") if isinstance(data.get("checks"), dict) else {}
         checks = {k: v for k, v in checks.items() if k in quality.CHECKS and v in ("yes", "no")}
         at = event_time(data)
+        # Checked before anything is written: a wrong code must leave the stop as it was, so the collector retries.
+        proof = handover.check(stop.site_id, data["handover"], at, f"handover:{stop.id}") if data.get("handover") else ""
         before = outlook(stop.site, route.waste_type)
         c = Collection.objects.create(
             client_id=sent, reference=f"COL-{stop.id:06d}", stop=stop, site=stop.site, collector=request.user,
             vehicle=route.vehicle, waste_type=route.waste_type, litres=litres, checks=checks,
             emptied=data["emptied"], litres_left=left, observation=text(data, "observation"),
-            event_at=at, answer_from=timezone.now(), **position(data))
+            event_at=at, answer_from=timezone.now(), handover=proof,
+            answer="confirmed" if proof else "awaiting", **position(data))
         if data["emptied"]:
             level = 0.0
         else:

@@ -23,6 +23,8 @@ def endpoint(roles, *methods):
         def inner(request, *args, **kwargs):
             if request.user.role not in roles:
                 raise Problem("forbidden", 403)
+            if request.user.under_review:  # signed in, but no work until a supervisor accepts (FR-ACC-01)
+                raise Problem("under_review", 403)
             return fn(request, *args, **kwargs)
 
         return api_view(methods or ["GET"])(inner)

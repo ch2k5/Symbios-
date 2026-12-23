@@ -182,6 +182,11 @@ export function RequestScreen() {
               </Notice>
             )}
             {r.status === 'on_the_way' && <Notice>{t('Le collecteur est en route : la demande ne peut plus être modifiée.')}</Notice>}
+            {['planned', 'on_the_way'].includes(r.status) && (
+              <Link className="btn primary big" to="/m/handover">
+                {t('Montrer le code de remise au collecteur')}
+              </Link>
+            )}
             {r.status === 'not_collected' && <Notice tone="warn">{t('Demande fermée : {reason}.', { reason: t(REQUEST_REASON[r.reason] ?? r.reason).toLowerCase() })}</Notice>}
             {r.collection_id && r.status === 'collected' && (
               <Link className="btn primary big" to={`/m/receipt/${r.collection_id}`}>

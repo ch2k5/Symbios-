@@ -1,4 +1,4 @@
-import { CalendarClock, ClipboardList, Droplet, LayoutDashboard, LogOut, Map as MapIcon, Truck, Warehouse } from 'lucide-react'
+import { CalendarClock, ClipboardList, Droplet, IdCard, LayoutDashboard, LogOut, Map as MapIcon, Truck, Warehouse } from 'lucide-react'
 import { Navigate, NavLink, Route, Routes } from 'react-router-dom'
 import { LanguageSwitch } from '../Start'
 import { useI18n } from '../lib/i18n'
@@ -6,6 +6,7 @@ import { ROLE } from '../lib/labels'
 import { useSession } from '../lib/session'
 import type { User } from '../lib/types'
 import { Collections } from './Collections'
+import { Collectors } from './Collectors'
 import { CollectionPage } from './CollectionPage'
 import { Forecast } from './Forecast'
 import { MapPage } from './MapPage'
@@ -29,6 +30,7 @@ export default function WebApp({ user }: { user: User }) {
     ['/w/requests', ClipboardList, t('Demandes')],
     ['/w/collections', Droplet, t('Collectes')],
     ['/w/sites', Warehouse, t('Ateliers')],
+    ['/w/collectors', IdCard, t('Collecteurs')],
   ] as const
   return (
     <div className="w">
@@ -68,6 +70,7 @@ export default function WebApp({ user }: { user: User }) {
           <Route path="collections/:id" element={<CollectionPage />} />
           <Route path="sites" element={<Sites />} />
           <Route path="sites/:id" element={<SitePage />} />
+          <Route path="collectors" element={<Collectors />} />
           <Route path="*" element={<Navigate to="/w" replace />} />
         </Routes>
       </main>

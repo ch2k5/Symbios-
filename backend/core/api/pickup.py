@@ -49,8 +49,9 @@ def free_vehicle(user) -> Vehicle:
     """The truck used last by this collector if nobody has it now, otherwise another free one."""
     busy = Route.objects.filter(status__in=Route.ACTIVE, day__lte=timezone.localdate()).exclude(collector=user)
     free = Vehicle.objects.filter(active=True).exclude(pk__in=busy.values("vehicle"))
+    own = free.filter(registration=user.licence_plate).first() if user.licence_plate else None
     last = Route.objects.filter(collector=user, vehicle__in=free).order_by("-day", "-id").first()
-    vehicle = last.vehicle if last else free.order_by("id").first()
+    vehicle = own or (last.vehicle if last else free.order_by("id").first())
     if vehicle is None:
         raise Problem("no_free_vehicle", 409)
     return vehicle

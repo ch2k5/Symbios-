@@ -16,6 +16,12 @@ export const SITE_TYPE: Words = {
   car_wash: 'Lavage',
   other: 'Autre',
 }
+export const REVIEW: Words = {
+  awaiting: 'À examiner',
+  accepted: 'Accepté',
+  rejected: 'Refusé',
+  staff: 'Compte employeur',
+}
 export const SITE_STATUS: Words = {
   awaiting: 'À vérifier',
   verified: 'Vérifié',
@@ -49,6 +55,12 @@ export const METHOD: Words = {
   declared: 'Valeur typique ou déclarée',
   average: 'Moyenne des collectes passées',
   regression: 'Régression sur l’historique',
+  boosting: 'Boosting sur l’activité quotidienne',
+  bayes: 'Modèle bayésien appris des collectes',
+}
+export const BASIS: Words = {
+  history: 'Appris de {n} collectes, environ {r} par jour',
+  starting_estimate: 'Valeur de départ pour ce type d’atelier, environ {r} par jour',
 }
 export const ANSWER: Words = {
   awaiting: 'En attente de réponse',
@@ -218,6 +230,14 @@ export const PROBLEM: Words = {
   route_changed: 'Cette tournée a changé. Actualisez la page.',
   empty_truck_first: 'Le camion contient encore du liquide. Enregistrez la livraison d’abord.',
   wrong_waste: 'Ce liquide n’est pas celui de la tournée. Ne le chargez pas.',
+  plate_invalid: 'Immatriculation non reconnue. Écrivez les 10 ou 11 chiffres de la plaque, par exemple 01234 116 16.',
+  plate_taken: 'Ce camion est déjà inscrit. Contactez le superviseur si c’est une erreur.',
+  under_review: 'Votre compte collecteur attend la décision du superviseur.',
+  handover_wrong: 'Code de remise incorrect. Il reste {left} essais. Demandez un nouveau code à l’atelier.',
+  handover_expired: 'Ce code de remise a expiré ou est abîmé. Demandez à l’atelier d’afficher le nouveau.',
+  handover_other_site: 'Ce code de remise appartient à un autre atelier.',
+  handover_locked: 'Trop d’essais avec les chiffres. Scannez le code QR, ou enregistrez sans code.',
+  site_inactive: 'Votre atelier n’est pas actif : aucun code de remise ne peut être affiché.',
   over_capacity: 'C’est plus que les {value} L restants dans le camion. Corrigez le volume ou livrez d’abord.',
   confirm_unusual: 'Le volume est très différent des {value} L demandés.',
   truck_empty: 'Le camion est vide.',

@@ -65,6 +65,7 @@ def collection_row(c: Collection, person: bool = True) -> dict:
         "event_at": c.event_at, "site": site_brief(c.site), "vehicle": c.vehicle.registration,
         "collector_ref": f"C-{c.collector_id:03d}", "quality": quality.latest(c), "answer": answer_state(c),
         "dropped": accounted >= c.litres - 0.05, "delivered_litres": share if accounted else None,
+        "handover": c.handover or None,
     }
     if person:
         row["collector"] = {"id": c.collector_id, "name": c.collector.name}

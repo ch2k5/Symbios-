@@ -29,6 +29,16 @@ class User(AbstractUser):
     phone = models.CharField(max_length=13, unique=True, null=True, blank=True)
     role = models.CharField(max_length=20, choices=Role.choices, default=Role.OWNER)
     language = models.CharField(max_length=2, default="fr")
+    # Collectors who sign up themselves (with their own truck) wait for a supervisor. Accounts made by an employer or
+    # the demo have review "" and work at once. awaiting -> accepted | rejected; rejected can apply again.
+    licence_plate = models.CharField(max_length=16, blank=True)
+    review = models.CharField(max_length=10, blank=True)
+    review_reason = models.CharField(max_length=300, blank=True)
+    applied_at = models.DateTimeField(null=True, blank=True)
+
+    @property
+    def under_review(self) -> bool:
+        return self.role == Role.COLLECTOR and self.review in ("awaiting", "rejected")
 
 
 class LoginCode(models.Model):
@@ -84,7 +94,7 @@ class SiteWaste(models.Model):
     capacity = models.FloatField()
     # Learned production, litres per weekday (Monday first). See services/forecast.py.
     rates = models.JSONField(null=True, blank=True)
-    method = models.CharField(max_length=12, default="declared")  # declared average regression
+    method = models.CharField(max_length=12, default="declared")  # declared average boosting bayes
     rates_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
@@ -201,6 +211,7 @@ class Collection(models.Model):
     answer_litres = models.FloatField(null=True)
     answer_comment = models.CharField(max_length=300, blank=True)
     answer_from = models.DateTimeField(default=timezone.now)  # start of the 48 hours
+    handover = models.CharField(max_length=4, blank=True)  # "qr" or "code": the owner proved it at the gate
 
     class Meta:
         indexes = [models.Index(fields=["event_at"])]
@@ -280,4 +291,5 @@ class ForecastRun(models.Model):
     days_tested = models.PositiveIntegerField(default=0)
     error_average = models.FloatField(null=True)
     error_regression = models.FloatField(null=True)
+    error_bayes = models.FloatField(null=True)  # pickup-based model, ai/forecasting/bayes
     chosen = models.CharField(max_length=12)

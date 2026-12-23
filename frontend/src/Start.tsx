@@ -1,5 +1,5 @@
 import { useTitle } from './lib/title'
-import { ArrowLeft, ArrowRight, Building2, Truck, Wrench } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Building2, Truck, UserPlus, Wrench } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import './start.css'
 import { useI18n } from './lib/i18n'
@@ -40,6 +40,7 @@ export function Start() {
     ['owner', Wrench, t('Atelier'), t('Demander une collecte et suivre son stock')],
     ['collector', Truck, t('Collecteur 1'), t('Choisir des demandes, préparer un plan et noter les litres')],
     ['collector2', Truck, t('Collecteur 2'), t('Le même écran pour un collègue, qui a déjà un plan')],
+    ['collector_new', UserPlus, t('Nouveau collecteur'), t('Inscrit avec la plaque de son camion, il attend la validation du superviseur')],
     ['supervisor', Building2, t('Superviseur'), t('Prévoir, planifier et suivre la collecte')],
   ] as const
   useTitle('Qatra')

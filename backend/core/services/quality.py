@@ -1,8 +1,6 @@
 """Rule-based quality estimate (BR-20, 09 section 6). Not AI, and not a laboratory result."""
 
-from django.utils import timezone
-
-from core.models import Collection, QualityEstimate, Request, Site
+from core.models import Collection, QualityEstimate, Request
 
 ORDER = ["likely_mixed", "to_check", "not_enough", "likely_good"]  # lowest first
 CHECKS = ("water_layer", "milky", "sediment")
