@@ -37,7 +37,8 @@ services:
       DJANGO_DEBUG: "0"
       DEMO_MODE: ${DEMO_MODE:-1}
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-change-me-before-any-real-use}
-      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,backend
+      # Overridable so a tunnel (ngrok) or a server name can be added without editing this file.
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,backend}
       CORS_ORIGINS: http://localhost:8080
       OSRM_URL: ${OSRM_URL:-https://router.project-osrm.org}
       AI_SERVICE_URL: http://ai:8100
