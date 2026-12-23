@@ -223,69 +223,85 @@ instances, and the task queue that sends the notifications.
 \toprule
 \textbf{Layer} & \textbf{Technology} \\
 \midrule
-Frontend & React \\
-Backend & Python --- FastAPI \\
+Web and phone interface & React (TypeScript, built with Vite) \\
+Static server and entry point & nginx \\
+API & Python --- Django and Django REST Framework, run under gunicorn \\
+AI service & Python --- FastAPI, run under uvicorn \\
+Optimisation and learning & OR-Tools, scikit-learn, OSRM \\
 Database & PostgreSQL \\
-Task queue broker & RabbitMQ \\
-Task queue worker & Celery \\
+Packaging & Docker, declared in one Compose file \\
 \bottomrule
 \end{tabularx}
+
+\clearpage
 
 \subsection*{System design}
 
 \begin{center}
-\includegraphics[width=\linewidth]{image3}
+\includegraphics[height=0.86\textheight,keepaspectratio]{system-design}
 \end{center}
 
-\smallskip
-\noindent\textbf{One door in.} The mobile app and the admin dashboard are both
-React clients, and neither touches the database. Both reach the FastAPI core
-through the API gateway, which terminates TLS, routes by path and is the only
-way into the network. Adding a client, or a second copy of the core behind the
-gateway, changes nothing the clients can see.
+\clearpage
 
 \smallskip
-\noindent\textbf{Many requests at once.} The core is asynchronous: one process
-handles requests as they interleave rather than one at a time. Database
-connections come from a pool --- five held open, ten more under load, each
-tested before it is handed out --- so a morning rush of collectors reuses
-connections rather than opening one every time.
+\noindent\textbf{One door in.} The phone interface and the supervisor dashboard
+are the same React bundle, served under two routes, and neither touches the
+database. Everything arrives at a single nginx instance: it serves the built
+files and forwards every \texttt{/api} call to the Django core. nginx is the
+only container that publishes a port, so the core, the AI service and the
+database are reachable only from inside the network. Adding a client, or a
+second copy of the core behind nginx, changes nothing the clients can see.
+
+\smallskip
+\noindent\textbf{Many requests at once.} The core runs as several gunicorn
+worker processes behind nginx, so requests are handled in parallel and one slow
+call does not queue the others behind it. Each worker keeps its database
+connection open between requests instead of opening a new one every time, so a
+morning rush of collectors reuses connections rather than paying to establish
+them.
 
 \smallskip
 \noindent\textbf{The models are work, not a lookup.} A collector asking which
 sites to drive to needs both models: the forecast, for how many litres each
 workshop will be holding, and the router, for which stops to make and in what
-order. These are computations of seconds, not a read of a row: too slow to run
-inside an HTTP request while a phone waits on a weak connection.
+order. These are computations of seconds, not a read of a row --- fitting a
+model over a season of history, or solving a vehicle-routing problem over
+dozens of stops.
 
 \smallskip
-\noindent\textbf{So the models run behind a task queue.} The core publishes a
-job to RabbitMQ and answers immediately; a Celery worker picks it up, runs the
-model and stores the result, and the phone is notified when the route is ready.
-The request is never held open, a slow run blocks nothing else, and a job
-queued before a restart is still there afterwards. Workers scale on their own:
-a busier morning means more workers, not a bigger API.
+\noindent\textbf{So the models live in their own service.} Forecasting and
+route optimisation run in a separate FastAPI service, called by the core over
+HTTP inside the network and never exposed to clients. The split is deliberate:
+the numerical stack is heavy and slow to start, it scales on its own --- a
+busier morning means more model workers, not a bigger API --- and a model that
+crashes or hangs takes nothing else down with it. The core keeps a timeout on
+the call and falls back to its own in-process estimate if the service is
+unavailable, so the day's work continues without it. Moving these calls onto a
+message broker, so a phone is notified when its route is ready rather than
+waiting on the response, is the next step and is not yet built.
 
 \smallskip
-\noindent\textbf{Two databases, split by concern.} PostgreSQL is replicated
-into a read-write primary and a read-only replica. Writes --- registrations,
-commissions, accepted collections --- go to the primary. Heavy reads --- the
-collector's board, the supervisor's lists and the model training data --- go to
-the replica, which refuses writes at the server rather than by convention, so a
-long analytical read structurally cannot slow down or corrupt the work of the
-day.
+\noindent\textbf{One database, migrated with the code.} PostgreSQL holds
+everything: registrations, sites, commissions, accepted collections and the
+history the forecaster trains on. The schema is defined in Django migrations
+that run automatically when the core starts, so the database a developer has
+and the database deployed are produced by the same ordered set of changes.
+Splitting reads onto a read-only replica --- the collector's board, the
+supervisor's lists and the training data --- is designed for and left for the
+point where read load justifies it.
 
 \smallskip
-\noindent\textbf{The dashboard is static, and nginx serves it.} The admin
-console is a built bundle of files with no server logic of its own, hosted on
-its own nginx instance. Releasing a new dashboard therefore never restarts the
-API, and nginx absorbs the static traffic that would otherwise reach the core.
+\noindent\textbf{The interface is static, and nginx serves it.} Both
+interfaces are one built bundle of files with no server logic of their own.
+Releasing a new interface therefore never restarts the API, hashed asset names
+let them be cached for a year, and nginx absorbs the static traffic that would
+otherwise reach the core.
 
 \smallskip
-\noindent\textbf{Every instance lives in a container.} Each technology ---
-core, worker, scheduler, broker, both databases, nginx --- runs in its own
-Docker container, declared in one compose file. The stack a developer runs is
-the stack that is deployed, so replication and the broker become configuration
+\noindent\textbf{Every instance lives in a container.} Each piece --- nginx,
+the Django core, the AI service and the database --- runs in its own Docker
+container, declared in one Compose file. The stack a developer runs is the
+stack that is deployed, so wiring between the services becomes configuration
 reviewed with the code rather than steps repeated by hand on a server.
 
 \clearpage

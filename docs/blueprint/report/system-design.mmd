@@ -1,0 +1,50 @@
+---
+config:
+  flowchart:
+    htmlLabels: true
+    nodeSpacing: 55
+    rankSpacing: 55
+    wrappingWidth: 400
+---
+%% Qatra — system design, as built.
+%% Mirrors docker-compose.yml (db, ai, backend, web), frontend/nginx.conf and
+%% backend/Dockerfile.  Render:
+%%   npx -y @mermaid-js/mermaid-cli -i system-design.mmd -o images/image3.png -b white -s 3
+flowchart TB
+  classDef client fill:#ffffff,stroke:#0D0E11,stroke-width:1.5px,color:#0D0E11
+  classDef entry fill:#FFC400,stroke:#0D0E11,stroke-width:1.8px,color:#0D0E11
+  classDef svc fill:#f3f3f4,stroke:#0D0E11,stroke-width:1.5px,color:#0D0E11
+  classDef store fill:#e7e8ea,stroke:#0D0E11,stroke-width:1.5px,color:#0D0E11
+  classDef ext fill:#ffffff,stroke:#8b8d94,stroke-width:1.2px,color:#55575d,stroke-dasharray:5 4
+
+  phone["<b>Phone interface</b> &nbsp;/m<br/>collector, site owner"]
+  desk["<b>Dashboard</b> &nbsp;/w<br/>supervisor, administrator"]
+  class phone,desk client
+
+  subgraph stack["Docker Compose &nbsp;·&nbsp; one file, four containers"]
+    direction TB
+    web["<b>nginx</b> &nbsp;:80<br/>serves the React bundle, proxies /api<br/><i>the only published port</i>"]
+    class web entry
+
+    core["<b>Django + DRF</b> &nbsp;:8000 &nbsp;·&nbsp; gunicorn ×3<br/>accounts, sites, commissions, collections, QR hand-over"]
+    class core svc
+
+    ai["<b>FastAPI</b> &nbsp;:8100 &nbsp;·&nbsp; uvicorn ×2<br/>route optimiser (OR-Tools)<br/>volume forecast (scikit-learn)"]
+    class ai svc
+
+    db[("<b>PostgreSQL 17</b><br/>schema from<br/>Django migrations")]
+    class db store
+  end
+
+  osrm["<b>OSRM</b><br/>road distances"]
+  class osrm ext
+
+  phone -- "HTTPS" --> web
+  desk  -- "HTTPS" --> web
+  web   -- "/api &nbsp;·&nbsp; internal network" --> core
+  core  -- "HTTP &nbsp;·&nbsp; timeout, in-process fallback" --> ai
+  core  -- "SQL &nbsp;·&nbsp; persistent connection" --> db
+  core  -. "HTTPS &nbsp;·&nbsp; outside the network" .-> osrm
+
+  linkStyle default stroke:#0D0E11,stroke-width:1.3px,color:#0D0E11
+  style stack fill:#ffffff,stroke:#0D0E11,stroke-width:1.2px,color:#0D0E11,stroke-dasharray:7 5
