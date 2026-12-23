@@ -10,7 +10,7 @@ sent where the oil is, the state sees everything. Built for the SYMBIOSE hackath
 | [`backend/`](backend/) | Django REST API: the only part that touches the database. Business rules, planning, forecasts |
 | [`frontend/`](frontend/) | React + Vite: the web dashboard (`/w`, supervisors) and the phone app (`/m`, workshops and collectors) |
 | [`ai/`](ai/) | The models: `forecasting/` (stock forecasts), `route_optimization/` (OR-Tools routes) and `service/` (FastAPI AI service) |
-| [`docs/`](docs/) | Specification (`01`–`12`) and [`architecture/`](docs/architecture/README.md) |
+| [`docs/`](docs/) | Hackathon brief (`00`), specification (`01`–`12`) and [`architecture/`](docs/architecture/README.md) |
 | [`design/`](design/) | Visual design references |
 
 How the parts fit together: [docs/architecture/README.md](docs/architecture/README.md). What is left to build: [docs/architecture/gaps.md](docs/architecture/gaps.md).

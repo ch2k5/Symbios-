@@ -117,7 +117,7 @@ Paths here are under `/api/`. Full list: `backend/core/urls.py`.
 
 ## 3. The product specification: what is still missing
 
-From `IMPLEMENTATION_PLAN.md` section 5, updated. MVP items first.
+MVP items first.
 
 | Requirement | Screen | Status | Note |
 | --- | --- | --- | --- |
