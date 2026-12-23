@@ -12,7 +12,6 @@ sent where the oil is, the state sees everything. Built for the SYMBIOSE hackath
 | [`ai/`](ai/) | The models: `forecasting/` (stock forecasts), `route_optimization/` (OR-Tools routes) and `service/` (FastAPI AI service) |
 | [`docs/`](docs/) | Specification (`01`–`12`) and [`architecture/`](docs/architecture/README.md) |
 | [`design/`](design/) | Visual design references |
-| [`archive/`](archive/) | Earlier prototypes kept for reference; not run |
 
 How the parts fit together: [docs/architecture/README.md](docs/architecture/README.md). What is left to build: [docs/architecture/gaps.md](docs/architecture/gaps.md).
 

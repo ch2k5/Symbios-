@@ -43,7 +43,9 @@ def position(data) -> dict:
 
 def active_stop(request, pk) -> Stop:
     stop = (
-        Stop.objects.select_for_update().select_related("route__vehicle", "site__owner", "request")
+        # of=("self",) locks the stop row only: PostgreSQL refuses FOR UPDATE on the
+        # nullable side of the outer joins that select_related adds.
+        Stop.objects.select_for_update(of=("self",)).select_related("route__vehicle", "site__owner", "request")
         .filter(pk=pk, route__collector=request.user).first()
     )
     if stop is None:

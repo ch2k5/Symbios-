@@ -1,0 +1,620 @@
+% =====================================================================
+%  Qatra — Blueprint
+%  Team Trifolim
+%
+%  Sections 1–4 are the team's report, carried over from the Google Docs
+%  export (QatraBlueprint.html).  That export stops mid-sentence in the
+%  forecasting section; sections 5 and 6 complete it.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{mathpazo}            % Palatino, as in the original document
+\usepackage{microtype}
+
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+% Ragged-right X column: justified X columns leave stretched last lines.
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{images/}}
+
+\definecolor{ink}{HTML}{0D0E11}
+\definecolor{inkmuted}{HTML}{5B5F6B}
+
+% --- Headings --------------------------------------------------------
+\titleformat{\section}{\Large\bfseries}{\thesection:}{0.5em}{}
+\titlespacing*{\section}{0pt}{16pt}{8pt}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+
+\setlist[itemize]{topsep=4pt,itemsep=2pt,parsep=0pt,leftmargin=1.4em}
+\setlist[enumerate]{topsep=4pt,itemsep=2pt,parsep=0pt,leftmargin=1.6em}
+
+\renewcommand{\arraystretch}{1.2}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small\color{inkmuted}\thepage}
+
+% A lead paragraph: the one-sentence claim a section opens with.
+\newcommand{\lead}[1]{\noindent#1\par\medskip}
+
+\title{Qatra Blueprint}
+\author{Team Trifolim}
+
+\begin{document}
+
+% =====================================================================
+%  Title page
+% =====================================================================
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+
+\includegraphics[width=4.6cm]{image1}
+
+\vspace{0.8cm}
+{\fontsize{48}{56}\selectfont Qatra\par}
+{\fontsize{48}{56}\selectfont Blueprint\par}
+
+\vspace{0.6cm}
+\rule{\linewidth}{0.6pt}
+
+\vspace{1.6cm}
+{\fontsize{24}{28}\selectfont Team Trifolim\par}
+
+\vspace{1.0cm}
+{\fontsize{14}{20}\selectfont
+HAMADA Chakib\par
+OTSMANE Mustapha\par
+SAIDOUNI Amel\par
+AHSATAL Imad Eddine\par}
+
+\vfill
+\end{titlepage}
+
+% =====================================================================
+%  Annex
+% =====================================================================
+\thispagestyle{fancy}
+\begin{center}
+\includegraphics[width=4.6cm]{image2}
+
+\vspace{0.6cm}
+{\fontsize{20}{24}\selectfont\bfseries ANNEX\par}
+\end{center}
+
+\vspace{0.4cm}
+
+\noindent\textbf{1: Overview of problem and solution}
+
+\medskip
+\noindent\textbf{2: Use case and sequence diagrams}
+
+\medskip
+\noindent\textbf{3: Data Model}
+
+\medskip
+\noindent\textbf{4: System Architecture}
+
+\medskip
+\noindent\textbf{5: Forecasting Model}
+\begin{itemize}
+  \item Target variable and features
+  \item Baselines and candidate models, with the chosen model justified
+  \item Per-site training, cold-start fallback for new sites
+  \item Metrics, retraining cadence, output format for the router
+\end{itemize}
+
+\medskip
+\noindent\textbf{6: Route Optimisation Model}
+\begin{itemize}
+  \item Problem formulation (capacitated routing with time windows)
+  \item Inputs, constraints, objective, solver choice
+  \item Distance matrix source, re-optimisation triggers, collector output
+\end{itemize}
+
+\clearpage
+
+% =====================================================================
+\section{Overview of problem and solution}
+
+\subsection*{The problem}
+
+Used motor oil has value and causes harm when it is dumped, and the collection
+network does not know where it is or when it will be ready. Site owners have no
+simple, provable way to hand oil over legally, so it accumulates, leaks, or
+leaves through informal buyers. Collectors travel without knowing what is
+waiting, wasting fuel and hours on part-empty trips. The authority keeps its
+records across phone calls, paper and spreadsheets, so it has no reliable
+picture of volumes, coverage or performance.
+
+The environment loses the oil from the formal chain altogether.
+
+The root cause is an information gap rather than a logistics one: the oil
+exists; nobody can see where, how much, or when.
+
+Three executive decrees frame the work --- 93-161, 93-162 and 04-88 --- and
+which provisions of the 1993 texts survive the 2004 decree must be confirmed
+with the authority before launch (OQ-01).
+
+\bigskip
+\noindent\begin{tabularx}{\linewidth}{LL}
+\toprule
+\textbf{Objective} & \textbf{Measure} \\
+\midrule
+Make legal hand-over easy & Registered sites; requests per active site \\
+Collect more oil per kilometre & Litres collected per km against a baseline route \\
+Serve requests reliably & Share of requests collected within the target time \\
+Know what was collected, when, where and by whom & Share of collections with complete records \\
+Anticipate availability & Difference between forecast and collected volume \\
+\bottomrule
+\end{tabularx}
+
+\bigskip
+Qatra connects the Algerian businesses that produce used motor oil with
+independent collectors who pick it up, and gives the supervising authority one
+record of what was collected, when, where and by whom.
+
+Its vision: every litre of used motor oil in Algeria has a known origin, a
+planned pickup and a recorded destination.
+
+% =====================================================================
+\section{Use case and sequence diagrams}
+
+\begin{center}
+\includegraphics[width=\linewidth]{image4}
+\end{center}
+
+\subsection*{Workflow description}
+
+\begin{enumerate}
+  \item Collector creates an account
+  \item Site owner creates an account
+  \item Both users request account enabling
+  \item Operator receives request and enables accounts
+  \item Site owner creates a location and uploads a commission for an oil drop
+  \item Collector sees commission and accepts operation
+  \item Collector scans site owner's QR code to finalise the operation
+\end{enumerate}
+
+\clearpage
+
+\subsection*{Sequence diagram}
+
+The same workflow, with the components that carry each step: the two database
+instances, and the task queue that sends the notifications.
+
+\begin{center}
+\includegraphics[height=0.82\textheight,keepaspectratio]{sequence}
+\end{center}
+
+\clearpage
+
+% =====================================================================
+\section{Data Model}
+
+\begin{center}
+\includegraphics[width=0.92\linewidth]{image5}
+\end{center}
+
+\noindent Database: PostgreSQL.
+
+\clearpage
+
+% =====================================================================
+\section{System Architecture}
+
+\subsection*{Tech stack}
+
+\noindent\begin{tabularx}{\linewidth}{LL}
+\toprule
+\textbf{Layer} & \textbf{Technology} \\
+\midrule
+Frontend & React \\
+Backend & Python --- FastAPI \\
+Database & PostgreSQL \\
+Task queue broker & RabbitMQ \\
+Task queue worker & Celery \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{System design}
+
+\begin{center}
+\includegraphics[width=\linewidth]{image3}
+\end{center}
+
+\smallskip
+\noindent\textbf{One door in.} The mobile app and the admin dashboard are both
+React clients, and neither touches the database. Both reach the FastAPI core
+through the API gateway, which terminates TLS, routes by path and is the only
+way into the network. Adding a client, or a second copy of the core behind the
+gateway, changes nothing the clients can see.
+
+\smallskip
+\noindent\textbf{Many requests at once.} The core is asynchronous: one process
+handles requests as they interleave rather than one at a time. Database
+connections come from a pool --- five held open, ten more under load, each
+tested before it is handed out --- so a morning rush of collectors reuses
+connections rather than opening one every time.
+
+\smallskip
+\noindent\textbf{The models are work, not a lookup.} A collector asking which
+sites to drive to needs both models: the forecast, for how many litres each
+workshop will be holding, and the router, for which stops to make and in what
+order. These are computations of seconds, not a read of a row: too slow to run
+inside an HTTP request while a phone waits on a weak connection.
+
+\smallskip
+\noindent\textbf{So the models run behind a task queue.} The core publishes a
+job to RabbitMQ and answers immediately; a Celery worker picks it up, runs the
+model and stores the result, and the phone is notified when the route is ready.
+The request is never held open, a slow run blocks nothing else, and a job
+queued before a restart is still there afterwards. Workers scale on their own:
+a busier morning means more workers, not a bigger API.
+
+\smallskip
+\noindent\textbf{Two databases, split by concern.} PostgreSQL is replicated
+into a read-write primary and a read-only replica. Writes --- registrations,
+commissions, accepted collections --- go to the primary. Heavy reads --- the
+collector's board, the supervisor's lists and the model training data --- go to
+the replica, which refuses writes at the server rather than by convention, so a
+long analytical read structurally cannot slow down or corrupt the work of the
+day.
+
+\smallskip
+\noindent\textbf{The dashboard is static, and nginx serves it.} The admin
+console is a built bundle of files with no server logic of its own, hosted on
+its own nginx instance. Releasing a new dashboard therefore never restarts the
+API, and nginx absorbs the static traffic that would otherwise reach the core.
+
+\smallskip
+\noindent\textbf{Every instance lives in a container.} Each technology ---
+core, worker, scheduler, broker, both databases, nginx --- runs in its own
+Docker container, declared in one compose file. The stack a developer runs is
+the stack that is deployed, so replication and the broker become configuration
+reviewed with the code rather than steps repeated by hand on a server.
+
+\clearpage
+
+% =====================================================================
+%  Section 5 — completes the sentence the export breaks off on
+% =====================================================================
+\section{Forecasting Model}
+
+\lead{The model predicts how many litres of used oil will be waiting at each
+workshop on each of the next 7 days. On simulated data its error is 15.8\%,
+against 17.6\% for the best standard method.}
+
+\subsection{Target variable and features}
+
+\noindent\textbf{Target.} The stock $S$ of workshop $i$ at the end of day
+$t+h$, in litres, if nobody collects before then ($h = 1$ to $7$). The model
+does not predict the stock directly. It learns the \textbf{fill rate}
+$\lambda$, the litres produced per working day, and derives the stock from it.
+
+\bigskip
+\noindent\begin{tabularx}{\linewidth}{LLL}
+\toprule
+\textbf{Feature} & \textbf{Source} & \textbf{Use} \\
+\midrule
+Workshop type, capacity, opening days & Registration & Starting estimate, closed days \\
+Oil changes per day & Declared by the owner & Starting estimate \\
+Litres taken and litres left at each pickup & Collector's app & Learning the fill rate \\
+Drum found full & Collector's app & Correcting hidden overflow \\
+Fridays, holidays, Ramadan, days before Eid, summer & Calendar & Weight $c$ of each day \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Baselines and chosen model}
+
+\noindent\begin{tabularx}{\linewidth}{Lcc}
+\toprule
+\textbf{Method} & \textbf{Error, 5 simulated cities} & \textbf{Error, 260 Algiers locations} \\
+\midrule
+Owner's declaration only & 25.4\% & 25.9\% \\
+Moving average of past pickups & 17.6\% & 15.6\% \\
+\textbf{Gamma-Poisson with calendar (chosen)} & \textbf{15.8\%} & \textbf{13.8\%} \\
+Best possible, knowing the true rate & 13.3\% & 11.7\% \\
+\bottomrule
+\end{tabularx}
+
+\bigskip
+The chosen model is an empirical Bayes Gamma-Poisson model, a well-established
+family for count data over time [1, 2]. Between two pickups, a workshop
+produces $y$ litres over $E$ effective working days:
+
+\begin{equation*}
+y_{ij} \mid \lambda_i \sim \text{Poisson}(\lambda_i E_{ij}), \qquad
+E_{ij} = \sum_{d \in j} o_{id}\, c_d, \qquad
+\lambda_i \sim \text{Gamma}(a_{i0}, b_{i0})
+\end{equation*}
+
+Here $o$ is 1 on an open day and 0 otherwise. Four reasons justify the choice:
+
+\begin{itemize}
+  \item \textbf{Little data.} A workshop may have only a few pickups, too few
+        to train a large model of its own.
+  \item \textbf{Accuracy.} It removes about 42\% of the avoidable error left by
+        the moving average.
+  \item \textbf{Uncertainty.} It gives a range as well as a value, and the
+        range narrows as pickups accumulate.
+  \item \textbf{Explanation.} Each forecast can be justified in one sentence,
+        such as ``based on 11 pickups, fills about 13\,L per working day''.
+\end{itemize}
+
+\subsection{Per-site training and cold start}
+
+Each workshop has its own fill rate, updated after every pickup. A forgetting
+factor $\varphi$ makes older pickups count less, so the model follows a
+workshop that becomes busier or quieter:
+
+\begin{equation*}
+a_{ij} = \varphi\, a_{i,j-1} + y_{ij}, \qquad
+b_{ij} = \varphi\, b_{i,j-1} + E_{ij}, \qquad
+\hat{\lambda}_i = \frac{a_{ij}}{b_{ij}}, \qquad
+0 < \varphi \le 1
+\end{equation*}
+
+\noindent\textbf{Full drums.} When the drum was already full, the real
+production is unknown but at least equal to the capacity $C$. The model then
+uses the probability of producing $C$ litres or more, so busy workshops are not
+underestimated.
+
+\medskip
+\noindent\textbf{Cold start.} A new workshop has no pickup. Its starting values
+$a$ and $b$ come from its type and its declared oil changes, combined with what
+similar workshops have taught the system. Its error is then 18.4\%, against
+20.3\% for the best standard method. After 3 to 4 pickups, its own history
+dominates.
+
+\medskip
+\noindent\textbf{Forecast.} The stock is the last known level plus the expected
+production, limited by the drum:
+
+\begin{equation*}
+\hat{S}_{i,t+h} = \min\Big( C_i,\; S_{i,t} + \hat{\lambda}_i
+\sum_{d=t+1}^{t+h} o_{id}\, c_d \Big)
+\end{equation*}
+
+\subsection{Metrics and retraining}
+
+\noindent\textbf{Metrics.} The main metric is the weighted absolute percentage
+error (WAPE): the total absolute error divided by the total litres. It stays
+meaningful when some workshops produce very little [3]. Two checks complete it:
+the low-high range must contain the real value 8 times out of 10, and drums at
+least 70\% full must be recognised (about 85\% accuracy). The test moves day by
+day through a simulated year and never uses future data.
+
+\medskip
+\noindent\textbf{Retraining cadence.} A workshop's fill rate is updated after
+each of its pickups, and all 7-day forecasts are recalculated every night.
+During the pilot, we propose to re-estimate the starting values and calendar
+weights every month from all workshops.
+
+\subsection{Output for the router}
+
+The router receives one record per workshop and per day, with these fields:
+
+\begin{itemize}
+  \item \textbf{Position} (latitude, longitude), for the distance matrix.
+  \item \textbf{Litres}, with low and high values, for the load of the stop.
+  \item \textbf{Fill percentage and status}, for urgency: \emph{urgent} from
+        90\% full, \emph{ready} from 60\% full or 100 litres, \emph{soon} if
+        ready within 3 days. An open request makes a workshop ready, and urgent
+        after 7 days.
+  \item \textbf{Closed that day}, to exclude it, and \textbf{confidence} (low,
+        medium, high).
+\end{itemize}
+
+\clearpage
+
+% =====================================================================
+\section{Route Optimisation Model}
+
+\lead{The router chooses which workshops each truck visits and in what order.
+It combines an optimiser, which builds the trip, with a reinforcement learning
+agent, which sets its priorities. On busy simulated days it collects 24\% more
+oil than always driving to the nearest workshop, and leaves 85\% less oil
+without storage space.}
+
+\subsection{Problem formulation}
+
+This is a capacitated vehicle routing problem with time windows, with one
+difference: on a busy day, the trucks cannot serve everyone. The router must
+therefore also \textbf{choose} the stops. This variant is called the team
+orienteering problem with time windows [4, 5]. It contains the travelling
+salesman problem, so no fast exact method is known.
+
+Each request has a value in litres, which combines its volume, its quality, the
+urgency of a full drum and the waiting time:
+
+\begin{equation*}
+v_i = L_i\, Q_i\,(1 + \alpha\, u_i) + \beta \left(\frac{d_i}{7}\right)^{2}
+\end{equation*}
+
+$L$ is the volume, $Q$ the share that recycles well, $d$ the days waited. The
+urgency $u$ is zero up to a half-full drum, then rises to 1. Since the waiting
+term keeps growing, no request is ignored for ever.
+
+\subsection{Inputs, constraints and objective}
+
+\noindent\textbf{Inputs:} requests (place, litres, declared quality, date,
+opening hours), forecast stock for future days, and for each truck its
+position, free space and fuel.
+
+\medskip
+\noindent\textbf{Objective and constraints}, for collector $k$, with $x = 1$
+when stop $i$ is chosen and $T$ the duration of the trip:
+
+\begin{equation*}
+\begin{aligned}
+\max \quad & \sum_i v_i x_i - \lambda\, T \\
+\text{subject to} \quad & \sum_i L_i x_i \le C_k && \text{(truck capacity)} \\
+& a_i \le \text{arrival}_i \le b_i && \text{(opening hours)} \\
+& \text{distance} \le R_k && \text{(fuel)} \\
+& \sum_i x_i \le N_k && \text{(number of stops wanted)} \\
+& \text{arrival at the reception centre} \le H && \text{(end of the day)}
+\end{aligned}
+\end{equation*}
+
+Here $\lambda$ is the price of one minute, in litres. A trip carries one type
+of liquid only.
+
+\subsection{Solver choice}
+
+Two solvers cover two needs:
+
+\begin{itemize}
+  \item \textbf{A collector's trip:} our own iterated local search, a standard
+        method for this problem [5]. It takes about 0.05\,s for 40 requests,
+        and finds the best trip in 99.5\% of 400 small cases where the optimum
+        is known.
+  \item \textbf{A supervisor's plan for several trucks:} Google OR-Tools with
+        guided local search, limited to 3\,s. It is a mature solver that plans
+        all trucks together.
+\end{itemize}
+
+\subsection{Reinforcement learning: learned priorities}
+
+The best weights differ between a quiet and an overloaded day, so fixed values
+are never right for long. A reinforcement learning agent reads the situation
+before each decision and adjusts the five weights $w$ of the collector's
+solver: full drum $\alpha$, waiting $\beta$, time $\lambda$, close neighbours
+$\gamma$ and team sharing $\delta$.
+
+\begin{itemize}
+  \item \textbf{State $s$:} requests per collector, litres per free space,
+        truck space left, time left, average wait, and the shares of late
+        requests, nearly full drums and good oil, plus a constant.
+  \item \textbf{Action:} one multiplier per weight, between $\times 1/4$ and
+        $\times 4$.
+  \item \textbf{Reward $R$:} useful litres, minus litres produced with no room
+        left, minus twice the kilometres driven.
+\end{itemize}
+
+\begin{equation*}
+w' = m(s) \odot w, \qquad
+m(s) = \exp\big(\ln 4 \cdot \tanh(\theta s)\big), \qquad
+\theta \in \mathbb{R}^{5 \times 9}
+\end{equation*}
+
+The agent decides what matters, and the solver finds the trip. The agent can
+therefore never break a capacity, time or fuel limit.
+
+\medskip
+\noindent\textbf{Training.} The 45 parameters $\theta$ are learned by trial and
+error in simulation, with evolution strategies [6]. Each generation tries 12
+random changes $\varepsilon$ and their opposites, then moves $\theta$ towards
+those that earned more. $F$ is the rank of a version by its reward:
+
+\begin{equation*}
+g = \frac{1}{n\sigma} \sum_{k=1}^{n} \big[ F(\theta + \sigma \varepsilon_k)
+- F(\theta - \sigma \varepsilon_k) \big]\, \varepsilon_k, \qquad
+n = 12, \quad \sigma = 0.15
+\end{equation*}
+
+Training took 27 generations, about 35 minutes. The version kept is the best on
+10 separate validation regions.
+
+\medskip
+\noindent\textbf{What it learned.} Waiting matters 2.4 to 4 times more than we
+had set. Short trips matter more when requests pile up ($\times 2.6$ on an
+overloaded morning) and less on a quiet late afternoon ($\times 0.4$).
+
+\medskip
+\noindent\textbf{Results.} Average per day, 12 simulated regions never used in
+training, 2 trucks, 400 workshops:
+
+\bigskip
+\noindent\begin{tabularx}{\linewidth}{Lcccc}
+\toprule
+\textbf{Version} & \textbf{Litres collected} & \textbf{Litres with no room} & \textbf{Distance} & \textbf{Longest wait} \\
+\midrule
+Random choice & 5,228 & 2,113 & 379\,km & 26 days \\
+Nearest first & 6,254 & 1,297 & 180\,km & 23 days \\
+Solver alone & 7,553 & 308 & 298\,km & 9 days \\
+\textbf{Solver with the RL agent} & \textbf{7,710} & \textbf{185} & \textbf{291\,km} & \textbf{6 days} \\
+\bottomrule
+\end{tabularx}
+
+\bigskip
+Compared with the solver alone, the agent adds 2.1\% ($\pm$ 0.3) more oil,
+leaves 40\% ($\pm$ 4) less oil without room, and shortens the longest wait by
+30\%. It collected more in all 12 regions.
+
+The router drives more than ``nearest first'' because it does not abandon
+distant workshops. On quiet days it brings no real gain in litres, but the
+longest wait falls from 13 days to 4.
+
+\subsection{Distance matrix}
+
+Real road distances and driving times come from OSRM, computed on
+OpenStreetMap roads [7]. They are stored, so routing does not wait for an
+outside service. For a place not yet in the table, the straight-line distance
+is multiplied by 1.3 and marked as an estimate. Traffic is not included.
+
+\subsection{Re-optimisation triggers}
+
+The remaining stops are put in order again, from the truck's current position,
+when the collector changes the plan or heads to a stop, when another collector
+takes one of its requests, or when a workshop cancels or changes its request.
+The agent recalculates its multipliers each time a list or a plan is requested.
+
+\subsection{Output for the collector}
+
+The phone shows the stops in order with address, litres and arrival time, the
+road on a map, and the total distance, duration, litres and fuel. Requests left
+out are listed with their reason: no space, detour too long, closed, or not
+enough time or fuel.
+
+\medskip
+For each future day, the forecast stock replaces the litres $L$ of workshops
+without a request. The agent and the solver then build the routes, one day at a
+time. This link between sections 5 and 6 is designed, and is the next step of
+the prototype.
+
+\medskip
+\noindent\textbf{Limits.} All results come from simulation. A pilot in one city
+will compare planned and usual trips on the same days.
+
+% =====================================================================
+\section*{Sources}
+\addcontentsline{toc}{section}{Sources}
+
+\begin{enumerate}
+  \item West, M., Harrison, P. J., Migon, H. S. (1985). Dynamic generalized
+        linear models and Bayesian forecasting. \emph{Journal of the American
+        Statistical Association}, 80, 73--83.
+  \item Harvey, A. C., Fernandes, C. (1989). Time series models for count or
+        qualitative observations. \emph{Journal of Business \& Economic
+        Statistics}, 7, 407--422.
+  \item Kolassa, S., Sch\"utz, W. (2007). Advantages of the MAD/Mean ratio over
+        the MAPE. \emph{Foresight}, 6, 40--43.
+  \item Vansteenwegen, P., Souffriau, W., Van Oudheusden, D. (2011). The
+        orienteering problem: A survey. \emph{European Journal of Operational
+        Research}, 209, 1--10.
+  \item Vansteenwegen, P., Souffriau, W., Vanden Berghe, G., Van Oudheusden, D.
+        (2009). Iterated local search for the team orienteering problem with
+        time windows. \emph{Computers \& Operations Research}, 36, 3281--3290.
+  \item Salimans, T., Ho, J., Chen, X., Sidor, S., Sutskever, I. (2017).
+        Evolution strategies as a scalable alternative to reinforcement
+        learning. arXiv:1703.03864.
+  \item OSRM, Open Source Routing Machine, with data \textcopyright{}
+        OpenStreetMap contributors.
+\end{enumerate}
+
+\end{document}

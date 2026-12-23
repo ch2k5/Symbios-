@@ -2,7 +2,7 @@
 
 For whoever continues the backend. It compares three things:
 
-1. the FastAPI prototype and its documentation (now in [`archive/fastapi-prototype/docs/`](../../archive/fastapi-prototype/docs/)),
+1. the FastAPI prototype and its documentation (removed from the repository; in the git history up to `9771bed`),
 2. the product specification (`docs/01` … `docs/12`),
 3. what runs today (`backend/`, `ai/`, `frontend/`).
 

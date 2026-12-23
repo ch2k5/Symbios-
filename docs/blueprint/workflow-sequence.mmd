@@ -1,0 +1,89 @@
+%% Qatra — end-to-end workflow: registration, account enabling, commission, collection
+sequenceDiagram
+    autonumber
+    actor C as Collector<br/>(mobile)
+    actor S as Site owner<br/>(mobile)
+    actor O as Operator<br/>(web console)
+    participant API as FastAPI backend
+    participant RW as Postgres<br/>read-write
+    participant RO as Postgres<br/>read-only replica
+    participant Q as RabbitMQ + Celery
+
+    rect rgb(255, 249, 219)
+    note over C, RW: 1. Registration — both roles, same flow
+    C->>API: POST /auth/register (phone, role=collector)
+    API->>RW: INSERT account (is_active = false)
+    API-->>C: OTP sent
+    C->>API: POST /auth/verify (code)
+    API-->>C: JWT + "under review" screen
+    S->>API: POST /auth/register (phone, role=site_owner)
+    API->>RW: INSERT account (is_active = false)
+    API-->>S: OTP sent
+    S->>API: POST /auth/verify (code)
+    API-->>S: JWT + "under review" screen
+    end
+
+    rect rgb(240, 240, 240)
+    note over O, Q: 2. Operator reviews the enabling requests
+    O->>API: GET /admin/requests (X-Admin-Token)
+    API->>RO: SELECT pending accounts
+    RO-->>API: rows
+    API-->>O: list + counts per status
+    O->>API: GET /admin/requests/{id}
+    API-->>O: full profile (expanded row)
+    alt Rejected
+        O->>API: POST /admin/requests/{id}/reject
+        API->>RW: is_active = false, status = rejected
+        API->>Q: queue push "application declined"
+        Q-->>C: push → rejection screen
+    else Enabled (both accounts)
+        O->>API: POST /admin/requests/{id}/approve
+        API->>RW: is_active = true
+        API->>Q: queue push "account enabled"
+        Q-->>S: push → home screen
+        Q-->>C: push → home screen
+    end
+    end
+
+    rect rgb(255, 249, 219)
+    note over S, RW: 3. Site owner posts a commission
+    S->>API: POST /locations (name, point on map)
+    API->>RW: INSERT location
+    S->>API: POST /commissions (location, volume in L)
+    API->>RW: INSERT commission (status = onhold)
+    API-->>S: commission created
+    end
+
+    rect rgb(240, 240, 240)
+    note over C, RO: 4. Collector finds and accepts the work
+    C->>API: WS /ws/board?token=JWT
+    API->>RO: nearby onhold commissions (ST_DWithin)
+    RO-->>API: rows
+    API-->>C: live board (filter by distance + volume)
+    API--)C: push update when a commission appears or leaves
+    C->>API: GET /commissions/{id}
+    API-->>C: expanded details (map, volume, site)
+    C->>API: POST /commissions/{id}/accept
+    API->>RW: UPDATE ... WHERE status = 'onhold' RETURNING
+    alt Taken by someone else first
+        RW-->>API: 0 rows
+        API-->>C: 409 — already accepted
+    else Accepted
+        RW-->>API: status = accepted, collector_id = C
+        API-->>C: route to destination (OSRM)
+        API--)S: board update + push "collector on the way"
+    end
+    end
+
+    rect rgb(255, 249, 219)
+    note over S, RW: 5. Hand-over witnessed by QR
+    S->>API: POST /commissions/{id}/qr
+    API-->>S: ephemeral ticket<br/>v1.id.expiry.nonce.signature
+    note right of S: shown only on that<br/>commission's own screen
+    C->>C: scan the QR on the owner's phone
+    C->>API: POST /commissions/{id}/qr/verify (payload)
+    API->>API: check signature + expiry + commission match
+    API->>RW: status = done, collected_at = now
+    API-->>C: collection confirmed
+    API--)S: push "collection complete"
+    end

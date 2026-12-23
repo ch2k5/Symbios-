@@ -440,7 +440,8 @@ def generate(request):
 
 
 def find_route(pk, lock=False) -> Route:
-    rows = Route.objects.select_for_update() if lock else Route.objects.all()
+    # of=("self",): the joins below are nullable, and PostgreSQL will not lock those.
+    rows = Route.objects.select_for_update(of=("self",)) if lock else Route.objects.all()
     route = rows.select_related("collector", "vehicle", "depot", "delivery").filter(pk=pk).first()
     if route is None:
         raise Problem("not_found", 404)

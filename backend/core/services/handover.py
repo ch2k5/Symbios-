@@ -1,7 +1,6 @@
 """Handover codes: the owner proves, at the gate, that the collector really took the liquid.
 
-Ported from the FastAPI prototype (app/backend/app/qr.py) and finished: there the ticket was issued but never
-checked. The owner's phone shows a QR code and, for a collector without a camera, the same proof as six digits.
+Ported from the earlier FastAPI prototype and finished: there the ticket was issued but never checked. The owner's phone shows a QR code and, for a collector without a camera, the same proof as six digits.
 The collector sends what was scanned or typed with the collection; a valid one confirms the receipt at once,
 instead of waiting up to 48 hours for the owner's answer (BR on CONFIRM_HOURS).
 

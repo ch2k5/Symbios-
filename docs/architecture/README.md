@@ -116,11 +116,11 @@ is collected, and the owner gets a receipt, confirmed at once by the QR handover
 
 ## Where this came from
 
-Two implementations were built in parallel. This one (Django + the React app) is the deliverable. A FastAPI +
-Expo prototype is kept in [`archive/fastapi-prototype`](../../archive/fastapi-prototype/) with its own documentation.
-From it were ported: the **QR handover** (finished: there the ticket was issued but never checked), **collector
-sign-up with licence plate and supervisor review**, and **FastAPI as the AI service**. Its phone-code sign-in and
-the first-come claim of a collection already existed here. Not ported yet, on purpose:
+Two implementations were built in parallel. This one (Django + the React app) is the deliverable; the FastAPI +
+Expo prototype has been removed, and survives only in the git history. From it were ported: the **QR handover**
+(finished: there the ticket was issued but never checked), **collector sign-up with licence plate and supervisor
+review**, and **FastAPI as the AI service**. Its phone-code sign-in and the first-come claim of a collection
+already existed here. Not ported yet, on purpose:
 
 | Prototype feature | Why not, for now |
 | --- | --- |
