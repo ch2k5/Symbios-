@@ -17,7 +17,7 @@ How the parts fit together: [docs/architecture/README.md](docs/architecture/READ
 
 ## Run it
 
-You need **Docker Desktop** for the one-command route, or **Python 3.12** and **Node 22 with pnpm** to run the
+You need **Docker Desktop** for the one-command route, or **Python 3.12 or newer** and **Node 22 with pnpm** to run the
 pieces directly. Every command below is run from the repository root unless it says otherwise.
 
 ### The whole stack, in one command
